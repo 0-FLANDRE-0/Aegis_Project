@@ -222,3 +222,11 @@
 - 모델·공개 체계 용량에 따라 좌현 MR-123은 좌현 전·후 AK-630, 우현 MR-123은 우현 전·후 AK-630에 연결한다. MR-123 1기/2포좌 통제는 공개 2차 자료, Project 956의 정확한 현별 배선은 `MODEL_LAYOUT_INFERENCE`로 구분한다.
 - 3D 원본 메시 차폐는 오프라인에서 body-frame 마스크로 굽고 2D fixed-step 시뮬레이션이 권위를 가진다. 3D는 2D 포탑·지시기 상태를 읽기만 하며 live 메시/raycast를 전투 판정에 되먹이지 않는다.
 - Phalanx의 고정 틱 발사 누산·서보·탄도 적분 구조·충돌/피해 경로는 공용화할 수 있지만 Block 1B 일체형 센서, 20 mm 탄도/분산/피해와 명칭은 AK-630에 이식하지 않는다.
+
+## 2026-12-15 (SOV_C CIWS 구현)
+
+- SOV는 공격 무장과 공용 OODA를 계속 fail-closed로 두고 `closeInDefenseOnly` fixed-step 경로에서만 MR-123/AK-630을 실행한다. `sovNoEquipmentA()`의 전역 의미는 변경하지 않는다.
+- MR-123은 물리 방사 장비이며 정확한 장비 EMCON·손상·전원을 검사한다. AK-630은 emitter 0이고 MR-710 cue만으로 발사하지 않으며, fresh MR-123 local RF file이 있어야 한다.
+- 1° 오프라인 차폐 마스크와 기계 포각의 교집합만 발사를 허용한다. 누락·손상 마스크는 fail-closed이고 3D 메시/raycast는 전투 권위가 아니다.
+- 30 mm 탄은 공개 탄자 질량·포구속도·폭약량과 독립 점질량 탄도를 사용한다. 충돌 후에는 기존 ASM subsystem/구조 피해 계층에 실제 탄로를 전달하되, 센서·추적·발사 판단에는 truth를 되먹이지 않는다.
+- 함내 예비탄 재장전과 애니메이션, M-22/9M38, Moskit, AK-130, RBU/어뢰, EW와 Ka-27은 SOV_C 범위 밖이다.

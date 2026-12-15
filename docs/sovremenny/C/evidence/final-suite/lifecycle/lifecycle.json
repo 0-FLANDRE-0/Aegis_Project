@@ -1,0 +1,1147 @@
+{
+  "schema": "AEGIS_SOV_C_LIFECYCLE_GATE_1",
+  "status": "PASS",
+  "pass": true,
+  "candidate": {
+    "file": "Aegis_SIM_v48_WIP_SOV_C.html",
+    "bytes": 22258087,
+    "sha256": "46790e9d4677eb8980f1a86ff7525d0807ff072a1ab2537ac710395c3789bd33"
+  },
+  "seed": 1831565813,
+  "contract": {
+    "saveSchemaChanged": false,
+    "saveAuthority": "AEGIS_WEAPON_INVENTORY_D_1 + existing fleet damage/EMCON",
+    "saved": [
+      "four AK-630 ammo values",
+      "reload timers",
+      "damage",
+      "EMCON"
+    ],
+    "resetNotSaved": [
+      "MR-123 assignment/local file/RNG execution state",
+      "AK-630 servo/burst/solution/firing/counters",
+      "projectiles/events/terminal results"
+    ]
+  },
+  "checks": {
+    "diagnosticApisPresent": true,
+    "initialFourStableMountIds": true,
+    "saveSchemaRevisionCurrent": true,
+    "savePreflightAccepted": true,
+    "saveContainsExactlyFourMountRows": true,
+    "savePreservesDistinctAmmo": true,
+    "savePreservesReloadTimers": true,
+    "saveRowsUseExistingInventorySchemaOnly": true,
+    "saveExcludesDirectorAndMountTransient": true,
+    "savePreservesDamageModules": true,
+    "savePreservesMr123EmconOverride": true,
+    "invalidInventoryRejected": true,
+    "invalidImportZeroMutation": true,
+    "loadAccepted": true,
+    "loadRecreatesRuntimeMountsAndDirectors": true,
+    "loadRestoresFourAmmoValues": true,
+    "loadRestoresReloadTimers": true,
+    "loadRestoresDamageModules": true,
+    "loadRestoresMr123EmconOverride": true,
+    "loadDirectorsFresh": true,
+    "loadMountsFresh": true,
+    "loadTransientCollectionsFresh": true,
+    "engagementResetPreservesAmmo": true,
+    "engagementResetRecreatesDirectors": true,
+    "engagementResetClearsTransientCollections": true,
+    "engagementResetRecreatesOrFreshensMounts": true,
+    "sessionResetRecreatesRuntimeAndMounts": true,
+    "sessionResetRestoresProfileAmmo": true,
+    "sessionResetDirectorsFresh": true,
+    "sessionResetMountsFresh": true,
+    "sessionResetClearsDamage": true,
+    "coreAndBrowserFaultFree": true
+  },
+  "failed": [],
+  "blockers": [],
+  "records": {
+    "api": {
+      "exportOperationalState": "function",
+      "validateOperationalState": "function",
+      "importOperationalState": "function",
+      "engagementReset": "function",
+      "sessionReset": "function"
+    },
+    "initial": {
+      "schema": "AEGIS_SOV_C_AK630_MR123_1",
+      "profileRevision": "SOV_C_AK630_MR123_1",
+      "mounts": [
+        {
+          "id": "AK630_PF",
+          "ammo": 2000,
+          "maxAmmo": 2000,
+          "state": "IDLE",
+          "tracking": false,
+          "firing": false,
+          "shotCount": 0,
+          "hitCount": 0,
+          "muzzleEventSerial": 0,
+          "bodyYawRad": -1.5102095592472942,
+          "elevationRad": 0,
+          "holdReason": "NO_CUE"
+        },
+        {
+          "id": "AK630_PA",
+          "ammo": 2000,
+          "maxAmmo": 2000,
+          "state": "IDLE",
+          "tracking": false,
+          "firing": false,
+          "shotCount": 0,
+          "hitCount": 0,
+          "muzzleEventSerial": 0,
+          "bodyYawRad": -1.5102095592472942,
+          "elevationRad": 0,
+          "holdReason": "NO_CUE"
+        },
+        {
+          "id": "AK630_SF",
+          "ammo": 2000,
+          "maxAmmo": 2000,
+          "state": "IDLE",
+          "tracking": false,
+          "firing": false,
+          "shotCount": 0,
+          "hitCount": 0,
+          "muzzleEventSerial": 0,
+          "bodyYawRad": 1.6272966250598107,
+          "elevationRad": 0,
+          "holdReason": "NO_CUE"
+        },
+        {
+          "id": "AK630_SA",
+          "ammo": 2000,
+          "maxAmmo": 2000,
+          "state": "IDLE",
+          "tracking": false,
+          "firing": false,
+          "shotCount": 0,
+          "hitCount": 0,
+          "muzzleEventSerial": 0,
+          "bodyYawRad": 1.6273365613121986,
+          "elevationRad": 0,
+          "holdReason": "NO_CUE"
+        }
+      ],
+      "directors": [
+        {
+          "id": "MR123_PORT",
+          "assignedTrackId": null,
+          "assignedLocalId": null,
+          "localFile": null,
+          "measurementAttempts": 0,
+          "measurementAccepted": 0,
+          "bodyYawRad": -1.5707963267948966,
+          "elevationRad": 0,
+          "rngState": 3643222365
+        },
+        {
+          "id": "MR123_STARBOARD",
+          "assignedTrackId": null,
+          "assignedLocalId": null,
+          "localFile": null,
+          "measurementAttempts": 0,
+          "measurementAccepted": 0,
+          "bodyYawRad": 1.5707963267948966,
+          "elevationRad": 0,
+          "rngState": 4255336931
+        }
+      ],
+      "bullets": 0,
+      "projectileHits": 0,
+      "terminalResults": [],
+      "events": [],
+      "ticks": 0
+    },
+    "beforeSave": {
+      "schema": "AEGIS_SOV_C_AK630_MR123_1",
+      "profileRevision": "SOV_C_AK630_MR123_1",
+      "mounts": [
+        {
+          "id": "AK630_PF",
+          "ammo": 1999,
+          "maxAmmo": 2000,
+          "state": "FIRE",
+          "tracking": true,
+          "firing": true,
+          "shotCount": 90,
+          "hitCount": 8,
+          "muzzleEventSerial": 33,
+          "bodyYawRad": 0.31,
+          "elevationRad": 0.12,
+          "holdReason": "SENTINEL_SAVE"
+        },
+        {
+          "id": "AK630_PA",
+          "ammo": 1777,
+          "maxAmmo": 2000,
+          "state": "FIRE",
+          "tracking": true,
+          "firing": true,
+          "shotCount": 91,
+          "hitCount": 9,
+          "muzzleEventSerial": 34,
+          "bodyYawRad": 1.31,
+          "elevationRad": 1.12,
+          "holdReason": "SENTINEL_SAVE"
+        },
+        {
+          "id": "AK630_SF",
+          "ammo": 1234,
+          "maxAmmo": 2000,
+          "state": "FIRE",
+          "tracking": true,
+          "firing": true,
+          "shotCount": 92,
+          "hitCount": 10,
+          "muzzleEventSerial": 35,
+          "bodyYawRad": 2.31,
+          "elevationRad": 2.12,
+          "holdReason": "SENTINEL_SAVE"
+        },
+        {
+          "id": "AK630_SA",
+          "ammo": 42,
+          "maxAmmo": 2000,
+          "state": "FIRE",
+          "tracking": true,
+          "firing": true,
+          "shotCount": 93,
+          "hitCount": 11,
+          "muzzleEventSerial": 36,
+          "bodyYawRad": 3.31,
+          "elevationRad": 3.12,
+          "holdReason": "SENTINEL_SAVE"
+        }
+      ],
+      "directors": [
+        {
+          "id": "MR123_PORT",
+          "assignedTrackId": 700,
+          "assignedLocalId": "SENTINEL_SAVE_0",
+          "localFile": {
+            "localId": "SENTINEL_SAVE_0",
+            "cmsTrackId": 700,
+            "hits": 9,
+            "ageS": 0.1,
+            "confirmed": true,
+            "quality": 0.9,
+            "source": "TEST",
+            "truthUsed": false
+          },
+          "measurementAttempts": 10,
+          "measurementAccepted": 5,
+          "bodyYawRad": 0.7,
+          "elevationRad": 0.2,
+          "rngState": 123456
+        },
+        {
+          "id": "MR123_STARBOARD",
+          "assignedTrackId": 701,
+          "assignedLocalId": "SENTINEL_SAVE_1",
+          "localFile": {
+            "localId": "SENTINEL_SAVE_1",
+            "cmsTrackId": 701,
+            "hits": 9,
+            "ageS": 0.1,
+            "confirmed": true,
+            "quality": 0.9,
+            "source": "TEST",
+            "truthUsed": false
+          },
+          "measurementAttempts": 11,
+          "measurementAccepted": 6,
+          "bodyYawRad": 1.7,
+          "elevationRad": 1.2,
+          "rngState": 123457
+        }
+      ],
+      "bullets": 0,
+      "projectileHits": 4,
+      "terminalResults": [
+        {
+          "result": "SENTINEL_SAVE"
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "type": "SENTINEL_SAVE",
+          "kind": "SENTINEL_SAVE"
+        }
+      ],
+      "ticks": 0
+    },
+    "emconCommand": {
+      "ok": true,
+      "state": {
+        "schema": "AEGIS_SHIP_EMCON_B_2",
+        "profileId": "SOVREMENNY_956",
+        "registryId": "SOV956_EARLY_MR710_MR123_EMITTERS_C",
+        "allRadiationSilent": false,
+        "allRadiationRestoreMasterSilent": null,
+        "categoryPolicy": {
+          "AIR_SEARCH": "RADIATE",
+          "SURFACE_SEARCH": "RADIATE",
+          "NAV": "RADIATE",
+          "FIRE_CONTROL": "RADIATE",
+          "ECM": "RADIATE"
+        },
+        "equipmentOverride": {
+          "OREKH1": "INHERIT",
+          "OREKH2": "INHERIT",
+          "OREKH3": "INHERIT",
+          "OREKH4": "INHERIT",
+          "OREKH5": "INHERIT",
+          "OREKH6": "INHERIT",
+          "BANDSTAND": "INHERIT",
+          "MR_710_FREGAT_MA": "INHERIT",
+          "MR184": "INHERIT",
+          "MR_123_VYMPEL_PORT": "FORCE_SILENT",
+          "MR_123_VYMPEL_STARBOARD": "INHERIT"
+        },
+        "revision": 1
+      },
+      "masterSilent": false
+    },
+    "save": {
+      "validation": {
+        "schema": "AEGIS_OPERATIONAL_PREFLIGHT_V48_WIP11B",
+        "ok": true,
+        "errors": [],
+        "codecs": [
+          {
+            "id": "envelope",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "navigation",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "weapons",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "loads",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "damageFlooding",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "crew",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "rescue",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "aviation",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "deployment",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "fleet",
+            "ok": true,
+            "errorCount": 0
+          }
+        ]
+      },
+      "inventory": [
+        {
+          "id": "AK630_PF",
+          "type": "GUN",
+          "ammo": 1999,
+          "maxAmmo": 2000,
+          "reloadTimer": 0.125
+        },
+        {
+          "id": "AK630_PA",
+          "type": "GUN",
+          "ammo": 1777,
+          "maxAmmo": 2000,
+          "reloadTimer": 0.25
+        },
+        {
+          "id": "AK630_SF",
+          "type": "GUN",
+          "ammo": 1234,
+          "maxAmmo": 2000,
+          "reloadTimer": 0.375
+        },
+        {
+          "id": "AK630_SA",
+          "type": "GUN",
+          "ammo": 42,
+          "maxAmmo": 2000,
+          "reloadTimer": 0.5
+        }
+      ],
+      "damage": {
+        "mr123": 37,
+        "ak630": 42
+      },
+      "emcon": {
+        "schema": "AEGIS_SHIP_EMCON_B_2",
+        "profileId": "SOVREMENNY_956",
+        "registryId": "SOV956_EARLY_MR710_MR123_EMITTERS_C",
+        "allRadiationSilent": false,
+        "allRadiationRestoreMasterSilent": null,
+        "categoryPolicy": {
+          "AIR_SEARCH": "RADIATE",
+          "SURFACE_SEARCH": "RADIATE",
+          "NAV": "RADIATE",
+          "FIRE_CONTROL": "RADIATE",
+          "ECM": "RADIATE"
+        },
+        "equipmentOverride": {
+          "OREKH1": "INHERIT",
+          "OREKH2": "INHERIT",
+          "OREKH3": "INHERIT",
+          "OREKH4": "INHERIT",
+          "OREKH5": "INHERIT",
+          "OREKH6": "INHERIT",
+          "BANDSTAND": "INHERIT",
+          "MR_710_FREGAT_MA": "INHERIT",
+          "MR184": "INHERIT",
+          "MR_123_VYMPEL_PORT": "FORCE_SILENT",
+          "MR_123_VYMPEL_STARBOARD": "INHERIT"
+        },
+        "revision": 1
+      },
+      "profileRevision": "SOV_C_AK630_MR123_1"
+    },
+    "invalid": {
+      "validation": {
+        "schema": "AEGIS_OPERATIONAL_PREFLIGHT_V48_WIP11B",
+        "ok": false,
+        "errors": [
+          "FLEET_WEAPON_D_CIWS_STATE"
+        ],
+        "codecs": [
+          {
+            "id": "envelope",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "navigation",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "weapons",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "loads",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "damageFlooding",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "crew",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "rescue",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "aviation",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "deployment",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "fleet",
+            "ok": false,
+            "errorCount": 1
+          }
+        ]
+      },
+      "importError": "Operational state rejected: FLEET_WEAPON_D_CIWS_STATE",
+      "mutationFingerprintEqual": true
+    },
+    "load": {
+      "validation": {
+        "schema": "AEGIS_OPERATIONAL_PREFLIGHT_V48_WIP11B",
+        "ok": true,
+        "errors": [],
+        "codecs": [
+          {
+            "id": "envelope",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "navigation",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "weapons",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "loads",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "damageFlooding",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "crew",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "rescue",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "aviation",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "deployment",
+            "ok": true,
+            "errorCount": 0
+          },
+          {
+            "id": "fleet",
+            "ok": true,
+            "errorCount": 0
+          }
+        ]
+      },
+      "lifecycle": {
+        "schema": "AEGIS_LIFECYCLE_STATE_V48_WIP11A",
+        "revision": 6,
+        "lastEvent": "OPERATIONAL_STATE_IMPORTED",
+        "shipId": "SHIP_CG52_OWN",
+        "scenarioSeed": 2047861954,
+        "entityCounts": {
+          "harpoons": 0,
+          "harpoonBoosters": 0,
+          "lifeRafts": 0,
+          "activeDecoys": 0,
+          "ships": 2,
+          "aircraft": 0,
+          "surfaceContacts": 0,
+          "hostileMissiles": 0,
+          "asmWreckage": 0,
+          "waterSurfaceEvents": 0,
+          "ordnance": 0,
+          "ramOrdnance": 0,
+          "ciwsProjectiles": 0,
+          "mainGunProjectiles": 0,
+          "tracks": 0,
+          "esmContacts": 0,
+          "terrain": 16
+        }
+      },
+      "refs": {
+        "runtimeRecreated": true,
+        "mountArrayRecreated": true,
+        "mountObjectsRecreated": true,
+        "directorObjectsRecreated": true
+      },
+      "snapshot": {
+        "schema": "AEGIS_SOV_C_AK630_MR123_1",
+        "profileRevision": "SOV_C_AK630_MR123_1",
+        "mounts": [
+          {
+            "id": "AK630_PF",
+            "ammo": 1999,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": -1.5102095592472942,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_PA",
+            "ammo": 1777,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": -1.5102095592472942,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_SF",
+            "ammo": 1234,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": 1.6272966250598107,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_SA",
+            "ammo": 42,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": 1.6273365613121986,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          }
+        ],
+        "directors": [
+          {
+            "id": "MR123_PORT",
+            "assignedTrackId": null,
+            "assignedLocalId": null,
+            "localFile": null,
+            "measurementAttempts": 0,
+            "measurementAccepted": 0,
+            "bodyYawRad": -1.5707963267948966,
+            "elevationRad": 0,
+            "rngState": 3643222365
+          },
+          {
+            "id": "MR123_STARBOARD",
+            "assignedTrackId": null,
+            "assignedLocalId": null,
+            "localFile": null,
+            "measurementAttempts": 0,
+            "measurementAccepted": 0,
+            "bodyYawRad": 1.5707963267948966,
+            "elevationRad": 0,
+            "rngState": 4255336931
+          }
+        ],
+        "bullets": 0,
+        "projectileHits": 0,
+        "terminalResults": [],
+        "events": [],
+        "ticks": 0
+      },
+      "persistent": {
+        "inventory": [
+          {
+            "id": "AK630_PF",
+            "type": "GUN",
+            "ammo": 1999,
+            "maxAmmo": 2000,
+            "reloadTimer": 0.125
+          },
+          {
+            "id": "AK630_PA",
+            "type": "GUN",
+            "ammo": 1777,
+            "maxAmmo": 2000,
+            "reloadTimer": 0.25
+          },
+          {
+            "id": "AK630_SF",
+            "type": "GUN",
+            "ammo": 1234,
+            "maxAmmo": 2000,
+            "reloadTimer": 0.375
+          },
+          {
+            "id": "AK630_SA",
+            "type": "GUN",
+            "ammo": 42,
+            "maxAmmo": 2000,
+            "reloadTimer": 0.5
+          }
+        ],
+        "damage": {
+          "mr123": 37,
+          "ak630": 42
+        },
+        "emcon": {
+          "schema": "AEGIS_SHIP_EMCON_B_2",
+          "profileId": "SOVREMENNY_956",
+          "registryId": "SOV956_EARLY_MR710_MR123_EMITTERS_C",
+          "allRadiationSilent": false,
+          "allRadiationRestoreMasterSilent": null,
+          "categoryPolicy": {
+            "AIR_SEARCH": "RADIATE",
+            "SURFACE_SEARCH": "RADIATE",
+            "NAV": "RADIATE",
+            "FIRE_CONTROL": "RADIATE",
+            "ECM": "RADIATE"
+          },
+          "equipmentOverride": {
+            "OREKH1": "INHERIT",
+            "OREKH2": "INHERIT",
+            "OREKH3": "INHERIT",
+            "OREKH4": "INHERIT",
+            "OREKH5": "INHERIT",
+            "OREKH6": "INHERIT",
+            "BANDSTAND": "INHERIT",
+            "MR_710_FREGAT_MA": "INHERIT",
+            "MR184": "INHERIT",
+            "MR_123_VYMPEL_PORT": "FORCE_SILENT",
+            "MR_123_VYMPEL_STARBOARD": "INHERIT"
+          },
+          "revision": 1
+        }
+      }
+    },
+    "engagementReset": {
+      "lifecycle": {
+        "schema": "AEGIS_LIFECYCLE_STATE_V48_WIP11A",
+        "revision": 7,
+        "lastEvent": "ENGAGEMENT_TRANSIENT_RESET",
+        "shipId": "SHIP_CG52_OWN",
+        "scenarioSeed": 2047861954,
+        "entityCounts": {
+          "harpoons": 0,
+          "harpoonBoosters": 0,
+          "lifeRafts": 0,
+          "activeDecoys": 0,
+          "ships": 2,
+          "aircraft": 0,
+          "surfaceContacts": 0,
+          "hostileMissiles": 0,
+          "asmWreckage": 0,
+          "waterSurfaceEvents": 0,
+          "ordnance": 0,
+          "ramOrdnance": 0,
+          "ciwsProjectiles": 0,
+          "mainGunProjectiles": 0,
+          "tracks": 0,
+          "esmContacts": 0,
+          "terrain": 16
+        }
+      },
+      "refs": {
+        "runtimePreserved": true,
+        "mountArrayReused": true,
+        "mountObjectsReused": true,
+        "directorObjectsRecreated": true
+      },
+      "before": {
+        "schema": "AEGIS_SOV_C_AK630_MR123_1",
+        "profileRevision": "SOV_C_AK630_MR123_1",
+        "mounts": [
+          {
+            "id": "AK630_PF",
+            "ammo": 1999,
+            "maxAmmo": 2000,
+            "state": "FIRE",
+            "tracking": true,
+            "firing": true,
+            "shotCount": 90,
+            "hitCount": 8,
+            "muzzleEventSerial": 33,
+            "bodyYawRad": 0.31,
+            "elevationRad": 0.12,
+            "holdReason": "SENTINEL_ENGAGEMENT_RESET"
+          },
+          {
+            "id": "AK630_PA",
+            "ammo": 1777,
+            "maxAmmo": 2000,
+            "state": "FIRE",
+            "tracking": true,
+            "firing": true,
+            "shotCount": 91,
+            "hitCount": 9,
+            "muzzleEventSerial": 34,
+            "bodyYawRad": 1.31,
+            "elevationRad": 1.12,
+            "holdReason": "SENTINEL_ENGAGEMENT_RESET"
+          },
+          {
+            "id": "AK630_SF",
+            "ammo": 1234,
+            "maxAmmo": 2000,
+            "state": "FIRE",
+            "tracking": true,
+            "firing": true,
+            "shotCount": 92,
+            "hitCount": 10,
+            "muzzleEventSerial": 35,
+            "bodyYawRad": 2.31,
+            "elevationRad": 2.12,
+            "holdReason": "SENTINEL_ENGAGEMENT_RESET"
+          },
+          {
+            "id": "AK630_SA",
+            "ammo": 42,
+            "maxAmmo": 2000,
+            "state": "FIRE",
+            "tracking": true,
+            "firing": true,
+            "shotCount": 93,
+            "hitCount": 11,
+            "muzzleEventSerial": 36,
+            "bodyYawRad": 3.31,
+            "elevationRad": 3.12,
+            "holdReason": "SENTINEL_ENGAGEMENT_RESET"
+          }
+        ],
+        "directors": [
+          {
+            "id": "MR123_PORT",
+            "assignedTrackId": 700,
+            "assignedLocalId": "SENTINEL_ENGAGEMENT_RESET_0",
+            "localFile": {
+              "localId": "SENTINEL_ENGAGEMENT_RESET_0",
+              "cmsTrackId": 700,
+              "hits": 9,
+              "ageS": 0.1,
+              "confirmed": true,
+              "quality": 0.9,
+              "source": "TEST",
+              "truthUsed": false
+            },
+            "measurementAttempts": 10,
+            "measurementAccepted": 5,
+            "bodyYawRad": 0.7,
+            "elevationRad": 0.2,
+            "rngState": 123456
+          },
+          {
+            "id": "MR123_STARBOARD",
+            "assignedTrackId": 701,
+            "assignedLocalId": "SENTINEL_ENGAGEMENT_RESET_1",
+            "localFile": {
+              "localId": "SENTINEL_ENGAGEMENT_RESET_1",
+              "cmsTrackId": 701,
+              "hits": 9,
+              "ageS": 0.1,
+              "confirmed": true,
+              "quality": 0.9,
+              "source": "TEST",
+              "truthUsed": false
+            },
+            "measurementAttempts": 11,
+            "measurementAccepted": 6,
+            "bodyYawRad": 1.7,
+            "elevationRad": 1.2,
+            "rngState": 123457
+          }
+        ],
+        "bullets": 0,
+        "projectileHits": 4,
+        "terminalResults": [
+          {
+            "result": "SENTINEL_ENGAGEMENT_RESET"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "type": "SENTINEL_ENGAGEMENT_RESET",
+            "kind": "SENTINEL_ENGAGEMENT_RESET"
+          }
+        ],
+        "ticks": 0
+      },
+      "after": {
+        "schema": "AEGIS_SOV_C_AK630_MR123_1",
+        "profileRevision": "SOV_C_AK630_MR123_1",
+        "mounts": [
+          {
+            "id": "AK630_PF",
+            "ammo": 1999,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": -1.5102095592472942,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_PA",
+            "ammo": 1777,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": -1.5102095592472942,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_SF",
+            "ammo": 1234,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": 1.6272966250598107,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_SA",
+            "ammo": 42,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": 1.6273365613121986,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          }
+        ],
+        "directors": [
+          {
+            "id": "MR123_PORT",
+            "assignedTrackId": null,
+            "assignedLocalId": null,
+            "localFile": null,
+            "measurementAttempts": 0,
+            "measurementAccepted": 0,
+            "bodyYawRad": -1.5707963267948966,
+            "elevationRad": 0,
+            "rngState": 3643222365
+          },
+          {
+            "id": "MR123_STARBOARD",
+            "assignedTrackId": null,
+            "assignedLocalId": null,
+            "localFile": null,
+            "measurementAttempts": 0,
+            "measurementAccepted": 0,
+            "bodyYawRad": 1.5707963267948966,
+            "elevationRad": 0,
+            "rngState": 4255336931
+          }
+        ],
+        "bullets": 0,
+        "projectileHits": 0,
+        "terminalResults": [],
+        "events": [],
+        "ticks": 0
+      }
+    },
+    "sessionReset": {
+      "lifecycle": {
+        "schema": "AEGIS_LIFECYCLE_STATE_V48_WIP11A",
+        "revision": 10,
+        "lastEvent": "ENTIRE_SESSION_RESET",
+        "shipId": "SHIP_CG52_OWN",
+        "scenarioSeed": 2047861954,
+        "entityCounts": {
+          "harpoons": 0,
+          "harpoonBoosters": 0,
+          "lifeRafts": 0,
+          "activeDecoys": 0,
+          "ships": 2,
+          "aircraft": 0,
+          "surfaceContacts": 0,
+          "hostileMissiles": 0,
+          "asmWreckage": 0,
+          "waterSurfaceEvents": 0,
+          "ordnance": 0,
+          "ramOrdnance": 0,
+          "ciwsProjectiles": 0,
+          "mainGunProjectiles": 0,
+          "tracks": 0,
+          "esmContacts": 0,
+          "terrain": 11
+        }
+      },
+      "refs": {
+        "runtimeRecreated": true,
+        "mountObjectsRecreated": true
+      },
+      "after": {
+        "schema": "AEGIS_SOV_C_AK630_MR123_1",
+        "profileRevision": "SOV_C_AK630_MR123_1",
+        "mounts": [
+          {
+            "id": "AK630_PF",
+            "ammo": 2000,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": -1.5102095592472942,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_PA",
+            "ammo": 2000,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": -1.5102095592472942,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_SF",
+            "ammo": 2000,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": 1.6272966250598107,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          },
+          {
+            "id": "AK630_SA",
+            "ammo": 2000,
+            "maxAmmo": 2000,
+            "state": "IDLE",
+            "tracking": false,
+            "firing": false,
+            "shotCount": 0,
+            "hitCount": 0,
+            "muzzleEventSerial": 0,
+            "bodyYawRad": 1.6273365613121986,
+            "elevationRad": 0,
+            "holdReason": "NO_CUE"
+          }
+        ],
+        "directors": [
+          {
+            "id": "MR123_PORT",
+            "assignedTrackId": null,
+            "assignedLocalId": null,
+            "localFile": null,
+            "measurementAttempts": 0,
+            "measurementAccepted": 0,
+            "bodyYawRad": -1.5707963267948966,
+            "elevationRad": 0,
+            "rngState": 3643222365
+          },
+          {
+            "id": "MR123_STARBOARD",
+            "assignedTrackId": null,
+            "assignedLocalId": null,
+            "localFile": null,
+            "measurementAttempts": 0,
+            "measurementAccepted": 0,
+            "bodyYawRad": 1.5707963267948966,
+            "elevationRad": 0,
+            "rngState": 4255336931
+          }
+        ],
+        "bullets": 0,
+        "projectileHits": 0,
+        "terminalResults": [],
+        "events": [],
+        "ticks": 0
+      },
+      "persistent": {
+        "damage": {
+          "mr123": 0,
+          "ak630": 0
+        },
+        "emcon": {
+          "schema": "AEGIS_SHIP_EMCON_B_2",
+          "profileId": "SOVREMENNY_956",
+          "registryId": "SOV956_EARLY_MR710_MR123_EMITTERS_C",
+          "allRadiationSilent": false,
+          "allRadiationRestoreMasterSilent": null,
+          "categoryPolicy": {
+            "AIR_SEARCH": "RADIATE",
+            "SURFACE_SEARCH": "RADIATE",
+            "NAV": "RADIATE",
+            "FIRE_CONTROL": "RADIATE",
+            "ECM": "RADIATE"
+          },
+          "equipmentOverride": {
+            "OREKH1": "INHERIT",
+            "OREKH2": "INHERIT",
+            "OREKH3": "INHERIT",
+            "OREKH4": "INHERIT",
+            "OREKH5": "INHERIT",
+            "OREKH6": "INHERIT",
+            "BANDSTAND": "INHERIT",
+            "MR_710_FREGAT_MA": "INHERIT",
+            "MR184": "INHERIT",
+            "MR_123_VYMPEL_PORT": "INHERIT",
+            "MR_123_VYMPEL_STARBOARD": "INHERIT"
+          },
+          "revision": 0
+        }
+      }
+    },
+    "core": []
+  },
+  "errors": []
+}

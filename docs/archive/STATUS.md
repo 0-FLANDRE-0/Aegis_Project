@@ -1,11 +1,12 @@
-# 현재 상태 (2026-12-15 SOV_C CIWS 설계 준비 기준)
+# 현재 상태 (2026-12-15 SOV_C CIWS 구현 후보 기준)
 
-## SOV_C 설계 준비
+## SOV_C 현재 인계
 
-- `sovremenny-ciws-c`에서 제품 코드 변경 없이 AK-630M/MR-123 권위·배선·차폐 계약을 고정했다. 권위 제품은 계속 SOV_B HTML/SHA다.
-- SOV_A exact 원본 48,925삼각형을 오프라인으로 검사해 AK-630 4기와 MR-123 2기의 body-frame 피벗, 회전 총구 원점과 2° 방위/고각 차폐 증거를 생성했다. live Three.js/renderer/truth 참조는 0이다.
-- 포좌 4기는 integral search/track radar 및 emitter가 없고, 좌·우현 외부 MR-123 각 1기가 같은 현 두 포좌에 한 표적의 측정을 제공한다. 3D는 향후 2D fixed-step snapshot만 읽는다.
-- 구현 전 미동결 항목은 AK-630 탄도·분산·발사율/탄약, 포탑 구동, MR-123 RF/측정·반응시간과 광학 예비 통제다. 상세는 `docs/sovremenny/C/`를 따른다.
+- `sovremenny-ciws-c`에서 SOV_B 위에 초기형 Project 956의 MR-123 Vympel 2기와 AK-630M 4기를 근접방어 전용으로 연결했다. 결과 제품은 `Aegis_SIM_v48_WIP_SOV_C.html`, 22,258,087 bytes, SHA-256 `46790e9d4677eb8980f1a86ff7525d0807ff072a1ab2537ac710395c3789bd33`이다.
+- AK-630에는 자체 탐색·추적 레이더와 emitter가 없다. MR-710 관측 cue 뒤 현별 MR-123이 독립 RF 측정/local file을 만들고 같은 현 두 포좌가 이를 사용한다. 반대 현과 공격 무장 경로는 계속 분리·폐쇄된다.
+- 48,925삼각형 원본에서 1° 보수 차폐 마스크를 오프라인 생성했다. fixed-step 2D가 포좌·지시기·피해 권위이며 3D는 13개 가동 joint를 read-only snapshot으로 표시한다.
+- 12 km 자연 CG 하푼 시험은 좌현·좌현 반복·우현 모두 3발 직격 뒤 `AK630_STRUCTURAL_FAILURE`, SOV 피격 0이다. MR-123 또는 MR-710 침묵 대조군은 발사 0, 하푼 명중 1로 기능 의존성을 확인했다.
+- 최종 제한 게이트는 static 22/22, CIWS 25/25, lifecycle 32/32, 자연전투 60/60, WebGL 8/8과 기존 DDG/CG paired PASS다. 광역 회귀와 실제 모바일 GPU 계측은 이 단계에서 실행하지 않았다.
 
 ## SOV_B 현재 인계
 

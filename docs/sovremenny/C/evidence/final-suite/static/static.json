@@ -1,0 +1,219 @@
+{
+  "schema": "AEGIS_SOV_C_STATIC_GATE_1",
+  "pass": true,
+  "checks": {
+    "baselinePinned": true,
+    "baselineJavascriptPinned": true,
+    "candidateOutputName": true,
+    "deterministicExactRebuild": true,
+    "onlyPackedMainChanged": true,
+    "candidateJavascriptUtf8": true,
+    "allBaselineAnchorsUnique": true,
+    "runtimeHelpersExactlyOnce": true,
+    "runtimeMaskCanonicalExact": true,
+    "runtimeMaskTokenConsumed": true,
+    "runtimeMaskSixSources": true,
+    "protectedCoreExact": true,
+    "intentionalFunctionsChangedOnlyOnce": true,
+    "profilePatchBeforeFreeze": true,
+    "sovCloseInFactoryDispatch": true,
+    "sovPrepareReturnsContext": true,
+    "sovFixedStepNarrowException": true,
+    "renderUsesPresentationSnapshot": true,
+    "renderAdaptersReadSnapshotOnly": true,
+    "inactiveFunctionalSourceBoxesReplaced": true,
+    "buildMetadataConsistent": true,
+    "javascriptSyntax": true
+  },
+  "baseline": {
+    "name": "Aegis_SIM_v48_WIP_SOV_B.html",
+    "bytes": 22233567,
+    "sha256": "8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e",
+    "javascriptSha256": "bc9131204cc7ff8c2f1019e24b1848c25f46028b5642aa4b3f3aaec6f2071df3"
+  },
+  "candidate": {
+    "name": "Aegis_SIM_v48_WIP_SOV_C.html",
+    "bytes": 22258087,
+    "sha256": "46790e9d4677eb8980f1a86ff7525d0807ff072a1ab2537ac710395c3789bd33",
+    "javascriptSha256": "797e34f1da5c6dcef6ab8bbbfccf0b79e1c75b2d48eaa6ebf052604873a99720"
+  },
+  "inputs": {
+    "runtime": "docs/sovremenny/C/sov_c_runtime.js",
+    "runtimeSha256": "5824ec502b6e325d504ce2fc60b72b8670e285fcfc35dd6ac5dfc8e684a49685",
+    "mask": "docs/sovremenny/C/runtime-mask.json",
+    "maskCanonicalSha256": "ab47bde6d9e19a0b3221e838a6496f8d55446eb3d283055c5dfdfc579b21e99e",
+    "bundleSha256": "603348fe6ba89ff001370671dddefcfcf22e5fd73ebf59ab1205ea8edac2d12e"
+  },
+  "anchorCountsInBaseline": {
+    "runtimeInsertion": 1,
+    "profileFreeze": 1,
+    "closeInFactory": 1,
+    "prepareWeapons": 1,
+    "stepWeapons": 1,
+    "rendererSync": 1,
+    "rendererAudit": 1,
+    "renderSnapshot": 1,
+    "geometrySource": 1,
+    "damageBoxes": 1
+  },
+  "runtimeHelperCountsInCandidate": {
+    "sovCProfilePatchC": 1,
+    "sovCCreateCloseInRuntimeC": 1,
+    "sovCPrepareWeaponsC": 1,
+    "sovCHasActiveCloseInC": 1,
+    "sovCRenderCloseInSnapshotC": 1,
+    "sovCRenderSyncFittingsC": 1,
+    "sovCRenderSyncCiwsC": 1,
+    "sovCRenderContractAuditC": 1,
+    "sovCDamageBoxesC": 1
+  },
+  "protectedFunctions": {
+    "trackEkfPredict": {
+      "baseline": [
+        "b7d312f22292cedc3262cd3fb5ce35a8dae3690d55a5333dd712707bf831ed65"
+      ],
+      "candidate": [
+        "b7d312f22292cedc3262cd3fb5ce35a8dae3690d55a5333dd712707bf831ed65"
+      ]
+    },
+    "trackEkfUpdateRadar": {
+      "baseline": [
+        "d44968d9ecffbf72c0955b53295dbe751e967ca27ab2be3926b2ef965848e1ab"
+      ],
+      "candidate": [
+        "d44968d9ecffbf72c0955b53295dbe751e967ca27ab2be3926b2ef965848e1ab"
+      ]
+    },
+    "shipboardRadarEchoFieldWip13B13": {
+      "baseline": [
+        "b0a5943880d27396e15cc8bc913782fa127b651f7e733b194be6d43a84caa0aa"
+      ],
+      "candidate": [
+        "b0a5943880d27396e15cc8bc913782fa127b651f7e733b194be6d43a84caa0aa"
+      ]
+    },
+    "radarHorizonKm": {
+      "baseline": [
+        "7c4dca0952d494798ec2147ec0bd95e2a8fa748dc20aa331ddd75da346b4c576"
+      ],
+      "candidate": [
+        "7c4dca0952d494798ec2147ec0bd95e2a8fa748dc20aa331ddd75da346b4c576"
+      ]
+    },
+    "emconEquipmentDecisionB": {
+      "baseline": [
+        "1eb8049082789a03bc2be3f5d18f12a40c45edc80826eb27492738224f4d759b"
+      ],
+      "candidate": [
+        "1eb8049082789a03bc2be3f5d18f12a40c45edc80826eb27492738224f4d759b"
+      ]
+    },
+    "networkFixedStepG": {
+      "baseline": [
+        "8dc4b2bdf404345221d0be9896dbe6d78fe47d1fba7c5eaccd4b85ebb770975a"
+      ],
+      "candidate": [
+        "8dc4b2bdf404345221d0be9896dbe6d78fe47d1fba7c5eaccd4b85ebb770975a"
+      ]
+    },
+    "attackEvaluateH3": {
+      "baseline": [
+        "4148356fe29ea197197fd698307e573d25512c89563ddd7a2eaab82f18acc7e0"
+      ],
+      "candidate": [
+        "4148356fe29ea197197fd698307e573d25512c89563ddd7a2eaab82f18acc7e0"
+      ]
+    },
+    "defenseStepE": {
+      "baseline": [
+        "c02383e539034242c1a4edae2a15d032cb75e698d8a723b1d4dce040e1f057cc"
+      ],
+      "candidate": [
+        "c02383e539034242c1a4edae2a15d032cb75e698d8a723b1d4dce040e1f057cc"
+      ]
+    },
+    "computeInterceptPk": {
+      "baseline": [
+        "b7f33926f561be2d9cc599ac3dd6f413a34fe1c3fda702eb38dd862e7727dfd9",
+        "1bbc9db819ead9e5aa50f6d06f1a9f4bf053d0d6bace701a7464adc2e14dd35d"
+      ],
+      "candidate": [
+        "b7f33926f561be2d9cc599ac3dd6f413a34fe1c3fda702eb38dd862e7727dfd9",
+        "1bbc9db819ead9e5aa50f6d06f1a9f4bf053d0d6bace701a7464adc2e14dd35d"
+      ]
+    },
+    "applyInterceptResult": {
+      "baseline": [
+        "1811ad18283471163db82b35594f4e0b4e832c65ddf79b0fbc4c3e29d55f2f15",
+        "18884dd48907031725b5b44df7e38af5e6bc0d3481cb2a6480be1e15447caf7a",
+        "c61dbdb9fbd0bb6f03d85b0bc56da48461576e432aa3fe8acd9c28633964ba77"
+      ],
+      "candidate": [
+        "1811ad18283471163db82b35594f4e0b4e832c65ddf79b0fbc4c3e29d55f2f15",
+        "18884dd48907031725b5b44df7e38af5e6bc0d3481cb2a6480be1e15447caf7a",
+        "c61dbdb9fbd0bb6f03d85b0bc56da48461576e432aa3fe8acd9c28633964ba77"
+      ]
+    }
+  },
+  "intentionallyChangedFunctions": {
+    "makeSovProfileA": {
+      "baseline": [
+        "74937acd7eed234710194d746fa76dac1ea6383979f004182eb7e03e21b28662"
+      ],
+      "candidate": [
+        "144da13da55eb7b15c5e398e231c44af5d06de89dca5a047ef8407cee5438762"
+      ]
+    },
+    "createProfileCloseInRuntimeA": {
+      "baseline": [
+        "6018dccb62191e9c68393c25d11a341099f0cea29eaa7d3c9d43078958ad0396"
+      ],
+      "candidate": [
+        "54a6db8a03752c22b6cc8b1ce10a80a91fa5328c0577e21fbd5420453ed1da07"
+      ]
+    },
+    "prepareWeaponsD": {
+      "baseline": [
+        "21ba60891540a2870e64f9b54f1608ee0535127050f28629d771143b7ee7f1b0"
+      ],
+      "candidate": [
+        "826cc7f45ff025b2e90b6414bb29874c5634543b1fbf3add5d9b2d9f59f2de43"
+      ]
+    },
+    "stepWeaponsD": {
+      "baseline": [
+        "9a97558dd34c655a2363c3bc517062591b879215f0b586b174feb69baf53d7d2"
+      ],
+      "candidate": [
+        "b6b9825ba0ddb4b6ed0cb546051d83e8ab423e52b681e46cb305c7e4bf56e801"
+      ]
+    },
+    "sovGeometryA": {
+      "baseline": [
+        "93d251a1fad708674616846801458ba73da0abc60a4c6d369732ea120976a87c"
+      ],
+      "candidate": [
+        "a70841fd6f855fb6cd29e0a225a46a926e6ecb9fda87dfe66f37f8ea14860113"
+      ]
+    },
+    "physicalShipRenderStateB": {
+      "baseline": [
+        "c84d05f486bba386d4d7f712baa82ae7c441c0a7ec3c542ca3c5615c4a5aad11"
+      ],
+      "candidate": [
+        "9f3349759889ff0235ee415073b7acf1e5bc5eb3df046f2be9d59aa8a2679a1f"
+      ]
+    }
+  },
+  "buildMetadata": {
+    "baselineHtmlSha256": "8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e",
+    "baselineJavascriptSha256": "bc9131204cc7ff8c2f1019e24b1848c25f46028b5642aa4b3f3aaec6f2071df3",
+    "candidateJavascriptSha256": "797e34f1da5c6dcef6ab8bbbfccf0b79e1c75b2d48eaa6ebf052604873a99720",
+    "candidateHtmlSha256": "46790e9d4677eb8980f1a86ff7525d0807ff072a1ab2537ac710395c3789bd33",
+    "candidateHtmlBytes": 22258087,
+    "runtimeSha256": "5824ec502b6e325d504ce2fc60b72b8670e285fcfc35dd6ac5dfc8e684a49685",
+    "maskCanonicalSha256": "ab47bde6d9e19a0b3221e838a6496f8d55446eb3d283055c5dfdfc579b21e99e",
+    "bundleSha256": "603348fe6ba89ff001370671dddefcfcf22e5fd73ebf59ab1205ea8edac2d12e"
+  },
+  "javascriptSyntaxStderr": ""
+}
