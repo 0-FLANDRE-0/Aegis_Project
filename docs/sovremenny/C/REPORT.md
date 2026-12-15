@@ -6,13 +6,14 @@
 |---|---|
 | `IMPLEMENTED` | AK-630M 4기, MR-123 2기, MR-710 cue, fixed-step RF/local file/탄도/피해, 1° 차폐, EMCON·손상, read-only 3D |
 | `TESTED` | 최종 제한 suite PASS: 정적 22/22, 장비 25/25, lifecycle 32/32, 자연전투 60/60, WebGL 8/8, DDG/CG legacy 비교 |
-| `APPROVED` | 사용자가 승인한 SOV_C 근접방어 범위와 외부 지시기 구조. 최종 PR/병합/release 승인은 별도 |
+| `APPROVED` | 사용자가 승인한 SOV_C 근접방어 범위와 외부 지시기 구조. PR #82 제출 완료, 병합/release 승인은 별도 |
 | `UNRESOLVED` | 이 단계에서 제외한 공격 무장·광학 예비 통제·재장전, MAX_THREAT 광역 회귀와 실제 휴대폰 GPU 성능 |
-| `RELEASE` | **아님**. 현재 후보는 WIP이며 PR/병합/release/tag 상태를 주장하지 않음 |
+| `RELEASE` | **아님**. PR #82는 OPEN이며 병합/release/tag는 수행하지 않음 |
 
 작성 시점 작업 브랜치는 `sovremenny-ciws-c`, 기반 commit은
-`cecab86439e2992b180f47210885dfdc5c64f493`이다. 구현 파일과 제품은 아직
-worktree 산출물이다.
+`cecab86439e2992b180f47210885dfdc5c64f493`이다. 제품 artifact commit은
+`e269139443da05d78706d50f3cc2e133c0caa4c2`이며, PR #82는
+`sovremenny-ciws-c -> sovremenny-sensor-b`로 제출했다.
 
 ## 2. 기준과 변경 범위
 
@@ -172,12 +173,25 @@ snapshot에 truth reference는 없었으며 synthetic sensor source도 없었다
 builder가 기록한 runtime+canonical-mask bundle SHA-256은
 `603348fe6ba89ff001370671dddefcfcf22e5fd73ebf59ab1205ea8edac2d12e`다.
 
+### 6.1 원격 제출 확인
+
+- artifact commit `e269139443da05d78706d50f3cc2e133c0caa4c2`의 Git blob과
+  `raw.githubusercontent.com` 전체 응답을 각각 읽어 HTML·실행 ZIP·보고서
+  ZIP의 bytes/SHA가 당시 로컬 제출값과 exact임을 확인했다.
+- PR #82의 첫 current-candidate Actions run `49506797943`, job
+  `152410909885`는 14분 36초에 SUCCESS했다. manifest, exact rebuild,
+  static audit, disposable diagnostic, 최종 제한 Chromium gate와 evidence
+  upload가 모두 통과했다. artifact id는 `16863387843`, artifact SHA-256은
+  `6b0156c4200359432cbf1e3d96660c3d38fdc7c7b885cb487a4e6da5215f1edb`다.
+- 이 closure 문서 편집은 제품 HTML과 게임 코드를 바꾸지 않는다. 최종
+  보고서 ZIP 값은 루트 `PACKAGE_CHECKSUMS_v48_WIP_SOV_C.txt`를 권위로 한다.
+
 ## 7. 제외 범위와 후속 제출 절차
 
-### 제출 단계에서 남은 것
+### 제출 상태와 남은 사용자 결정
 
-- 원격 push 뒤 GitHub branch의 전체 bytes/SHA readback
-- PR/병합/release 여부에 대한 사용자 결정
+- manifest/checksum, 원격 bytes/SHA readback, PR #82 생성과 첫 Actions SUCCESS 완료
+- PR #82 병합 여부와 이후 release/tag 여부는 사용자 결정
 
 ### 이 단계에서 의도적으로 하지 않은 것
 

@@ -25,7 +25,7 @@ The HTML archive contains one executable HTML. The report archive contains no HT
 | `docs/sovremenny/C/DESIGN.md` | 15096 | `390b543acbcae8b25efe8f0968f6807f1080438c88993e5c45d3ab5e3b665baa` |
 | `docs/sovremenny/C/GEOMETRY_AUDIT.md` | 3816 | `32dc673967d7418344b56d9656b8acfce43b9a6f4be15e4566588e0fdb03b00f` |
 | `docs/sovremenny/C/README.md` | 2461 | `85dd20a39fe4c7affb315783614f064fcaa1687efff20de7aafeff4e8185e372` |
-| `docs/sovremenny/C/REPORT.md` | 10713 | `6e8758c38a224fde3fb1009029641a270528c25a31625f12efad5c1fed6a56d5` |
+| `docs/sovremenny/C/REPORT.md` | 11680 | `c5b7c6c2f6a31263a9f8fe2cd4a7646e6d41bc43342b26c5c9cc0476008835ee` |
 | `docs/sovremenny/C/audit_geometry.py` | 21213 | `bfd28de518f405d4b14f7ef62a0141d86abd6065cd6ac0be4ea3ef8a53b7ab44` |
 | `docs/sovremenny/C/build.py` | 14706 | `16d141a7f7ad83e9d3f66b62abd8692980a345824eb6fbee18ab2b2fd86c10bf` |
 | `docs/sovremenny/C/build_runtime_mask.py` | 12992 | `6099bf2cc4ab6d388e4679a87daea985a2ca2fb36e07b7b656d27492e8019fbd` |
@@ -51,4 +51,4 @@ The HTML archive contains one executable HTML. The report archive contains no HT
 | `docs/sovremenny/C/verify_lifecycle.py` | 24778 | `cd4b64851afaf237b76149ed3d46113b1de6c0b34c47020f9f6a31c674b99939` |
 | `docs/sovremenny/C/verify_static.py` | 9429 | `061563bae4c899d629703e842399e8a9d87329d6a2dc4bfdc787d89d312798f6` |
 | `docs/sovremenny/C/verify_visual.py` | 9683 | `42a47ee2277df59bea67eeebdec79a3dbc6dc2d1a259f8d1c3659e4078fea312` |
-| `docs/sovremenny/C/CHECKSUMS.sha256` | 4144 | `008dff718c93b3ccb2b100300186736eb4ddaa8820f13759f5fc8f877bc1383c` |
+| `docs/sovremenny/C/CHECKSUMS.sha256` | 4144 | `dd636dc888fcdf2934954766a05136cddc5fa64fc10da41725ccac53759b215c` |
