@@ -25,12 +25,16 @@ def main() -> None:
         page.evaluate("""()=>{window.requestAnimationFrame=window.requestAnimationFrame;const d=__NAVAL_SIM_DIAG__,r=__AEGIS_ENGAGEMENT_RUNTIME__.ships.get('SHIP_SCENARIO_ENEMY_A');d.setTerrainDiagBypass(true);d.wip13a3SetManualWeather({hsM:0,windSpeedMps:0,precipitation01:0});r.dynamics.haltHorizontalContact();Object.assign(r.navigation,{speed:0,targetSpeedKt:0,vx:0,vy:0});d.stepTicks(30);}""")
         page.evaluate("""async()=>{const v=__WIP148_3D_VIEW__;await v.open();v.c12ApplyPreset('LOW');v.focusPhysicalShipB('SHIP_SCENARIO_ENEMY_A');v.orbit.distance=210;}""")
         page.wait_for_function("__WIP148_3D_VIEW__.navalShipPresentersB.has('SHIP_SCENARIO_ENEMY_A')", timeout=90_000)
-        page.wait_for_timeout(500)
+        # The simulation is deliberately paused.  Synchronize the read-only
+        # presentation explicitly instead of waiting for an arbitrary RAF.
+        # A throttled headless runner can otherwise leave the antenna exactly
+        # one render frame behind the fixed-step sensor state.
+        page.evaluate("__WIP148_3D_VIEW__.render(performance.now())")
         active = page.evaluate("""()=>{const v=__WIP148_3D_VIEW__,p=v.navalShipPresentersB.get('SHIP_SCENARIO_ENEMY_A'),n=p._sovAssetA.nodes.get('fregat_yaw');return {audit:v.physicalFleetAuditB(),rotation:n.rotation.y,visible:n.visible,position:{x:n.position.x,y:n.position.y,z:n.position.z},snapshot:__SOV_B__.snapshot()};}""")
         page.screenshot(path=str(args.out / "mr710-active.png"))
-        page.evaluate("__NAVAL_SIM_DIAG__.stepTicks(30)"); page.wait_for_timeout(300)
+        page.evaluate("()=>{__NAVAL_SIM_DIAG__.stepTicks(30);__WIP148_3D_VIEW__.render(performance.now());}")
         moved = page.evaluate("""()=>{const p=__WIP148_3D_VIEW__.navalShipPresentersB.get('SHIP_SCENARIO_ENEMY_A'),n=p._sovAssetA.nodes.get('fregat_yaw');return {rotation:n.rotation.y,visible:n.visible,snapshot:__SOV_B__.snapshot()};}""")
-        page.evaluate("__NAVAL_SIM_DIAG__.fleetCommandG('SHIP_SCENARIO_ENEMY_A',{action:'EMCON',enabled:true});__NAVAL_SIM_DIAG__.stepTicks(60)"); page.wait_for_timeout(300)
+        page.evaluate("()=>{__NAVAL_SIM_DIAG__.fleetCommandG('SHIP_SCENARIO_ENEMY_A',{action:'EMCON',enabled:true});__NAVAL_SIM_DIAG__.stepTicks(60);__WIP148_3D_VIEW__.render(performance.now());}")
         silent = page.evaluate("""()=>{const p=__WIP148_3D_VIEW__.navalShipPresentersB.get('SHIP_SCENARIO_ENEMY_A'),n=p._sovAssetA.nodes.get('fregat_yaw');return {rotation:n.rotation.y,visible:n.visible,snapshot:__SOV_B__.snapshot()};}""")
         page.screenshot(path=str(args.out / "mr710-emcon.png"))
         read_only = page.evaluate("""()=>{const d=__NAVAL_SIM_DIAG__,v=__WIP148_3D_VIEW__,before=JSON.stringify(d.operationalImportMutationFingerprintV48Wip11B());for(let i=0;i<8;i++)v.renderer.render(v.scene,v.camera);v.renderer.getContext().finish();return {same:before===JSON.stringify(d.operationalImportMutationFingerprintV48Wip11B()),glError:v.renderer.getContext().getError()};}""")

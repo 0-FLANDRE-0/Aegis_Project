@@ -28,7 +28,15 @@ def main() -> None:
         row = {"suite": name, "status": "PASS" if run.returncode == 0 else "FAIL", "exitCode": run.returncode, "wallS": time.perf_counter() - t0, "stdout": run.stdout[-4000:], "stderr": run.stderr[-4000:]}
         rows.append(row); (args.out / "progress.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
         print(json.dumps({key: row[key] for key in ["suite", "status", "wallS"]}), flush=True)
-        if run.returncode: break
+        if run.returncode:
+            # GitHub Actions previously exposed only the suite name while the
+            # actionable check list remained captured in progress.json.  Echo
+            # bounded diagnostics without changing any gate or expectation.
+            if row["stdout"]:
+                print(f"--- {name} stdout ---\n{row['stdout']}", flush=True)
+            if row["stderr"]:
+                print(f"--- {name} stderr ---\n{row['stderr']}", file=sys.stderr, flush=True)
+            break
     result = {"schema": "AEGIS_SOV_B_SUITE_1", "pass": len(rows) == len(jobs) and all(row["status"] == "PASS" for row in rows), "rows": rows, "wallS": time.perf_counter() - started}
     (args.out / "SUMMARY.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     raise SystemExit(0 if result["pass"] else 1)

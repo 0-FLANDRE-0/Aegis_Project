@@ -10,7 +10,7 @@
 | 결과 크기 | 22,233,567 bytes |
 | 결과 SHA-256 | `8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e` |
 | 결과 JS SHA-256 | `bc9131204cc7ff8c2f1019e24b1848c25f46028b5642aa4b3f3aaec6f2071df3` |
-| 최종 묶음 | PASS, 293.316초 |
+| 최종 묶음 | PASS, 293.316초 (최초); Actions 동등 환경 재검증 PASS, 311.240초 |
 | Pull request | #81 (`sovremenny-sensor-b` → `defense-ooda-a`) |
 
 ## 2. IMPLEMENTED
@@ -56,6 +56,14 @@ viewer v9.1 `fregat_yaw`의 `MODEL_REGISTRATION`이다.
 | 자연 센서 | 22/22 PASS | 80초, 동일 seed 반복 byte-exact, page/core error 0 |
 | 실제 3D | 7/7 PASS | hierarchy, 회전, EMCON 정지, 손상 비표시, read-only, GL error 0 |
 | 기존 DDG/CG | 42/42 PASS | 두 함종 × idle/raid/damaged, 물리·combat RNG·observer·offboard 비교 |
+
+GitHub Actions run `49475545313`에서는 제품 결함이 아닌 시각 검증기의
+임의 RAF 대기 때문에 3D 회전 표본이 한 프레임 뒤처졌다. 동일
+Playwright 1.55/Chromium 140에서 이를 재현했고, fixed tick 뒤 기존
+read-only 렌더 어댑터를 명시적으로 한 번 실행하도록 검증기만 수정했다.
+수정 후 시각 게이트 5회 연속 7/7, 전체 게이트도 다시 통과했다. 제품
+HTML bytes/SHA, 기대값 및 허용오차는 바뀌지 않았다. 실패 증거와 수치는
+`ACTIONS_VISUAL_SYNC_CLOSURE.md`에 보존했다.
 
 자연 장면에는 항공기 14기가 있었고 SOV_B는 최종 11개 confirmed track
 (AIR 10, SURFACE 1)을 유지했다. 296 plots 중 276이 기존 track에 연관되고

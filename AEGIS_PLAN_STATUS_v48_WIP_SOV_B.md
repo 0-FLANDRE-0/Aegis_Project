@@ -25,6 +25,10 @@
 - Existing DDG/CG paired regression 42/42.
 - Deterministic exact rebuild and repeated natural scene exact.
 - Page/core/GL errors 0.
+- Actions run `49475545313` exposed a one-frame test synchronization race, not
+  a product-state difference. It was reproduced under Playwright 1.55,
+  corrected with an explicit read-only render sync, then passed 5/5 repeated
+  visual runs and the complete ordered gate without changing product bytes.
 
 ## APPROVED
 
