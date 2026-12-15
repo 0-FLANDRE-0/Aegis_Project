@@ -1,3 +1,10 @@
+## 최신 누적 작업 — SOV_B 초기형 MR-710 센서
+
+- `defense-ooda-a@4aee9f4` 위 `sovremenny-sensor-b` 후보는 기존 SOV_A 비무장 NPC에 초기 Project 956의 `MR-710 Fregat-MA / Top Steer` 탐색레이더만 연결한다. 후기 `MR-760 / Top Plate`, 우라간/9M38, MR-90, Moskit, AK-130/630, EW, Ka-27은 아직 비활성이다.
+- 결과 제품은 `Aegis_SIM_v48_WIP_SOV_B.html`(22,233,567 bytes, SHA-256 `8b66c1da…93540e`)이다. 익명 RF echo→잡음 측정→TRACK-B/EKF, 독립 fixed-step 회전/RNG, 물리 방사·ESM, 정확한 EMCON 장비 바인딩, 손상·저장, read-only 3D 회전을 구현했다.
+- 최종 게이트는 정적 17/17, 자연 센서 22/22, software-WebGL 7/7, 기존 DDG/CG 쌍대 42/42 PASS다. 80초 자연 장면에서 14기 중 AIR 10 + SURFACE 1의 confirmed track, MR-710 ESM 접촉 1개/798 hits, page/core/GL error 0을 기록했다.
+- 공개 230km는 전투기급 탐지거리 2차 자료다. 게임 계기 상한을 230km로 둔 것은 `SIM_TUNED`이며 실제 장비 인증값으로 주장하지 않는다. 상세는 `docs/sovremenny/B/REPORT.md`를 따른다. main/기준 브랜치 병합, release, tag는 사용자 결정 전 수행하지 않는다.
+
 ## 최신 작업 — DEFENSE_OODA_A 함별 방어 판단 완료 후보
 
 - `defense-ooda-a` 결과 제품은 `Aegis_SIM_v48_WIP_DEFENSE_OODA_A.html`(22,226,343 bytes, SHA-256 `1d2b25cd…d13d`)이다. DDG/CG가 하나의 ShipProfile 기반 owner-local OODA 엔진을 사용하며 OBSERVE/ORIENT/DECIDE/READY, 슬롯·대기열·fixed-step 지연, 승조원/손상/현대화 처리량과 native 상한 이하 살보 권고를 제공한다.
