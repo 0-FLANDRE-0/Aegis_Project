@@ -55,6 +55,11 @@ STAGE_POLICY = {
         "pullRequest": 81,
         "baselineSha256": "1d2b25cd22813c0187d8578e1cd1489f821222674ecb01cddd344f98da88d13d",
     },
+    "SOV_C": {
+        "branch": "sovremenny-ciws-c",
+        "pullRequest": 82,
+        "baselineSha256": "8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e",
+    },
 }
 
 

@@ -1,0 +1,103 @@
+[
+  {
+    "suite": "static",
+    "status": "PASS",
+    "exitCode": 0,
+    "wallS": 11.59513124500154,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/sovremenny/C/verify_static.py",
+      "Aegis_SIM_v48_WIP_SOV_B.html",
+      "Aegis_SIM_v48_WIP_SOV_C.html",
+      "docs/sovremenny/C/evidence/final-suite/static"
+    ],
+    "stdout": "{\"pass\": true, \"checks\": 22, \"failed\": []}\n",
+    "stderr": ""
+  },
+  {
+    "suite": "geometry-mask",
+    "status": "PASS",
+    "exitCode": 0,
+    "wallS": 0.18603772599817603,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/sovremenny/C/build_runtime_mask.py",
+      "--check"
+    ],
+    "stdout": "{\"bytes\": 42973, \"bytesPerSource\": 4995, \"cellsPerSource\": 39960, \"mode\": \"CHECK\", \"output\": \"/workspace/Aegis_Project/docs/sovremenny/C/runtime-mask.json\", \"schema\": \"SOV_C_OCCLUSION_MASK_1\", \"sha256\": \"f37ee0eebb0b91bcc4afc33e074d31f9c133152dfae90ab3d1baeadcc397d341\", \"sources\": 6}\n",
+    "stderr": ""
+  },
+  {
+    "suite": "ciws-contract",
+    "status": "PASS",
+    "exitCode": 0,
+    "wallS": 16.77000420799959,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/sovremenny/C/verify_ciws.py",
+      "Aegis_SIM_v48_WIP_SOV_C.html",
+      "docs/sovremenny/C/evidence/final-suite/ciws"
+    ],
+    "stdout": "{\"pass\": true, \"checks\": 25, \"failed\": [], \"errors\": []}\n",
+    "stderr": ""
+  },
+  {
+    "suite": "lifecycle",
+    "status": "PASS",
+    "exitCode": 0,
+    "wallS": 15.07854791799764,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/sovremenny/C/verify_lifecycle.py",
+      "Aegis_SIM_v48_WIP_SOV_C.html",
+      "docs/sovremenny/C/evidence/final-suite/lifecycle"
+    ],
+    "stdout": "{\"status\": \"PASS\", \"pass\": true, \"checks\": 32, \"failed\": [], \"blockers\": [], \"errors\": []}\n",
+    "stderr": ""
+  },
+  {
+    "suite": "natural-combat",
+    "status": "PASS",
+    "exitCode": 0,
+    "wallS": 141.1861560269972,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/sovremenny/C/verify_combat.py",
+      "Aegis_SIM_v48_WIP_SOV_C.html",
+      "docs/sovremenny/C/evidence/final-suite/combat"
+    ],
+    "stdout": "{\"pass\": true, \"checks\": 60, \"failed\": [], \"errors\": []}\n",
+    "stderr": ""
+  },
+  {
+    "suite": "visual",
+    "status": "PASS",
+    "exitCode": 0,
+    "wallS": 39.073990900000354,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/sovremenny/C/verify_visual.py",
+      "Aegis_SIM_v48_WIP_SOV_C.html",
+      "docs/sovremenny/C/evidence/final-suite/visual"
+    ],
+    "stdout": "{\"pass\": true, \"checks\": 8, \"failed\": [], \"errors\": [], \"screenshot\": \"docs/sovremenny/C/evidence/final-suite/visual/sov-c-webgl-pc.png\"}\n",
+    "stderr": ""
+  },
+  {
+    "suite": "legacy-ddg-cg",
+    "status": "PASS",
+    "exitCode": 0,
+    "wallS": 181.45114538100097,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/helicopter/F/verify_regression.py",
+      "Aegis_SIM_v48_WIP_SOV_B.html",
+      "Aegis_SIM_v48_WIP_SOV_C.html",
+      "docs/sovremenny/C/evidence/final-suite/paired",
+      "--baseline-only",
+      "--exclude-defense-ooda-a"
+    ],
+    "stdout": "{\"ship\": \"DDG_119_LATE_FLIGHT_IIA\", \"scenario\": \"idle\", \"version\": \"baseline\", \"elapsedMs\": 705.5}\n{\"ship\": \"DDG_119_LATE_FLIGHT_IIA\", \"scenario\": \"idle\", \"version\": \"candidate\", \"elapsedMs\": 703.4000000022352}\n{\"ship\": \"DDG_119_LATE_FLIGHT_IIA\", \"scenario\": \"raid\", \"version\": \"baseline\", \"elapsedMs\": 6856.800000000745}\n{\"ship\": \"DDG_119_LATE_FLIGHT_IIA\", \"scenario\": \"raid\", \"version\": \"candidate\", \"elapsedMs\": 7356.199999999255}\n{\"ship\": \"DDG_119_LATE_FLIGHT_IIA\", \"scenario\": \"damaged\", \"version\": \"baseline\", \"elapsedMs\": 890.1999999992549}\n{\"ship\": \"DDG_119_LATE_FLIGHT_IIA\", \"scenario\": \"damaged\", \"version\": \"candidate\", \"elapsedMs\": 890.8999999985099}\n{\"ship\": \"CG_52_LATE_TICONDEROGA\", \"scenario\": \"idle\", \"version\": \"baseline\", \"elapsedMs\": 849.8000000007451}\n{\"ship\": \"CG_52_LATE_TICONDEROGA\", \"scenario\": \"idle\", \"version\": \"candidate\", \"elapsedMs\": 911.4000000022352}\n{\"ship\": \"CG_52_LATE_TICONDEROGA\", \"scenario\": \"raid\", \"version\": \"baseline\", \"elapsedMs\": 7551}\n{\"ship\": \"CG_52_LATE_TICONDEROGA\", \"scenario\": \"raid\", \"version\": \"candidate\", \"elapsedMs\": 7470.60000000149}\n{\"ship\": \"CG_52_LATE_TICONDEROGA\", \"scenario\": \"damaged\", \"version\": \"baseline\", \"elapsedMs\": 1605.5}\n{\"ship\": \"CG_52_LATE_TICONDEROGA\", \"scenario\": \"damaged\", \"version\": \"candidate\", \"elapsedMs\": 1495.300000000745}\n{\"pass\": true, \"failed\": []}\n",
+    "stderr": ""
+  }
+]

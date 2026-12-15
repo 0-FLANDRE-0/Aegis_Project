@@ -1,4 +1,11 @@
-## 최신 누적 작업 — SOV_B 초기형 MR-710 센서
+## 최신 누적 작업 — SOV_C MR-123 / AK-630M 근접방어
+
+- `sovremenny-ciws-c` 후보는 SOV_B의 초기형 MR-710 관측 그림에 현별 MR-123 Vympel 2기와 AK-630M 4기를 근접방어 전용으로 연결한다. AK-630 자체 레이더/emitter는 없고 MR-710 cue만으로는 발사하지 않는다.
+- 결과 제품은 `Aegis_SIM_v48_WIP_SOV_C.html`(22,258,087 bytes, SHA-256 `46790e9d…bd33`)이다. 1° 오프라인 차폐, 독립 MR-123 RF/local file, 30 mm 점질량 탄도·swept hit·기존 ASM subsystem/구조 피해, exact EMCON/손상, save/load/reset과 read-only 3D를 구현했다.
+- 12 km 실제 CG 하푼은 좌·우현 모두 3발 직격 후 구조 파괴되어 SOV 피격 0이다. MR-123 또는 MR-710을 침묵시키면 포좌 발사 0·하푼 명중 1이 된다. 최종 제한 게이트는 static 22/22, CIWS 25/25, lifecycle 32/32, 자연전투 60/60, WebGL 8/8, 기존 DDG/CG paired PASS다.
+- M-22/9M38, Moskit, AK-130, 함내 재장전 애니메이션, EW, Ka-27과 SOV 자함화는 아직 범위 밖이다. 상세는 `docs/sovremenny/C/REPORT.md`를 따른다. main 병합, release, tag는 사용자 결정 전 수행하지 않는다.
+
+## 직전 누적 작업 — SOV_B 초기형 MR-710 센서
 
 - `defense-ooda-a@4aee9f4` 위 `sovremenny-sensor-b` 후보는 기존 SOV_A 비무장 NPC에 초기 Project 956의 `MR-710 Fregat-MA / Top Steer` 탐색레이더만 연결한다. 후기 `MR-760 / Top Plate`, 우라간/9M38, MR-90, Moskit, AK-130/630, EW, Ka-27은 아직 비활성이다.
 - 결과 제품은 `Aegis_SIM_v48_WIP_SOV_B.html`(22,233,567 bytes, SHA-256 `8b66c1da…93540e`)이다. 익명 RF echo→잡음 측정→TRACK-B/EKF, 독립 fixed-step 회전/RNG, 물리 방사·ESM, 정확한 EMCON 장비 바인딩, 손상·저장, read-only 3D 회전을 구현했다.
