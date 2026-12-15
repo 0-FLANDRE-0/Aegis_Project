@@ -13,7 +13,7 @@
 
 ## U3 이후
 
-- **SOV_B — 구현·검증 완료/누적 PR 후보**: 초기 Project 956의 MR-710/Top Steer만 자연 RF·TRACK-B/EKF·EMCON·피탐·손상·저장·3D 회전에 연결했다. 다음은 M-22 인계서의 순서대로 기존 SPG-62/Mk 41을 provider adapter로 먼저 일반화하고, 3R90/MR-90·MS-196·선택 탄종을 독립 단계로 추가한다.
+- **SOV_B — 구현·검증 완료/누적 PR 후보**: 초기 Project 956의 MR-710/Top Steer를 자연 RF·TRACK-B/EKF·EMCON·피탐·손상·저장·3D 회전에 연결했다. 후속 SOV_C(AK-630/MR-123)와 SOV_D(M-22/초기형 9M38)도 구현 완료 후보이며, 남은 소브레멘니 작업은 Moskit/AK-130/RBU·어뢰/Ka-27/정밀 재장전 표현/SOV 자함화로 분리한다.
 - **SEEKER_UNIFY_U4 — 구현·검증·병합 완료**: SARH bistatic, RAM passive RF/IR과 공통 association/state를 A/B/C로 ACTIVE 전환했다. PR #76은 merge commit `82617839`로 main에 병합됐다. 기존 U5/U6은 B/C에 흡수했고 `CONFIRMED_ONLY` 성능은 계속 UNVERIFIED다.
 - **HP_A — 구현·검증·병합 완료**: survival/mission/display HP 권위를 분리하고 stored HP 권위를 제거했다. invalid authority use 6→0, 제한 게이트와 one-shot 광역을 마쳤고 PR #77은 merge commit `78b01165`로 main에 병합됐다.
 - **SEEKER_CLOSE_A — 제품 비변경 종료·병합 완료**: HP_A exact 제품에서 보정된 19발 원인 분류, 구조화 기만체/방어/EMCON 증거, DDG/CG·배속·결정성·Harpoon·Kh-32 경계를 점검했다. PR #78은 merge commit `d5f43c5a`로 병합됐고 제품·release/tag 변화는 없다.
@@ -36,7 +36,7 @@
 
 ## 보류
 
-- **SOV M-22 형식 결정**: 첫 탄종 `9M38` 대 `9M38M1`, 탄두 `9N314` 대 `9N314M`, 발사 전 포착/발사 후 무선수정, 3R90/MR-90 mount 수·좌표·차폐·채널 정책을 구현 전에 확정한다. Standard Missile의 Kappa/B4/Mk104/SPG-62 수치를 복사하지 않는다.
+- **SOV_D 장거리 정지 표적 잔여 진단**: 초기 `9M38` 작업 프로필과 3R90/OP-3 6기, MS-196/3S90 2기, 관측 기반 무선수정+SARH/PN 계약은 확정·구현했다. 다만 25 km/200 m 정지 표적은 440.9 m, 30 km/200 m 정지 표적은 4.77 km 최근접 뒤 `LOW_SPEED`다. 조기 해면 충돌 수정과 분리해 보존하며 성공률 보상 튜닝을 하지 않는다.
 - ASM 부엽 바닥 0.08 값 자체 검토 (C에서 값 유지, 제안만 허용)
 - `CONFIRMED_ONLY` 성능 수치는 UNVERIFIED (MAX_THREAT만 시험하기로 결정)
 - **통신 EMCON**: radar master/category silence와 별도다. Hawklink/Link 송신 통제를 새 정책으로 설계한다.

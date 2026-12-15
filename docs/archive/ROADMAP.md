@@ -37,8 +37,9 @@
    - AK-630 포좌 자체 레이더 0, 외부 MR-123 현별 1기/포좌 2기와 MR-710 cue 계약
    - exact 3D 원본 기반 1° 오프라인 차폐, 2D fixed-step 권위, 3D read-only 동기화
    - 자연 CG 하푼 양현 구조파괴·침묵 대조군, lifecycle, WebGL, 기존 DDG/CG paired PASS
-12. **SOV_D 후속 무장** — 미착수
-   - M-22/9M38 방공 체계와 재장전 애니메이션, Moskit/AK-130 등은 별도 단계
+12. **SOV_D M-22/초기형 9M38 방공 체계** — 구현·제한 검증 완료 후보
+   - MS-196/3S90 2기 × 24발, 3R90/OP-3 6기, 관측 기반 무선수정 + 물리 SARH/PN, 9M38 전용 비행·신관·피해·차폐·렌더
+   - 정밀 재장전 애니메이션은 후속 표현 단계. Moskit, AK-130, RBU/어뢰, Ka-27과 SOV 자함화도 별도 단계
 
 - SEEKER_CLOSE_A 문서 PR과 INTEGRATION_BASELINE_A PR #79가 병합됐다. 별도 정리 단계를 만들지 않고 `DEFENSE_OODA_A`를 완료 후보까지 진행했다.
 - PR #79 보정 광역 1차의 fixture 누락 중단은 실패 증거로 보존한다. 사용자 승인 2차는 전체 간접 입력 preflight 뒤 한 번만 실행했으며 후보 bytes/SHA·기대값·허용오차·게임 상수는 바꾸지 않았다.

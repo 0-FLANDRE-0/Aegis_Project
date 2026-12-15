@@ -1,4 +1,12 @@
-# 현재 상태 (2026-12-15 SOV_C CIWS 구현 후보 기준)
+# 현재 상태 (2026-12-15 SOV_D M-22/9M38 구현 후보 기준)
+
+## SOV_D 현재 인계
+
+- `sovremenny-m22-d`에서 SOV_C 위에 초기형 M-22 Uragan / `9M38_URAGAN_EARLY_SIM`을 구현했다. 결과 제품은 `Aegis_SIM_v48_WIP_SOV_D.html`, 22,509,852 bytes, SHA-256 `543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df`다.
+- 함수·함미 MS-196/3S90 단장 발사기 2기 × 24발과 독립 약 12초 공급, 물리 `3R90 Orekh / OP-3` 여섯 기, 관측 트랙 의사관성·무선수정과 물리 SARH/EKF·PN-only 종말유도를 연결했다. `MR90_*`는 레거시 내부 ID다.
+- 초기 9M38 직접 공개값과 후기 9M38M1 유추값을 분리했다. 전용 685 kg/70 kg/약 15초 이중모드 모터·6DOF·결정론적 신관/파편 피해, exact EMCON/손상/전원, 원본 3D 기반 1° 차폐와 read-only 렌더를 사용한다.
+- 자연 Kh-35U 양성 대조군은 20/20이며 MR-710 탐지부터 실제 종말 피해까지 이어졌다. 레일 이탈 뒤 저고도 직접 LOS의 조기 해면 충돌은 관측 거리+own-nav 기반 command-only 회랑으로 수정했다. 12/25/30 km × 200m/5km × 정지/접근 12조건은 SEA_IMPACT 0, 반복 bit-exact, 기존 ESSM 함수/호출 byte-exact다.
+- 25 km/200 m 정지의 440.9 m `LOW_SPEED`, 30 km 정지의 4.77 km `LOW_SPEED`, 3R90 저각 차폐와 Kh-32 stress는 미해결 진단이다. Moskit/AK-130/RBU/어뢰/Ka-27/정밀 재장전 애니메이션/SOV 자함화는 후속이다. main 병합, release, tag는 없다.
 
 ## SOV_C 현재 인계
 

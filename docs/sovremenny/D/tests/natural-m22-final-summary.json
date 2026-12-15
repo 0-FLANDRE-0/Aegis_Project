@@ -1,0 +1,90 @@
+{
+  "schema": "AEGIS_SOV_D_NATURAL_M22_FINAL_SUMMARY_1",
+  "candidate": {
+    "file": "Aegis_SIM_v48_WIP_SOV_D.html",
+    "bytes": 22509852,
+    "sha256": "543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df",
+    "javascriptSha256": "539df8c8b2d09b7334b34f9756015439d047f5a3e9a3afd36e4cd4b7a98d0058"
+  },
+  "positiveControl": {
+    "fixture": "UNDETECTED_KH35_NATIVE_ASM_NO_TRACK_INJECTION",
+    "rangeKm": 12,
+    "launchAltitudeM": 500,
+    "speedMps": 260,
+    "sovLateralOffsetM": 300,
+    "trackOrMeasurementInjectionUsed": false,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "fixedSeedRepeatExact": true,
+    "events": {
+      "fixtureCreatedStep": 120,
+      "firstMr710PlotSampleStep": 150,
+      "confirmedTrackAndAutoQueueStep": 420,
+      "firstReleaseStep": 481,
+      "sarhTrackObservedByStep": 510,
+      "radioCorrectionObservedByStep": 690,
+      "firstTerminalStep": 1187,
+      "reloadCompleteStep": 1201,
+      "secondAutoQueueStep": 1212,
+      "secondReleaseStep": 1235,
+      "secondTerminalStep": 1762,
+      "asmRetiredSampleStep": 1770
+    },
+    "phaseObservation": "3R90 was assigned before release; SARH TRACK was sampled before delayed radio-correction RX. Both paths were consumed, but this short-range scene does not prove non-overlapping RC-then-SARH phases.",
+    "terminalRounds": [
+      {
+        "missileId": 1000001,
+        "outcome": "PROX_DETONATION_MISS",
+        "flightTimeS": 11.766666666666831,
+        "missDistanceM": 16.89660159615767,
+        "terminalSpeedMps": 883.7120907186977,
+        "travelM": 7282.542715594932,
+        "linkRx": 38,
+        "linkTx": 38
+      },
+      {
+        "missileId": 1000002,
+        "outcome": "PROX_DETONATION_KILL",
+        "flightTimeS": 8.78333333333335,
+        "missDistanceM": 11.696349238040748,
+        "terminalSpeedMps": 797.1204222914046,
+        "travelM": 4738.075680724774,
+        "linkRx": 24,
+        "linkTx": 25
+      }
+    ]
+  },
+  "lowAltitudeControl": {
+    "candidateSha256": "39178b0b692a08278654ab6ce5a57617618e806b563b36bed3dd707fe9316b9d",
+    "rerunOnFinalCandidate": false,
+    "launchAltitudeM": 200,
+    "offsetsM": [0, 100, 300],
+    "firstPlotSampleStep": 150,
+    "confirmedStep": 420,
+    "holdReason": "MR90_ILLUMINATION_GEOMETRY_BLOCKED",
+    "classificationDomainAgeCpaGatePassed": true,
+    "belowEnvelopeMeasuredAltitudeM": 20.5,
+    "belowEnvelopeStep": 1140,
+    "productChange": false
+  },
+  "kh32Stress": {
+    "candidateSha256": "39178b0b692a08278654ab6ce5a57617618e806b563b36bed3dd707fe9316b9d",
+    "rerunOnFinalCandidate": false,
+    "rangeKm": 16,
+    "launchAltitudeM": 5000,
+    "naturalChainCompleted": true,
+    "autoQueueStep": 6216,
+    "releaseSteps": [7009, 7291],
+    "asmRetiredSampleStep": 8010,
+    "roundOutcomes": ["LOW_SPEED", "LOW_SPEED"],
+    "proximityDetonation": false,
+    "positiveControlPass": false,
+    "failedCheck": "m22TerminalOutcome"
+  },
+  "evidence": {
+    "path": "docs/sovremenny/D/evidence/final-suite/natural-m22-kh35-envelope.json",
+    "bytes": 786086,
+    "sha256": "583a1bb666bf1fa2b7b0d97d0fbab3a0fa84fc005c9002471ffdc0e16aa55f5e"
+  },
+  "productSourceChanged": false
+}

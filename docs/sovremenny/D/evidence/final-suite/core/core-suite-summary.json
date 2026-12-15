@@ -1,0 +1,118 @@
+{
+  "schema": "AEGIS_SOV_D_FINAL_CORE_SUITE_1",
+  "status": "PASS",
+  "candidate": {
+    "path": "Aegis_SIM_v48_WIP_SOV_D.html",
+    "bytes": 22509852,
+    "sha256": "543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df",
+    "javascriptSha256": "539df8c8b2d09b7334b34f9756015439d047f5a3e9a3afd36e4cd4b7a98d0058"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "node": "24.22.3",
+    "playwright": "1.62.0",
+    "chromium": "156.0.8078.79 Debian 13",
+    "pillow": "13.0.0"
+  },
+  "gates": [
+    {
+      "name": "static deterministic rebuild",
+      "command": "python3 docs/sovremenny/D/tests/verify_static.py --candidate Aegis_SIM_v48_WIP_SOV_D.html --output docs/sovremenny/D/evidence/final-suite/core/static.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": 22,
+      "evidence": "static.json"
+    },
+    {
+      "name": "runtime contract",
+      "command": "node docs/sovremenny/D/tests/runtime_contract.js",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": 26,
+      "evidence": "runtime-contract.json"
+    },
+    {
+      "name": "9M38 render asset integration",
+      "command": "python3 docs/sovremenny/D/tests/verify_render_asset_integration.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": 8,
+      "evidence": "render-asset-integration.json"
+    },
+    {
+      "name": "browser lifecycle and save",
+      "command": "python3 docs/sovremenny/D/tests/verify_browser_contract.py Aegis_SIM_v48_WIP_SOV_D.html --output docs/sovremenny/D/evidence/final-suite/core/browser-lifecycle.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": 18,
+      "evidence": "browser-lifecycle.json"
+    },
+    {
+      "name": "terminal and fuze safety",
+      "command": "python3 docs/sovremenny/D/tests/verify_terminal_safety.py Aegis_SIM_v48_WIP_SOV_D.html --json docs/sovremenny/D/evidence/final-suite/core/terminal-safety.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": 13,
+      "evidence": "terminal-safety.json"
+    },
+    {
+      "name": "guidance isolation",
+      "command": "python3 docs/sovremenny/D/tests/verify_guidance_isolation.py Aegis_SIM_v48_WIP_SOV_D.html docs/sovremenny/D/evidence/final-suite/core/guidance-isolation.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": 17,
+      "evidence": "guidance-isolation.json"
+    },
+    {
+      "name": "low-altitude flight",
+      "command": "python3 docs/sovremenny/D/tests/verify_low_altitude_flight.py --candidate Aegis_SIM_v48_WIP_SOV_D.html --output docs/sovremenny/D/evidence/final-suite/core/low-altitude-flight.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": 14,
+      "evidence": "low-altitude-flight.json"
+    },
+    {
+      "name": "runtime mask deterministic check",
+      "command": "python3 docs/sovremenny/D/geometry/build_runtime_mask.py --check",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "geometry-mask-check.json"
+    },
+    {
+      "name": "geometry verify",
+      "command": "python3 docs/sovremenny/D/geometry/verify_geometry.py",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "geometry-verify.json"
+    }
+  ],
+  "lowAltitudeObservations": {
+    "matrixCases": 12,
+    "seaImpactCases": 0,
+    "guardConsumedAt200mCases": 6,
+    "nonSeaImpactRangeLimitedCases": [
+      {
+        "caseId": "R25_A200_V0",
+        "outcome": "LOW_SPEED",
+        "closestM": 440.878
+      },
+      {
+        "caseId": "R30_A200_V0",
+        "outcome": "LOW_SPEED",
+        "closestM": 4771.521
+      },
+      {
+        "caseId": "R30_A5000_V0",
+        "outcome": "LOW_SPEED",
+        "closestM": 2955.815
+      }
+    ]
+  },
+  "versionBoundIssues": [
+    "No environment-bound failure was observed on Python 3.12.14, Node 24.22.3, Playwright 1.62.0, and Chromium 156.0.8078.79.",
+    "guidance-isolation.json is a legacy verifier payload with pass=true but no schema/status fields; the command exit code and 17 boolean checks are the authoritative result.",
+    "geometry and render static verifier payloads use status=PASS without a top-level pass field; exit code 0 and their boolean checks are authoritative.",
+    "The browser evidence is version-bound to the recorded Playwright/Chromium runtime and is not a substitute for a different browser-engine compatibility run."
+  ],
+  "productOrSourceEditedBySuite": false
+}
