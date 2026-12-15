@@ -3,7 +3,7 @@
 - `sovremenny-m22-d` 후보는 SOV_C 위에 함수·함미 MS-196/3S90 단장 발사기 2기 × 24발, 여섯 `3R90 Orekh / OP-3`, 관측 기반 의사관성·무선수정과 물리 SARH/PN 종말유도를 추가한다. `MR90_*`는 레거시 내부 ID일 뿐 물리 표시명은 아니다.
 - 결과 제품은 `Aegis_SIM_v48_WIP_SOV_D.html`(22,509,852 bytes, SHA-256 `543370ce…101df`)이다. 초기형 직접 제원과 후기 9M38M1 유추값을 분리하고, 전용 6DOF·15초급 이중모드 모터·결정론적 RF-TDD·70 kg 파편탄두, exact EMCON/손상/전원, 1° 오프라인 차폐와 read-only 3D를 연결했다.
 - 자연 Kh-35U 대조군은 20/20 통과해 MR-710 탐지→AUTO→레일 발사→무선수정+3R90 SARH→피해를 확인했다. 저고도 직접 LOS의 조기 해면 충돌은 상태를 고치는 대신 9M38 전용 command-only 예측 회랑으로 해소했고, 12/25/30 km × 200m/5km × 정지/접근 12조건에서 해면 충돌 0·결정성 exact·ESSM 경로 byte-exact를 확인했다.
-- 25 km/200 m 정지 표적의 440.9 m `LOW_SPEED`, 30 km 정지 표적의 4.77 km `LOW_SPEED`, 3R90 저각 차폐와 Kh-32 stress는 미해결 진단으로 숨기지 않는다. Moskit, AK-130, RBU/어뢰, Ka-27, 정밀 재장전 애니메이션과 SOV 자함화는 후속이다. 상세는 `docs/sovremenny/D/REPORT.md`를 따른다. main 병합, release, tag는 수행하지 않는다.
+- 25 km/200 m 정지 표적의 440.9 m `LOW_SPEED`, 30 km 정지 표적의 4.77 km `LOW_SPEED`, 3R90 저각 차폐와 Kh-32 stress는 미해결 진단으로 숨기지 않는다. Moskit, AK-130, RBU/어뢰, Ka-27, 정밀 재장전 애니메이션과 SOV 자함화는 후속이다. 상세는 `docs/sovremenny/D/REPORT.md`, 제출은 PR #83을 따른다. main 병합, release, tag는 수행하지 않는다.
 
 ## 직전 누적 작업 — SOV_C MR-123 / AK-630M 근접방어
 

@@ -62,7 +62,7 @@ STAGE_POLICY = {
     },
     "SOV_D": {
         "branch": "sovremenny-m22-d",
-        "pullRequest": None,
+        "pullRequest": 83,
         "baselineSha256": "46790e9d4677eb8980f1a86ff7525d0807ff072a1ab2537ac710395c3789bd33",
     },
 }

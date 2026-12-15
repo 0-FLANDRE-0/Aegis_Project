@@ -88,9 +88,9 @@
 
 ### RELEASE
 
-`NOT RELEASED`. main 병합, release, tag는 하지 않는다. 이 브랜치의 HTML과
-두 ZIP은 검증 가능한 개인 프로젝트 개발 산출물이며, 최종 원격 readback과
-PR 상태는 별도 receipt에 기록한다.
+`NOT RELEASED`. PR #83으로 제출했으며 main 병합, release, tag는 하지
+않는다. 이 브랜치의 HTML과 두 ZIP은 검증 가능한 개인 프로젝트 개발
+산출물이며, 최종 원격 readback과 PR 상태는 별도 receipt에 기록한다.
 
 ## 제원·출처 경계
 

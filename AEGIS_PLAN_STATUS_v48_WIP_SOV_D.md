@@ -8,6 +8,7 @@
   SHA-256 `543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df`
 - packed main JS SHA-256: `539df8c8b2d09b7334b34f9756015439d047f5a3e9a3afd36e4cd4b7a98d0058`
 - 작업 브랜치: `sovremenny-m22-d`
+- 제출: PR #83 (`sovremenny-m22-d -> main`)
 - main 병합/release/tag: 없음
 
 ## 구현 범위
