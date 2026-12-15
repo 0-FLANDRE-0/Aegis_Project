@@ -215,3 +215,10 @@
 - 방공·CIWS·대함무장보다 센서를 먼저 구현한다. SOV_B 범위는 자연 탐지, 독립 track picture, 물리 방사·ESM, EMCON, 손상·저장, read-only 3D 회전뿐이다. M-22/9M38, 3R90/MR-90, Moskit, AK-130/630, EW, Ka-27은 후속이다.
 - 공개 230km는 전투기급 표적 탐지 수치의 2차 자료다. 같은 값을 게임 계기 상한으로 쓰는 결정은 `SIM_TUNED_CAPPED_TO_SECONDARY_PUBLISHED_FIGHTER_RANGE`로 기록하고 실제 장비 계기거리라고 주장하지 않는다.
 - 기존 DDG/CG 공용 RF·EKF·EMCON·OODA·무장·피해 계약을 우선한다. SOV에만 독립 FREGAT state/RNG를 추가하고 기존 함정 state shape나 보호 함수는 바꾸지 않는다.
+
+## 2026-12-15 (SOV_C CIWS 설계 준비)
+
+- AK-630M 포좌는 Phalanx처럼 자체 탐색·추적 레이더를 가진 장비로 취급하지 않는다. 포좌 emitter는 0이며, 별도 MR-123 Vympel/Bass Tilt 두 기가 외부 RF 사격통제를 제공한다.
+- 모델·공개 체계 용량에 따라 좌현 MR-123은 좌현 전·후 AK-630, 우현 MR-123은 우현 전·후 AK-630에 연결한다. MR-123 1기/2포좌 통제는 공개 2차 자료, Project 956의 정확한 현별 배선은 `MODEL_LAYOUT_INFERENCE`로 구분한다.
+- 3D 원본 메시 차폐는 오프라인에서 body-frame 마스크로 굽고 2D fixed-step 시뮬레이션이 권위를 가진다. 3D는 2D 포탑·지시기 상태를 읽기만 하며 live 메시/raycast를 전투 판정에 되먹이지 않는다.
+- Phalanx의 고정 틱 발사 누산·서보·탄도 적분 구조·충돌/피해 경로는 공용화할 수 있지만 Block 1B 일체형 센서, 20 mm 탄도/분산/피해와 명칭은 AK-630에 이식하지 않는다.

@@ -32,6 +32,11 @@
 9. **DEFENSE_OODA_A 교전·방어 OODA** — 구현·검증 완료, PR #80 제출 후보
    - DDG/CG 공통 owner-local fixed-step OODA, ShipProfile 처리량/슬롯/대기열/지연, native 상한 이하 advisory 살보
    - SHADOW→ACTIVE, save/load, 자연 센서 종말 대조군과 동결 후보 광역 유효 게이트 PASS
+10. **SOV_B 초기형 MR-710 센서** — 구현·검증 완료, PR #81 제출 후보
+11. **SOV_C AK-630M / MR-123 CIWS** — 설계 준비 진행
+   - AK-630 포좌 자체 레이더 0, 외부 MR-123 현별 1기/포좌 2기 계약
+   - exact 3D 원본 형상을 오프라인 차폐 마스크로 굽고 2D fixed-step이 권위, 3D는 read-only
+   - 공통 포탑/탄도 구조의 Phalanx 동등성 확인 뒤 외부 지시기 provider와 4개 포좌를 연결
 
 - SEEKER_CLOSE_A 문서 PR과 INTEGRATION_BASELINE_A PR #79가 병합됐다. 별도 정리 단계를 만들지 않고 `DEFENSE_OODA_A`를 완료 후보까지 진행했다.
 - PR #79 보정 광역 1차의 fixture 누락 중단은 실패 증거로 보존한다. 사용자 승인 2차는 전체 간접 입력 preflight 뒤 한 번만 실행했으며 후보 bytes/SHA·기대값·허용오차·게임 상수는 바꾸지 않았다.

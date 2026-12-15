@@ -1,4 +1,11 @@
-# 현재 상태 (2026-12-15 SOV_B 센서 후보 기준)
+# 현재 상태 (2026-12-15 SOV_C CIWS 설계 준비 기준)
+
+## SOV_C 설계 준비
+
+- `sovremenny-ciws-c`에서 제품 코드 변경 없이 AK-630M/MR-123 권위·배선·차폐 계약을 고정했다. 권위 제품은 계속 SOV_B HTML/SHA다.
+- SOV_A exact 원본 48,925삼각형을 오프라인으로 검사해 AK-630 4기와 MR-123 2기의 body-frame 피벗, 회전 총구 원점과 2° 방위/고각 차폐 증거를 생성했다. live Three.js/renderer/truth 참조는 0이다.
+- 포좌 4기는 integral search/track radar 및 emitter가 없고, 좌·우현 외부 MR-123 각 1기가 같은 현 두 포좌에 한 표적의 측정을 제공한다. 3D는 향후 2D fixed-step snapshot만 읽는다.
+- 구현 전 미동결 항목은 AK-630 탄도·분산·발사율/탄약, 포탑 구동, MR-123 RF/측정·반응시간과 광학 예비 통제다. 상세는 `docs/sovremenny/C/`를 따른다.
 
 ## SOV_B 현재 인계
 
