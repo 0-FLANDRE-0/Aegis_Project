@@ -1,10 +1,39 @@
-## 최신 작업 — INTEGRATION_BASELINE_A 통합 방어 기준선 완료 후보
+## 최신 누적 작업 — SOV_D M-22 Uragan / 초기형 9M38
+
+- `sovremenny-m22-d` 후보는 SOV_C 위에 함수·함미 MS-196/3S90 단장 발사기 2기 × 24발, 여섯 `3R90 Orekh / OP-3`, 관측 기반 의사관성·무선수정과 물리 SARH/PN 종말유도를 추가한다. `MR90_*`는 레거시 내부 ID일 뿐 물리 표시명은 아니다.
+- 결과 제품은 `Aegis_SIM_v48_WIP_SOV_D.html`(22,509,852 bytes, SHA-256 `543370ce…101df`)이다. 초기형 직접 제원과 후기 9M38M1 유추값을 분리하고, 전용 6DOF·15초급 이중모드 모터·결정론적 RF-TDD·70 kg 파편탄두, exact EMCON/손상/전원, 1° 오프라인 차폐와 read-only 3D를 연결했다.
+- 자연 Kh-35U 대조군은 20/20 통과해 MR-710 탐지→AUTO→레일 발사→무선수정+3R90 SARH→피해를 확인했다. 저고도 직접 LOS의 조기 해면 충돌은 상태를 고치는 대신 9M38 전용 command-only 예측 회랑으로 해소했고, 12/25/30 km × 200m/5km × 정지/접근 12조건에서 해면 충돌 0·결정성 exact·ESSM 경로 byte-exact를 확인했다.
+- 25 km/200 m 정지 표적의 440.9 m `LOW_SPEED`, 30 km 정지 표적의 4.77 km `LOW_SPEED`, 3R90 저각 차폐와 Kh-32 stress는 미해결 진단으로 숨기지 않는다. Moskit, AK-130, RBU/어뢰, Ka-27, 정밀 재장전 애니메이션과 SOV 자함화는 후속이다. 상세는 `docs/sovremenny/D/REPORT.md`, 제출은 PR #83을 따른다. main 병합, release, tag는 수행하지 않는다.
+
+## 직전 누적 작업 — SOV_C MR-123 / AK-630M 근접방어
+
+- `sovremenny-ciws-c` 후보는 SOV_B의 초기형 MR-710 관측 그림에 현별 MR-123 Vympel 2기와 AK-630M 4기를 근접방어 전용으로 연결한다. AK-630 자체 레이더/emitter는 없고 MR-710 cue만으로는 발사하지 않는다.
+- 결과 제품은 `Aegis_SIM_v48_WIP_SOV_C.html`(22,258,087 bytes, SHA-256 `46790e9d…bd33`)이다. 1° 오프라인 차폐, 독립 MR-123 RF/local file, 30 mm 점질량 탄도·swept hit·기존 ASM subsystem/구조 피해, exact EMCON/손상, save/load/reset과 read-only 3D를 구현했다.
+- 12 km 실제 CG 하푼은 좌·우현 모두 3발 직격 후 구조 파괴되어 SOV 피격 0이다. MR-123 또는 MR-710을 침묵시키면 포좌 발사 0·하푼 명중 1이 된다. 최종 제한 게이트는 static 22/22, CIWS 25/25, lifecycle 32/32, 자연전투 60/60, WebGL 8/8, 기존 DDG/CG paired PASS다.
+- M-22/9M38, Moskit, AK-130, 함내 재장전 애니메이션, EW, Ka-27과 SOV 자함화는 아직 범위 밖이다. 상세는 `docs/sovremenny/C/REPORT.md`를 따른다. main 병합, release, tag는 사용자 결정 전 수행하지 않는다.
+
+## 직전 누적 작업 — SOV_B 초기형 MR-710 센서
+
+- `defense-ooda-a@4aee9f4` 위 `sovremenny-sensor-b` 후보는 기존 SOV_A 비무장 NPC에 초기 Project 956의 `MR-710 Fregat-MA / Top Steer` 탐색레이더만 연결한다. 후기 `MR-760 / Top Plate`, 우라간/9M38, MR-90, Moskit, AK-130/630, EW, Ka-27은 아직 비활성이다.
+- 결과 제품은 `Aegis_SIM_v48_WIP_SOV_B.html`(22,233,567 bytes, SHA-256 `8b66c1da…93540e`)이다. 익명 RF echo→잡음 측정→TRACK-B/EKF, 독립 fixed-step 회전/RNG, 물리 방사·ESM, 정확한 EMCON 장비 바인딩, 손상·저장, read-only 3D 회전을 구현했다.
+- 최종 게이트는 정적 17/17, 자연 센서 22/22, software-WebGL 7/7, 기존 DDG/CG 쌍대 42/42 PASS다. 80초 자연 장면에서 14기 중 AIR 10 + SURFACE 1의 confirmed track, MR-710 ESM 접촉 1개/798 hits, page/core/GL error 0을 기록했다.
+- 공개 230km는 전투기급 탐지거리 2차 자료다. 게임 계기 상한을 230km로 둔 것은 `SIM_TUNED`이며 실제 장비 인증값으로 주장하지 않는다. 상세는 `docs/sovremenny/B/REPORT.md`, 누적 제출은 PR #81을 따른다. main/기준 브랜치 병합, release, tag는 사용자 결정 전 수행하지 않는다.
+
+## 최신 작업 — DEFENSE_OODA_A 함별 방어 판단 완료 후보
+
+- `defense-ooda-a` 결과 제품은 `Aegis_SIM_v48_WIP_DEFENSE_OODA_A.html`(22,226,343 bytes, SHA-256 `1d2b25cd…d13d`)이다. DDG/CG가 하나의 ShipProfile 기반 owner-local OODA 엔진을 사용하며 OBSERVE/ORIENT/DECIDE/READY, 슬롯·대기열·fixed-step 지연, 승조원/손상/현대화 처리량과 native 상한 이하 살보 권고를 제공한다.
+- SHADOW 게이트 뒤에만 ACTIVE로 전환했다. A3/FCS/SPG/Network/reserve/re-engagement/EMCON/damage/release, H1 radar/EW, H2/H3/H4와 매 fixed tick C55 CIWS 권위는 기존 위치에 남는다. fallback/rejection/truth/RNG 위반은 0이다.
+- 동결 후보 광역은 788/788 실행됐다. 780개는 raw PASS이고, paired raid 8개 raw 차이는 OODA 지연 뒤 native `FCS_QUALITY` 차단으로 인과 분리해 원시 FAIL을 보존했다. §9-4 유효 실패는 0이며 기대값·허용오차·게임 상수 변경도 0이다.
+- 자연 센서 Kh-35U 대조군에서 DDG/CG 모두 READY 뒤 ESSM 2발을 발사해 `PROX_DETONATION_KILL`, 자함 피격 0을 기록했다. 상세는 `docs/ooda/defense/A/FINAL_REPORT.md`를 따른다.
+- 목표는 PR #80 제출까지다. `main` 병합, release, tag는 사용자 결정으로 남긴다.
+
+## 직전 병합 작업 — INTEGRATION_BASELINE_A 통합 방어 기준선
 
 - PR #78 SEEKER_CLOSE_A가 merge commit `d5f43c5a`로 병합된 HP_A를 기준으로, 보정 후보 `Aegis_SIM_v48_WIP_INTEGRATION_BASELINE_A.html`(22,212,299 bytes, SHA-256 `655d2bda…30b0`)을 만들었다.
 - 기존 AUTO/H1/H2/H3/H4/Network/CIWS 소유권과 호출 경계를 동결했다. 다음 `DEFENSE_OODA_A`가 교체할 `AEGIS_DEFENSE_DECISION_INPUT_A1` 읽기 전용 DTO와 advisory 명령 DTO를 `LEGACY_H1`에 연결했으며, crew 입력은 owner-local·deep-frozen 요약만 허용한다.
 - A3/Network/FCS/reserve/reengagement/실제 발사 gate와 CIWS 즉응 권위는 그대로다. truth 필드·provider RNG·저장 필드 추가는 모두 0이다. 보호 함수 31개 중 30개는 exact이고 `wip118BuildEngagementControl`만 의도한 adapter 연결로 변경됐다. 11개 경계 함수는 별도 해시로 고정했다.
 - 보정 광역 1차는 `WIP_HELI_CG_A` fixture 누락을 preflight에서 잡지 못해 첫 suite 0 assertion으로 즉시 중단했고, 실패 로그를 그대로 보존했다. 사용자가 승인한 2차는 전체 입력 preflight 12/12 뒤 정확히 한 번 실행해 22개 묶음 785/785 PASS했다. 후보 bytes/SHA, 기대값, 허용오차, 게임 상수 변경은 0이다.
-- 산출물·1차 중단 로그·2차 전체 증거는 `docs/ooda/integration-baseline/A/`에 함께 있다. 보정 패키지 head의 PR Actions `43415982293`과 workflow_dispatch `43417371723`은 SUCCESS이고 세 원격 산출물 readback은 exact다. PR #79는 병합하지 않는다.
+- 산출물·1차 중단 로그·2차 전체 증거는 `docs/ooda/integration-baseline/A/`에 함께 있다. 보정 패키지 head의 PR Actions `43415982293`, workflow_dispatch `43417371723`, 최종 corrected-candidate run `43420335598`은 SUCCESS이고 세 원격 산출물 readback은 exact다. PR #79는 merge commit `68911e39…`로 병합됐으며 release/tag는 없다.
 
 ## 직전 제품 작업 — HP_A 함정 생존·임무불능·표시 HP 계약 정정
 

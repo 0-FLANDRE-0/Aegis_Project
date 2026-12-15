@@ -13,10 +13,12 @@
 
 ## U3 이후
 
+- **SOV_B — 구현·검증 완료/누적 PR 후보**: 초기 Project 956의 MR-710/Top Steer를 자연 RF·TRACK-B/EKF·EMCON·피탐·손상·저장·3D 회전에 연결했다. 후속 SOV_C(AK-630/MR-123)와 SOV_D(M-22/초기형 9M38)도 구현 완료 후보이며, 남은 소브레멘니 작업은 Moskit/AK-130/RBU·어뢰/Ka-27/정밀 재장전 표현/SOV 자함화로 분리한다.
 - **SEEKER_UNIFY_U4 — 구현·검증·병합 완료**: SARH bistatic, RAM passive RF/IR과 공통 association/state를 A/B/C로 ACTIVE 전환했다. PR #76은 merge commit `82617839`로 main에 병합됐다. 기존 U5/U6은 B/C에 흡수했고 `CONFIRMED_ONLY` 성능은 계속 UNVERIFIED다.
 - **HP_A — 구현·검증·병합 완료**: survival/mission/display HP 권위를 분리하고 stored HP 권위를 제거했다. invalid authority use 6→0, 제한 게이트와 one-shot 광역을 마쳤고 PR #77은 merge commit `78b01165`로 main에 병합됐다.
 - **SEEKER_CLOSE_A — 제품 비변경 종료·병합 완료**: HP_A exact 제품에서 보정된 19발 원인 분류, 구조화 기만체/방어/EMCON 증거, DDG/CG·배속·결정성·Harpoon·Kh-32 경계를 점검했다. PR #78은 merge commit `d5f43c5a`로 병합됐고 제품·release/tag 변화는 없다.
-- **INTEGRATION_BASELINE_A — 보정 구현·검증 완료/PR #79 제출 후보**: 방어 소유권과 호출 경계를 동결하고, 다음 OODA용 읽기 전용 입력/advisory 명령 포트를 기존 H1 결과에 exact 연결했다. crew 요약 25/25 반복 exact, 보호 경계 30/31 exact이며 보정 광역 2차는 완전 입력 preflight 뒤 785/785 PASS했다. 1차 0-assertion 중단 로그는 별도 보존하며 실제 OODA 판단은 계속 범위 밖이다.
+- **INTEGRATION_BASELINE_A — 완료/병합**: 방어 소유권과 호출 경계를 동결하고 읽기 전용 입력/advisory 명령 포트를 기존 H1 결과에 exact 연결했다. PR #79는 `main@68911e39`에 병합됐다.
+- **DEFENSE_OODA_A — 구현·검증 완료/PR #80 제출 후보**: owner-local fixed-step OODA 처리량·슬롯·대기열·지연·우선순위·native 상한 이하 살보를 DDG/CG 공통 엔진으로 ACTIVE 전환했다. 자연 센서 종말 대조군 PASS, fallback/truth/RNG/권위 우회 0이다. 광역 paired raid 8개 raw 차이는 단발 진단 측정과 동결 서비스 지연 뒤 native FCS 품질 차단이며 원시 FAIL을 보존했다.
 - **EMITTER_A — 완료/병합**: `electronicPhysicalEmittersF`의 DDG/CG 함종별 하드코딩을 ShipProfile 선언형 장비 등록과 공통 ShipRuntime 어댑터로 이전했다. SOV는 기존 메타데이터만 비활성 등록했다. PR #73은 사용자 결정으로 `main@3dbe3b84`에 병합됐으며 release/tag는 없다.
 - **EMCON_B — 완료, PR #74 병합**: V2 global hard-off, 함종 중립 consumer→equipment 바인딩, 범주·장비 통제, exact emitter/own·NPC sensor/ECM gate, profile UI, network/save lifecycle과 기존 lock 14건을 완료했다. 통신 EMCON은 별도 정책으로 유지한다.
 - **경로점 prior 불확실성**: U3는 기존 4 km `ROUTE_PLAN_PRIOR`를 유지했다. 관측으로 위장하지 않는 신규 계획 불확실성 모델은 별도 설계한다.
@@ -34,6 +36,7 @@
 
 ## 보류
 
+- **SOV_D 장거리 정지 표적 잔여 진단**: 초기 `9M38` 작업 프로필과 3R90/OP-3 6기, MS-196/3S90 2기, 관측 기반 무선수정+SARH/PN 계약은 확정·구현했다. 다만 25 km/200 m 정지 표적은 440.9 m, 30 km/200 m 정지 표적은 4.77 km 최근접 뒤 `LOW_SPEED`다. 조기 해면 충돌 수정과 분리해 보존하며 성공률 보상 튜닝을 하지 않는다.
 - ASM 부엽 바닥 0.08 값 자체 검토 (C에서 값 유지, 제안만 허용)
 - `CONFIRMED_ONLY` 성능 수치는 UNVERIFIED (MAX_THREAT만 시험하기로 결정)
 - **통신 EMCON**: radar master/category silence와 별도다. Hawklink/Link 송신 통제를 새 정책으로 설계한다.

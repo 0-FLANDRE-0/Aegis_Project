@@ -1,0 +1,145 @@
+{
+  "schema": "AEGIS_SOV_D_FINAL_PROVENANCE_AUDIT_1",
+  "status": "PASS",
+  "auditMode": "READ_ONLY_PRODUCT_SOURCE_AND_DOCUMENT_REVIEW",
+  "candidate": {
+    "path": "Aegis_SIM_v48_WIP_SOV_D.html",
+    "bytes": 22509852,
+    "sha256": "543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df",
+    "javascriptSha256": "539df8c8b2d09b7334b34f9756015439d047f5a3e9a3afd36e4cd4b7a98d0058"
+  },
+  "checks": {
+    "early9M38VersusM1AnalogProvenance": {
+      "status": "PASS",
+      "directEarlyValues": [
+        "685 kg launch mass",
+        "70 kg total warhead mass",
+        "850 m/s lower speed anchor",
+        "3.5-25/30 km and 25 m-18/20 km envelope anchors",
+        "dual-mode motor architecture"
+      ],
+      "analogValues": [
+        "5.50/5.55 m length envelope",
+        "0.400 m body diameter",
+        "0.860 m control span",
+        "0.702 m wing span",
+        "radio-correction/capture timing and PN transition details"
+      ],
+      "excludedM1OnlyValues": "690+/-8 kg, 339.4 kg propellant and 19.35+/-3.65 s are documented as M1_ONLY and are not copied into the early-round profile",
+      "evidence": [
+        "docs/sovremenny/D/SOURCES.md:53-63",
+        "docs/sovremenny/D/sov_d_runtime.js:18-47",
+        "docs/sovremenny/D/sov_d_common_core.js:173-303"
+      ]
+    },
+    "physicalNomenclatureVersusLegacyIds": {
+      "status": "PASS",
+      "physicalDisplay": "3R90 Orekh / OP-3",
+      "physicalDisplayRows": 6,
+      "mr90PhysicalModuleLabels": 0,
+      "legacyInternalIdsRetained": [
+        "MR90_1..MR90_6",
+        "MR_90_OREKH_1..MR_90_OREKH_6",
+        "schema/provider/reason identifiers containing MR90"
+      ],
+      "note": "MR90 remains only as a documented compatibility/internal identifier; runtime moduleName, emitter family and equipment system strings use 3R90 Orekh / OP-3.",
+      "evidence": [
+        "docs/sovremenny/D/SOURCES.md:97-110",
+        "docs/sovremenny/D/sov_d_runtime.js:94-100",
+        "docs/sovremenny/D/sov_d_runtime.js:160-163"
+      ]
+    },
+    "noMk41Spg62OrStandardMissileAlias": {
+      "status": "PASS",
+      "launchContract": "MS196_SINGLE_RAIL",
+      "dedicatedProfile": "9M38_URAGAN_EARLY_SIM / M22_9M38",
+      "runtimeForbiddenTokensFound": [],
+      "forbiddenTokensChecked": [
+        "consumeVlsCell",
+        "allocateSARH",
+        "SPG62_ILLUMINATORS",
+        "_vlsInCell",
+        "vlsPhase:true",
+        "M22_9M38_INS_D:'SM2",
+        "M22_9M38_INS_D:'ESSM"
+      ],
+      "evidence": [
+        "docs/sovremenny/D/evidence/final-suite/core/static.json",
+        "docs/sovremenny/D/sov_d_common_core.js:275-332",
+        "docs/sovremenny/D/sov_d_runtime.js:400-413"
+      ]
+    },
+    "seaClearanceGuardIsCommandOnly": {
+      "status": "PASS",
+      "helperDeclarations": 1,
+      "liveCallSites": 2,
+      "directPositionVelocityOrSpeedWrites": [],
+      "effect": "returns a SIM_TUNED_COMMAND_ONLY pitch-rate floor; call sites only raise omegaPitCmd and record diagnostics",
+      "evidence": [
+        "docs/sovremenny/D/sov_d_common_core.js:43-84",
+        "docs/sovremenny/D/build.py:913-934",
+        "docs/sovremenny/D/evidence/final-suite/core/static.json"
+      ]
+    },
+    "guidanceDtosContainObservedTrackDataOnly": {
+      "status": "PASS",
+      "source": "owning runtime combatSystem.trackManager track",
+      "copiedFields": "measured position, velocity, covariance, observation epochs, quality, classification, operator identity and sensor-track number",
+      "targetTruthObjectOrEntityReferenceFound": false,
+      "dtoContracts": [
+        "AEGIS_M22_MEASURED_TRACK_D_1",
+        "AEGIS_M22_RADIO_CORRECTION_D_1",
+        "track-like cloned weapon-link DTO"
+      ],
+      "note": "trackId/assignedTargetId are owner-local sensor track addresses, not physical entity ids; physical RF echo, fuze and damage truth boundaries are outside these guidance DTOs.",
+      "evidence": [
+        "docs/sovremenny/D/sov_d_runtime.js:135-157",
+        "docs/sovremenny/D/sov_d_runtime.js:382-399",
+        "docs/sovremenny/D/REPORT.md:105-111"
+      ]
+    },
+    "rendererIsReadOnly": {
+      "status": "PASS",
+      "snapshotPhysicsFeedback": false,
+      "assetPresentationOnly": true,
+      "renderSyncSimulationRuntimeReferences": 0,
+      "offlineGeometryRendererReads": 0,
+      "nonSensorNodesParked": true,
+      "evidence": [
+        "docs/sovremenny/D/sov_d_runtime.js:490-495",
+        "docs/sovremenny/D/build.py:61-104",
+        "docs/sovremenny/D/geometry/evidence/geometry-verification.json",
+        "docs/sovremenny/D/evidence/final-suite/renderer/dynamic/dynamic-pose.json"
+      ]
+    },
+    "noMoskitOrAk130Activation": {
+      "status": "PASS",
+      "sovDRuntimeMoskitTokens": 0,
+      "sovDRuntimeAk130Tokens": 0,
+      "activeSovDWeaponAdditions": [
+        "M-22/9M38",
+        "inherited SOV_C AK-630/MR-123"
+      ],
+      "mainGunState": "NOT_INSTALLED",
+      "otherWeaponCommandPolicy": "SOV_WEAPON_NOT_INSTALLED",
+      "note": "AK-130 and Moskit source-model geometry remains parked presentation geometry only; neither receives a weapon runtime, inventory, command path or active joint pose.",
+      "evidence": [
+        "docs/sovremenny/D/sov_d_runtime.js:165-180",
+        "docs/sovremenny/D/sov_d_runtime.js:451-460",
+        "docs/sovremenny/D/evidence/final-suite/paired/ciws/ciws.json",
+        "docs/sovremenny/D/evidence/final-suite/renderer/dynamic/dynamic-pose.json"
+      ]
+    }
+  },
+  "verification": {
+    "staticCandidateGate": "PASS",
+    "presentationAssetStaticGate": "PASS",
+    "offlineGeometryGate": "PASS",
+    "unresolvedAuditFindings": []
+  },
+  "scopeNotes": [
+    "Generic DDG/CG Mk41, SPG-62 and Standard-Missile code remains elsewhere in the monolithic product; the PASS finding is scoped to SOV_D/M-22 bindings and provider paths.",
+    "Historical source-registration labels and MR90 compatibility keys are not treated as active physical display names.",
+    "No product, runtime source, profile, report or design document was changed by this audit."
+  ]
+}

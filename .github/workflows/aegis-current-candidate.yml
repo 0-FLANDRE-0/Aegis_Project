@@ -10,6 +10,10 @@ on:
       - 'Aegis_SIM_v48_WIP_SEEKER_UNIFY_U4.html'
       - 'Aegis_SIM_v48_WIP_HP_A.html'
       - 'Aegis_SIM_v48_WIP_INTEGRATION_BASELINE_A.html'
+      - 'Aegis_SIM_v48_WIP_DEFENSE_OODA_A.html'
+      - 'Aegis_SIM_v48_WIP_SOV_B.html'
+      - 'Aegis_SIM_v48_WIP_SOV_C.html'
+      - 'Aegis_SIM_v48_WIP_SOV_D.html'
       - 'docs/electronic/emitter/A/build_product.py'
       - 'docs/electronic/emitter/A/build_stage_diagnostic.py'
       - 'docs/electronic/emitter/A/validate_current_product.py'
@@ -53,6 +57,19 @@ on:
       - 'docs/ooda/integration-baseline/A/function_hash_gate.py'
       - 'docs/ooda/integration-baseline/A/boundary_static_gate.py'
       - 'docs/ooda/integration-baseline/A/actions_gate_validate.cjs'
+      - 'docs/ooda/defense/A/**'
+      - 'docs/sovremenny/B/**'
+      - 'docs/sovremenny/C/**'
+      - 'docs/sovremenny/D/**'
+      - '!docs/sovremenny/D/REMOTE_RECEIPT.json'
+      - 'Aegis_SIM_v48_WIP_DEFENSE_OODA_A_HTML.zip'
+      - 'Aegis_SIM_v48_WIP_DEFENSE_OODA_A_REPORT.zip'
+      - 'Aegis_SIM_v48_WIP_SOV_B_HTML.zip'
+      - 'Aegis_SIM_v48_WIP_SOV_B_REPORT.zip'
+      - 'Aegis_SIM_v48_WIP_SOV_C_HTML.zip'
+      - 'Aegis_SIM_v48_WIP_SOV_C_REPORT.zip'
+      - 'Aegis_SIM_v48_WIP_SOV_D_HTML.zip'
+      - 'Aegis_SIM_v48_WIP_SOV_D_REPORT.zip'
       - 'Aegis_SIM_v48_WIP_SEEKER_CLOSE_A_REPORT.zip'
       - '.github/workflows/aegis-current-candidate.yml'
       - 'docs/pip/B/browser_backend.py'
@@ -78,6 +95,7 @@ jobs:
           sparse-checkout: |
             /*
             !/docs/ooda/integration-baseline/A/evidence/
+            !/docs/ooda/defense/A/evidence/
           sparse-checkout-cone-mode: false
 
       - name: Set up Node.js 22
@@ -89,7 +107,7 @@ jobs:
       - name: Install locked Playwright and Chromium
         run: |
           npm ci
-          python3 -m pip install playwright==1.55.0
+          python3 -m pip install playwright==1.55.0 numpy==2.3.5
           npx playwright install --with-deps chromium
 
       - name: Validate current product manifest
@@ -154,6 +172,32 @@ jobs:
                 --js-output artifacts/current-candidate/main.js \
                 > artifacts/current-candidate/rebuild.txt
               ;;
+            DEFENSE_OODA_A)
+              python3 docs/ooda/defense/A/defense_ooda_patch.py \
+                "$BASELINE_PATH" /tmp/aegis-current-candidate.html \
+                --stage D --js-output artifacts/current-candidate/main.js \
+                > artifacts/current-candidate/rebuild.txt
+              ;;
+            SOV_B)
+              python3 docs/sovremenny/B/build.py \
+                "$BASELINE_PATH" /tmp/aegis-current-candidate.html \
+                --js-output artifacts/current-candidate/main.js \
+                > artifacts/current-candidate/rebuild.txt
+              ;;
+            SOV_C)
+              python3 docs/sovremenny/C/build.py \
+                "$BASELINE_PATH" /tmp/Aegis_SIM_v48_WIP_SOV_C.html \
+                --js-output artifacts/current-candidate/main.js \
+                > artifacts/current-candidate/rebuild.txt
+              cp /tmp/Aegis_SIM_v48_WIP_SOV_C.html /tmp/aegis-current-candidate.html
+              ;;
+            SOV_D)
+              python3 docs/sovremenny/D/build.py \
+                "$BASELINE_PATH" /tmp/Aegis_SIM_v48_WIP_SOV_D.html \
+                --js-output artifacts/current-candidate/main.js \
+                > artifacts/current-candidate/rebuild.txt
+              cp /tmp/Aegis_SIM_v48_WIP_SOV_D.html /tmp/aegis-current-candidate.html
+              ;;
             *) echo "unknown candidate stage: $CANDIDATE_STAGE" >&2; exit 2 ;;
           esac
           cmp "$PRODUCT_PATH" /tmp/aegis-current-candidate.html
@@ -209,6 +253,52 @@ jobs:
                 artifacts/current-candidate/static-gate.json
               python3 docs/ooda/integration-baseline/A/boundary_static_gate.py \
                 "$PRODUCT_PATH" artifacts/current-candidate/boundary-static-gate.json
+              ;;
+            DEFENSE_OODA_A)
+              python3 docs/ooda/integration-baseline/A/baseline_audit.py \
+                Aegis_SIM_v48_WIP_HP_A.html \
+                artifacts/current-candidate/function-hashes-hp.json \
+                --stage DEFENSE_OODA_A_ACTIONS_HP
+              python3 docs/ooda/integration-baseline/A/baseline_audit.py \
+                "$BASELINE_PATH" \
+                artifacts/current-candidate/function-hashes-integration.json \
+                --stage DEFENSE_OODA_A_ACTIONS_BASELINE --require-new
+              python3 docs/ooda/integration-baseline/A/baseline_audit.py \
+                "$PRODUCT_PATH" \
+                artifacts/current-candidate/function-hashes-candidate.json \
+                --stage DEFENSE_OODA_A_ACTIONS_CANDIDATE --require-new
+              python3 docs/ooda/defense/A/d_hash_gate.py \
+                artifacts/current-candidate/function-hashes-hp.json \
+                artifacts/current-candidate/function-hashes-integration.json \
+                artifacts/current-candidate/function-hashes-candidate.json \
+                artifacts/current-candidate/static-gate.json
+              python3 docs/ooda/integration-baseline/A/boundary_static_gate.py \
+                "$PRODUCT_PATH" artifacts/current-candidate/boundary-static-gate.json
+              ;;
+            SOV_B)
+              python3 docs/sovremenny/B/verify_static.py \
+                "$BASELINE_PATH" "$PRODUCT_PATH" \
+                artifacts/current-candidate/sov-b-static
+              cp artifacts/current-candidate/sov-b-static/static.json \
+                artifacts/current-candidate/static-gate.json
+              ;;
+            SOV_C)
+              python3 docs/sovremenny/C/verify_static.py \
+                "$BASELINE_PATH" "$PRODUCT_PATH" \
+                artifacts/current-candidate/sov-c-static
+              cp artifacts/current-candidate/sov-c-static/static.json \
+                artifacts/current-candidate/static-gate.json
+              ;;
+            SOV_D)
+              python3 docs/sovremenny/D/tests/verify_static.py \
+                --baseline "$BASELINE_PATH" --candidate "$PRODUCT_PATH" \
+                --output artifacts/current-candidate/static-gate.json
+              python3 docs/sovremenny/D/tests/verify_render_asset_integration.py \
+                > artifacts/current-candidate/render-asset-static.json
+              node docs/sovremenny/D/tests/runtime_contract.js \
+                > artifacts/current-candidate/runtime-contract.json
+              python3 docs/sovremenny/D/geometry/verify_geometry.py \
+                > artifacts/current-candidate/geometry-gate.json
               ;;
             *) echo "unknown candidate stage: $CANDIDATE_STAGE" >&2; exit 2 ;;
           esac
@@ -268,9 +358,33 @@ jobs:
               cp "$BASELINE_PATH" /tmp/aegis-current-baseline-diagnostic.html
               cp artifacts/current-candidate/static-gate.json artifacts/current-candidate/diagnostic-build.json
               ;;
+            DEFENSE_OODA_A)
+              cp "$PRODUCT_PATH" /tmp/aegis-current-candidate-diagnostic.html
+              cp "$BASELINE_PATH" /tmp/aegis-current-baseline-diagnostic.html
+              python3 docs/ooda/defense/A/defense_ooda_patch.py \
+                "$BASELINE_PATH" /tmp/aegis-current-ooda-shadow.html \
+                --stage C \
+                > artifacts/current-candidate/shadow-rebuild.txt
+              cp artifacts/current-candidate/static-gate.json artifacts/current-candidate/diagnostic-build.json
+              ;;
+            SOV_B)
+              cp "$PRODUCT_PATH" /tmp/aegis-current-candidate-diagnostic.html
+              cp "$BASELINE_PATH" /tmp/aegis-current-baseline-diagnostic.html
+              cp artifacts/current-candidate/static-gate.json artifacts/current-candidate/diagnostic-build.json
+              ;;
+            SOV_C)
+              cp "$PRODUCT_PATH" /tmp/aegis-current-candidate-diagnostic.html
+              cp "$BASELINE_PATH" /tmp/aegis-current-baseline-diagnostic.html
+              cp artifacts/current-candidate/static-gate.json artifacts/current-candidate/diagnostic-build.json
+              ;;
+            SOV_D)
+              cp "$PRODUCT_PATH" /tmp/aegis-current-candidate-diagnostic.html
+              cp "$BASELINE_PATH" /tmp/aegis-current-baseline-diagnostic.html
+              cp artifacts/current-candidate/static-gate.json artifacts/current-candidate/diagnostic-build.json
+              ;;
             *) echo "unknown candidate stage: $CANDIDATE_STAGE" >&2; exit 2 ;;
           esac
-          if [ "$CANDIDATE_STAGE" != "ESM_A" ] && [ "$CANDIDATE_STAGE" != "SEEKER_UNIFY_U4" ] && [ "$CANDIDATE_STAGE" != "HP_A" ] && [ "$CANDIDATE_STAGE" != "INTEGRATION_BASELINE_A" ]; then
+          if [ "$CANDIDATE_STAGE" != "ESM_A" ] && [ "$CANDIDATE_STAGE" != "SEEKER_UNIFY_U4" ] && [ "$CANDIDATE_STAGE" != "HP_A" ] && [ "$CANDIDATE_STAGE" != "INTEGRATION_BASELINE_A" ] && [ "$CANDIDATE_STAGE" != "DEFENSE_OODA_A" ] && [ "$CANDIDATE_STAGE" != "SOV_B" ] && [ "$CANDIDATE_STAGE" != "SOV_C" ] && [ "$CANDIDATE_STAGE" != "SOV_D" ]; then
             python3 docs/electronic/emitter/A/build_stage_diagnostic.py \
                 --base "$BASELINE_PATH" \
                 --out /tmp/aegis-current-baseline-diagnostic.html \
@@ -360,6 +474,54 @@ jobs:
                 artifacts/current-candidate/contract-repeat.json \
                 artifacts/current-candidate/crew-contract.json \
                 artifacts/current-candidate/crew-contract-repeat.json
+              ;;
+            DEFENSE_OODA_A)
+              (
+                cd /tmp
+                python3 -m http.server 8123 --bind 127.0.0.1 \
+                  > "$GITHUB_WORKSPACE/artifacts/current-candidate/http-server.log" 2>&1
+              ) &
+              server_pid=$!
+              trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+              active_url=http://127.0.0.1:8123/aegis-current-candidate-diagnostic.html
+              shadow_url=http://127.0.0.1:8123/aegis-current-ooda-shadow.html
+              node docs/ooda/defense/A/contract_oracle.cjs \
+                "$PRODUCT_PATH" "$active_url" \
+                artifacts/current-candidate/contract-gate.json ACTIVE
+              node docs/ooda/defense/A/engine_oracle.cjs \
+                "$PRODUCT_PATH" "$active_url" \
+                artifacts/current-candidate/engine-gate.json ACTIVE
+              node docs/ooda/defense/A/active_oracle.cjs \
+                "$PRODUCT_PATH" "$active_url" \
+                artifacts/current-candidate/active-gate.json
+              node docs/ooda/defense/A/shadow_oracle.cjs \
+                /tmp/aegis-current-ooda-shadow.html "$shadow_url" \
+                artifacts/current-candidate/shadow-gate.json
+              ;;
+            SOV_B)
+              python3 docs/sovremenny/B/run_suite.py \
+                "$BASELINE_PATH" "$PRODUCT_PATH" \
+                artifacts/current-candidate/sov-b-suite
+              cp artifacts/current-candidate/sov-b-suite/SUMMARY.json \
+                artifacts/current-candidate/browser-gate.json
+              ;;
+            SOV_C)
+              python3 docs/sovremenny/C/run_suite.py \
+                "$BASELINE_PATH" "$PRODUCT_PATH" \
+                artifacts/current-candidate/sov-c-suite
+              cp artifacts/current-candidate/sov-c-suite/SUMMARY.json \
+                artifacts/current-candidate/browser-gate.json
+              ;;
+            SOV_D)
+              python3 docs/sovremenny/D/tests/verify_browser_contract.py \
+                "$PRODUCT_PATH" --json artifacts/current-candidate/browser-gate.json
+              python3 docs/sovremenny/D/tests/verify_terminal_safety.py \
+                "$PRODUCT_PATH" --json artifacts/current-candidate/terminal-safety.json
+              python3 docs/sovremenny/D/tests/verify_guidance_isolation.py \
+                "$PRODUCT_PATH" artifacts/current-candidate/guidance-isolation.json
+              python3 docs/sovremenny/D/tests/verify_low_altitude_flight.py \
+                --baseline "$BASELINE_PATH" --candidate "$PRODUCT_PATH" \
+                --output artifacts/current-candidate/low-altitude-flight.json
               ;;
             *) echo "unknown candidate stage: $CANDIDATE_STAGE" >&2; exit 2 ;;
           esac

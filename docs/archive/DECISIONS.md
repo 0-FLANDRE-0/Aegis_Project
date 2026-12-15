@@ -193,3 +193,48 @@
 - 실행 전 `WIP_HELI_CG_A` 기준 HTML과 모든 간접 fixture를 sparse checkout에 포함하고 전체 suite 입력 존재를 preflight한다. 1차 중단 로그와 영수증은 삭제하거나 PASS로 재분류하지 않는다.
 - 2차는 preflight 12/12 뒤 정확히 한 번 실행해 22개 묶음 785/785 PASS했다. 후보는 22,212,299 bytes / SHA-256 `655d2bdaa8e30e4788334373ea0f87d162ba4de84e1119b8c42f7ad855bd30b0` 그대로이며 기대값·허용오차·게임 상수 변경은 0이다.
 - 통과 뒤에만 manifest·패키지·원격 readback·Actions를 최종 갱신한다. PR #79는 병합하지 않고 release/tag도 만들지 않는다.
+
+## 2026-11-18 (PR #79 병합 및 DEFENSE_OODA_A 착수)
+
+- 사용자는 PR #79 INTEGRATION_BASELINE_A를 merge commit `68911e39eb2e1bd1196bbe7c3bedfb4ad9312fc2`로 병합했다. 최종 corrected-candidate Actions run `43420335598`은 SUCCESS이며, 1차 광역 실행의 fixture 누락·0 assertion 중단 증거는 계속 보존한다.
+- 다음 단계는 별도 정리나 후속 단계를 만들지 않고 하나의 `defense-ooda-a` 브랜치·PR에서 수행하는 `DEFENSE_OODA_A`다.
+- OODA는 owner-local 관측 DTO로 평가 순서·CIC 처리량/슬롯·fixed-step 반응 지연·현대화/승조원/손상 처리 능력·native 상한 이하 살보 권고만 만든다. A3/FCS/SPG/Network/reserve/EMCON/damage/release 및 C55 즉응 권위는 이동하지 않는다.
+- 공개 근거가 없는 처리량 값은 `SIM_TUNED_GAMEPLAY_NOT_REAL_CIC_SPEC`이며 동적 전투 시험 전에 ShipProfile 및 ledger에 동결한다. SHADOW 게이트와 fallback 0을 확인한 뒤에만 ACTIVE 전환을 허용한다.
+
+## 2026-11-27 (DEFENSE_OODA_A 완료 후보)
+
+- DDG/CG는 함명 분기 없이 하나의 owner-local OODA 엔진과 각 ShipProfile의 동결 프로필을 사용한다. 게임용 처리량 값은 `SIM_TUNED_GAMEPLAY_NOT_REAL_CIC_SPEC`이며 동적 결과에 맞춰 변경하지 않았다.
+- `DEFENSE_OODA_A`는 SHADOW 게이트 뒤 네 H1 상위 판단 소비 경계에서만 ACTIVE로 전환한다. A3/FCS/SPG/Network/reserve/re-engagement/EMCON/damage/release, H1 radar/EW, H2/H3/H4와 fixed-tick C55 local defense 권위는 기존 위치에 유지한다.
+- 광역 paired raid의 여덟 raw assertion은 PASS로 다시 쓰거나 기대값을 갱신하지 않는다. 단발 진단 측정에서 legacy는 즉시 7발을 쓰지만 ACTIVE는 동결 서비스 지연 뒤 native `FCS_QUALITY`가 거부한 인과를 증명했고, 자연 센서 대조군은 DDG/CG 모두 READY 뒤 정상 격추했다. 따라서 원시 FAIL과 §9-4 `EXPECTED_ACTIVE_DIAGNOSTIC_DELTA`/effective PASS를 함께 보존한다.
+- 최종 광역은 frozen candidate에서 한 번만 실행했다. 788개 전부 수행, raw 780 PASS/8 FAIL, effective failure 0이며 기대값·허용오차·게임 상수 변경은 0이다. 완료 suite 재실행도 0이다.
+- 결과 제품은 22,226,343 bytes, SHA-256 `1d2b25cd22813c0187d8578e1cd1489f821222674ecb01cddd344f98da88d13d`다. PR #80 생성까지만 진행하고 병합·release·tag는 사용자 결정으로 남긴다.
+
+## 2026-12-15 (SOV_B 초기형 탐색레이더)
+
+- 사용자는 평판형 후기 레이더가 아닌 굽은 두 반사판이 앞뒤로 회전하는 구형 소브레멘니급을 선택했다. 모델의 `fregat_yaw`는 `MR-710 Fregat-MA / Top Steer`로 등록하고 `MR-760 / Top Plate`는 제외한다.
+- 방공·CIWS·대함무장보다 센서를 먼저 구현한다. SOV_B 범위는 자연 탐지, 독립 track picture, 물리 방사·ESM, EMCON, 손상·저장, read-only 3D 회전뿐이다. M-22/9M38, 3R90/MR-90, Moskit, AK-130/630, EW, Ka-27은 후속이다.
+- 공개 230km는 전투기급 표적 탐지 수치의 2차 자료다. 같은 값을 게임 계기 상한으로 쓰는 결정은 `SIM_TUNED_CAPPED_TO_SECONDARY_PUBLISHED_FIGHTER_RANGE`로 기록하고 실제 장비 계기거리라고 주장하지 않는다.
+- 기존 DDG/CG 공용 RF·EKF·EMCON·OODA·무장·피해 계약을 우선한다. SOV에만 독립 FREGAT state/RNG를 추가하고 기존 함정 state shape나 보호 함수는 바꾸지 않는다.
+
+## 2026-12-15 (SOV_C CIWS 설계 준비)
+
+- AK-630M 포좌는 Phalanx처럼 자체 탐색·추적 레이더를 가진 장비로 취급하지 않는다. 포좌 emitter는 0이며, 별도 MR-123 Vympel/Bass Tilt 두 기가 외부 RF 사격통제를 제공한다.
+- 모델·공개 체계 용량에 따라 좌현 MR-123은 좌현 전·후 AK-630, 우현 MR-123은 우현 전·후 AK-630에 연결한다. MR-123 1기/2포좌 통제는 공개 2차 자료, Project 956의 정확한 현별 배선은 `MODEL_LAYOUT_INFERENCE`로 구분한다.
+- 3D 원본 메시 차폐는 오프라인에서 body-frame 마스크로 굽고 2D fixed-step 시뮬레이션이 권위를 가진다. 3D는 2D 포탑·지시기 상태를 읽기만 하며 live 메시/raycast를 전투 판정에 되먹이지 않는다.
+- Phalanx의 고정 틱 발사 누산·서보·탄도 적분 구조·충돌/피해 경로는 공용화할 수 있지만 Block 1B 일체형 센서, 20 mm 탄도/분산/피해와 명칭은 AK-630에 이식하지 않는다.
+
+## 2026-12-15 (SOV_C CIWS 구현)
+
+- SOV는 공격 무장과 공용 OODA를 계속 fail-closed로 두고 `closeInDefenseOnly` fixed-step 경로에서만 MR-123/AK-630을 실행한다. `sovNoEquipmentA()`의 전역 의미는 변경하지 않는다.
+- MR-123은 물리 방사 장비이며 정확한 장비 EMCON·손상·전원을 검사한다. AK-630은 emitter 0이고 MR-710 cue만으로 발사하지 않으며, fresh MR-123 local RF file이 있어야 한다.
+- 1° 오프라인 차폐 마스크와 기계 포각의 교집합만 발사를 허용한다. 누락·손상 마스크는 fail-closed이고 3D 메시/raycast는 전투 권위가 아니다.
+- 30 mm 탄은 공개 탄자 질량·포구속도·폭약량과 독립 점질량 탄도를 사용한다. 충돌 후에는 기존 ASM subsystem/구조 피해 계층에 실제 탄로를 전달하되, 센서·추적·발사 판단에는 truth를 되먹이지 않는다.
+- 함내 예비탄 재장전과 애니메이션, M-22/9M38, Moskit, AK-130, RBU/어뢰, EW와 Ka-27은 SOV_C 범위 밖이다.
+
+## 2026-12-15 (SOV_D M-22 / 초기형 9M38)
+
+- 구형 Project 956의 첫 함대공 탄은 후기 9M38M1/9M317이 아닌 초기형 `9M38_URAGAN_EARLY_SIM` 작업 프로필로 둔다. 직접 초기형 공개값과 후기 계열 analog를 provenance에서 분리한다.
+- 중기는 owner가 실제 수용한 트랙의 의사관성+무선수정, 종말은 물리 `3R90 Orekh / OP-3` 직접파/반사 에코의 SARH/EKF+PN-only로 구현한다. 3R90이 무선수정 송신기와 물리적으로 동일하다는 공개 확정은 없으므로 한 자원 예약은 `SIM_TUNED_RESOURCE_MODEL`이다.
+- 함수·함미 MS-196/3S90 단장 발사기 2기 × 24발, 독립 약 12초 공급, 3R90/OP-3 6기와 표적당 기본 2발을 현재 게임 운용 계약으로 채택한다. Mk 41/VLS, SPG-62, SM 계열 Kappa/B4/APN/ZEM을 별칭·복사하지 않는다.
+- 저고도 직접 LOS의 조기 해면 충돌은 공개 25 m 교전 하한과 기존 8 m 게임 여유를 파생한 `SIM_TUNED_COMMAND_ONLY` 예측 회랑으로 수정한다. 관측 거리와 미사일 자체 항법만 읽고 pitch-rate 명령 하한만 올리며 위치·속도·PN·추진·공력·핀과 기존 ESSM 보호 함수는 변경하지 않는다.
+- 25/30 km 저고도 정지 표적의 `LOW_SPEED` 잔여 결과는 성공으로 위장하거나 사후 계수 보상하지 않고 별도 진단 부채로 유지한다. Moskit/AK-130/RBU·어뢰/Ka-27/정밀 재장전 애니메이션/SOV 자함화는 SOV_D 범위 밖이다.

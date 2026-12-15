@@ -1,4 +1,40 @@
-# 현재 상태 (2026-11-13 INTEGRATION_BASELINE_A 보정 완료 후보 기준)
+# 현재 상태 (2026-12-15 SOV_D M-22/9M38 구현 후보 기준)
+
+## SOV_D 현재 인계
+
+- `sovremenny-m22-d`에서 SOV_C 위에 초기형 M-22 Uragan / `9M38_URAGAN_EARLY_SIM`을 구현했다. 결과 제품은 `Aegis_SIM_v48_WIP_SOV_D.html`, 22,509,852 bytes, SHA-256 `543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df`다.
+- 함수·함미 MS-196/3S90 단장 발사기 2기 × 24발과 독립 약 12초 공급, 물리 `3R90 Orekh / OP-3` 여섯 기, 관측 트랙 의사관성·무선수정과 물리 SARH/EKF·PN-only 종말유도를 연결했다. `MR90_*`는 레거시 내부 ID다.
+- 초기 9M38 직접 공개값과 후기 9M38M1 유추값을 분리했다. 전용 685 kg/70 kg/약 15초 이중모드 모터·6DOF·결정론적 신관/파편 피해, exact EMCON/손상/전원, 원본 3D 기반 1° 차폐와 read-only 렌더를 사용한다.
+- 자연 Kh-35U 양성 대조군은 20/20이며 MR-710 탐지부터 실제 종말 피해까지 이어졌다. 레일 이탈 뒤 저고도 직접 LOS의 조기 해면 충돌은 관측 거리+own-nav 기반 command-only 회랑으로 수정했다. 12/25/30 km × 200m/5km × 정지/접근 12조건은 SEA_IMPACT 0, 반복 bit-exact, 기존 ESSM 함수/호출 byte-exact다.
+- 25 km/200 m 정지의 440.9 m `LOW_SPEED`, 30 km 정지의 4.77 km `LOW_SPEED`, 3R90 저각 차폐와 Kh-32 stress는 미해결 진단이다. Moskit/AK-130/RBU/어뢰/Ka-27/정밀 재장전 애니메이션/SOV 자함화는 후속이다. PR #83으로 제출했으며 main 병합, release, tag는 없다.
+
+## SOV_C 현재 인계
+
+- `sovremenny-ciws-c`에서 SOV_B 위에 초기형 Project 956의 MR-123 Vympel 2기와 AK-630M 4기를 근접방어 전용으로 연결했다. 결과 제품은 `Aegis_SIM_v48_WIP_SOV_C.html`, 22,258,087 bytes, SHA-256 `46790e9d4677eb8980f1a86ff7525d0807ff072a1ab2537ac710395c3789bd33`이다.
+- AK-630에는 자체 탐색·추적 레이더와 emitter가 없다. MR-710 관측 cue 뒤 현별 MR-123이 독립 RF 측정/local file을 만들고 같은 현 두 포좌가 이를 사용한다. 반대 현과 공격 무장 경로는 계속 분리·폐쇄된다.
+- 48,925삼각형 원본에서 1° 보수 차폐 마스크를 오프라인 생성했다. fixed-step 2D가 포좌·지시기·피해 권위이며 3D는 13개 가동 joint를 read-only snapshot으로 표시한다.
+- 12 km 자연 CG 하푼 시험은 좌현·좌현 반복·우현 모두 3발 직격 뒤 `AK630_STRUCTURAL_FAILURE`, SOV 피격 0이다. MR-123 또는 MR-710 침묵 대조군은 발사 0, 하푼 명중 1로 기능 의존성을 확인했다.
+- 최종 제한 게이트는 static 22/22, CIWS 25/25, lifecycle 32/32, 자연전투 60/60, WebGL 8/8과 기존 DDG/CG paired PASS다. 광역 회귀와 실제 모바일 GPU 계측은 이 단계에서 실행하지 않았다.
+
+## SOV_B 현재 인계
+
+- `defense-ooda-a@4aee9f4`를 누적 기준으로 `sovremenny-sensor-b`에서 작업했고 PR #81로 제출했다. 결과 제품은 `Aegis_SIM_v48_WIP_SOV_B.html`, 22,233,567 bytes, SHA-256 `8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e`다.
+- 초기형 MR-710 Fregat-MA / Top Steer 한 기만 활성화했다. 후기 MR-760/Top Plate, M-22/9M38, MR-90, 대함·함포·CIWS·EW·항공 기능은 비활성이다.
+- SOV 전용 독립 fixed-step 주사/RNG가 공용 익명 RF echo→측정→TRACK-B/EKF에 연결된다. `AIR_SEARCH_VOLUME -> MR_710_FREGAT_MA` 장비 바인딩, 물리 방사/ESM, master·장비 EMCON, 손상·저장, NAV/EMCON UI와 read-only `fregat_yaw` 회전을 완료했다.
+- 최종 게이트는 static 17/17, natural sensor 22/22, software-WebGL 7/7, 기존 DDG/CG paired 42/42 PASS다. 80초 자연 장면의 최종 picture는 confirmed AIR 10 + SURFACE 1, ESM MR-710 접촉 1개/798 hits이며 page/core/GL error 0이다.
+- 정확한 RF/주사/오차 값은 SIM_TUNED다. 230km 게임 상한은 공개 2차 자료의 전투기급 탐지 수치에 맞춘 설계 선택이다. release/tag와 main/기준 브랜치 병합은 없다.
+
+# 직전 상태 (2026-11-27 DEFENSE_OODA_A 완료 후보 기준)
+
+## DEFENSE_OODA_A 현재 인계
+
+- PR #79 INTEGRATION_BASELINE_A는 merge commit `68911e39eb2e1bd1196bbe7c3bedfb4ad9312fc2`로 병합됐다. 그 기준에서 `defense-ooda-a` 단일 브랜치로 작업했다.
+- 결과 제품은 `Aegis_SIM_v48_WIP_DEFENSE_OODA_A.html`, 22,226,343 bytes, SHA-256 `1d2b25cd22813c0187d8578e1cd1489f821222674ecb01cddd344f98da88d13d`다. deterministic stage-D builder가 bytes exact로 재생성한다.
+- DDG/CG 공통 owner-local OODA는 ShipProfile 기반 슬롯·대기열·fixed-step OBSERVE/ORIENT/DECIDE/READY, 승조원/손상/현대화 처리량과 관측 기반 우선순위·native 상한 이하 advisory 살보를 ACTIVE로 제공한다.
+- SHADOW가 먼저 통과했다. A3, Network G, FCS/SPG, reserve, re-engagement, EMCON, damage, release와 C55/RAM/Phalanx 즉응 권위는 기존 위치에 남고 fallback/rejection/truth/RNG 위반은 0이다.
+- 동결 후보 광역은 788/788 실행했다. raw 780 PASS/8 FAIL이며 paired raid 8건은 원시 상태를 유지한 채 동결 OODA 지연 후 native `FCS_QUALITY` 차단으로 분류했다. §9-4 effective failure 0, 기대값·허용오차·게임 상수 변경 0이다.
+- 자연 센서 Kh-35U 대조군은 DDG/CG 모두 READY 뒤 ESSM 2발과 `PROX_DETONATION_KILL`, 자함 피격 0을 기록했다. 상세는 `docs/ooda/defense/A/FINAL_REPORT.md`다.
+- PR #80 제출 후보이며 merge/release/tag는 없다. 사용자 결정 전 `main`에 병합하지 않는다.
 
 ## 통합 방어 기준선 현재 인계
 
@@ -7,7 +43,7 @@
 - `integration-baseline-a`에서 방어 소유권·호출 그래프와 기준 오라클을 동결했고, owner-addressed 불변 입력 DTO 및 advisory 명령 DTO를 `LEGACY_H1` provider로 연결했다. crew 입력은 owner-local 요약으로 제한되며 25/25 반복 결정성이 exact다. truth/RNG/save mutation은 0이다.
 - 보정 1차 광역은 누락된 `WIP_HELI_CG_A` fixture 때문에 첫 suite 0 assertion에서 중단했고 원시 실패 로그를 보존했다. 승인된 2차는 fixture와 모든 간접 입력 preflight 12/12 뒤 정확히 한 번 실행해 22개 묶음 785/785 PASS했다. 기대값·허용오차·게임 상수 변경은 없다.
 - 실제 OODA 판단·처리량·반응 지연·평가 슬롯은 다음 단일 단계 `DEFENSE_OODA_A` 범위다. CIWS 로컬 즉응, A3/Network/FCS/reserve/reengagement/발사 안전 권위는 이 단계에서 이동하지 않는다.
-- PR #79는 병합하지 않는다. 보정 패키지 head의 current-candidate PR run `43415982293`과 workflow_dispatch run `43417371723`은 모두 SUCCESS이며, 제품 HTML·실행 ZIP·리포트 ZIP 원격 readback도 전부 exact다. release·tag는 없다.
+- PR #79는 merge commit `68911e39…`로 병합됐다. 보정 패키지 head의 current-candidate PR run `43415982293`, workflow_dispatch `43417371723`, 최종 corrected-candidate run `43420335598`은 SUCCESS이며 제품 HTML·실행 ZIP·리포트 ZIP 원격 readback도 전부 exact다. release·tag는 없다.
 
 # 직전 상태 (2026-11-09 SEEKER_CLOSE_A PR #78 폐쇄 보정 기준)
 

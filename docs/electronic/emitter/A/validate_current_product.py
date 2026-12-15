@@ -45,6 +45,26 @@ STAGE_POLICY = {
         "pullRequest": 79,
         "baselineSha256": "9121c44884ff808b295a4ddff61af93a3ed47f6e8c63956acf7a3339d24836fa",
     },
+    "DEFENSE_OODA_A": {
+        "branch": "defense-ooda-a",
+        "pullRequest": 80,
+        "baselineSha256": "655d2bdaa8e30e4788334373ea0f87d162ba4de84e1119b8c42f7ad855bd30b0",
+    },
+    "SOV_B": {
+        "branch": "sovremenny-sensor-b",
+        "pullRequest": 81,
+        "baselineSha256": "1d2b25cd22813c0187d8578e1cd1489f821222674ecb01cddd344f98da88d13d",
+    },
+    "SOV_C": {
+        "branch": "sovremenny-ciws-c",
+        "pullRequest": 82,
+        "baselineSha256": "8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e",
+    },
+    "SOV_D": {
+        "branch": "sovremenny-m22-d",
+        "pullRequest": 83,
+        "baselineSha256": "46790e9d4677eb8980f1a86ff7525d0807ff072a1ab2537ac710395c3789bd33",
+    },
 }
 
 
