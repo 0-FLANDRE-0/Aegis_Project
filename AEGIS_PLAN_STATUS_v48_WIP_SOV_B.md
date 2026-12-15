@@ -7,6 +7,7 @@
 - Base product: `Aegis_SIM_v48_WIP_DEFENSE_OODA_A.html`
 - Result: `Aegis_SIM_v48_WIP_SOV_B.html`
 - Result bytes/SHA-256: `22,233,567` / `8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e`
+- Pull request: #81 (`sovremenny-sensor-b` → `defense-ooda-a`)
 - Merge/release/tag: none
 
 ## IMPLEMENTED

@@ -11,6 +11,7 @@
 | 결과 SHA-256 | `8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e` |
 | 결과 JS SHA-256 | `bc9131204cc7ff8c2f1019e24b1848c25f46028b5642aa4b3f3aaec6f2071df3` |
 | 최종 묶음 | PASS, 293.316초 |
+| Pull request | #81 (`sovremenny-sensor-b` → `defense-ooda-a`) |
 
 ## 2. IMPLEMENTED
 

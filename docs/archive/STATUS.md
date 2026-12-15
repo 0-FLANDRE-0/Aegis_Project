@@ -2,7 +2,7 @@
 
 ## SOV_B 현재 인계
 
-- `defense-ooda-a@4aee9f4`를 누적 기준으로 `sovremenny-sensor-b`에서 작업했다. 결과 제품은 `Aegis_SIM_v48_WIP_SOV_B.html`, 22,233,567 bytes, SHA-256 `8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e`다.
+- `defense-ooda-a@4aee9f4`를 누적 기준으로 `sovremenny-sensor-b`에서 작업했고 PR #81로 제출했다. 결과 제품은 `Aegis_SIM_v48_WIP_SOV_B.html`, 22,233,567 bytes, SHA-256 `8b66c1da1b297e996d3cde9d4463e9a3f9862163897aa6d741e8c0477a93540e`다.
 - 초기형 MR-710 Fregat-MA / Top Steer 한 기만 활성화했다. 후기 MR-760/Top Plate, M-22/9M38, MR-90, 대함·함포·CIWS·EW·항공 기능은 비활성이다.
 - SOV 전용 독립 fixed-step 주사/RNG가 공용 익명 RF echo→측정→TRACK-B/EKF에 연결된다. `AIR_SEARCH_VOLUME -> MR_710_FREGAT_MA` 장비 바인딩, 물리 방사/ESM, master·장비 EMCON, 손상·저장, NAV/EMCON UI와 read-only `fregat_yaw` 회전을 완료했다.
 - 최종 게이트는 static 17/17, natural sensor 22/22, software-WebGL 7/7, 기존 DDG/CG paired 42/42 PASS다. 80초 자연 장면의 최종 picture는 confirmed AIR 10 + SURFACE 1, ESM MR-710 접촉 1개/798 hits이며 page/core/GL error 0이다.
