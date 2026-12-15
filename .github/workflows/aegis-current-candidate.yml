@@ -61,6 +61,7 @@ on:
       - 'docs/sovremenny/B/**'
       - 'docs/sovremenny/C/**'
       - 'docs/sovremenny/D/**'
+      - '!docs/sovremenny/D/REMOTE_RECEIPT.json'
       - 'Aegis_SIM_v48_WIP_DEFENSE_OODA_A_HTML.zip'
       - 'Aegis_SIM_v48_WIP_DEFENSE_OODA_A_REPORT.zip'
       - 'Aegis_SIM_v48_WIP_SOV_B_HTML.zip'
@@ -106,7 +107,7 @@ jobs:
       - name: Install locked Playwright and Chromium
         run: |
           npm ci
-          python3 -m pip install playwright==1.55.0
+          python3 -m pip install playwright==1.55.0 numpy==2.3.5
           npx playwright install --with-deps chromium
 
       - name: Validate current product manifest

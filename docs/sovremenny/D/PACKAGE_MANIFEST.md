@@ -13,7 +13,7 @@ The HTML archive contains one executable HTML. The report archive contains no HT
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `.github/workflows/aegis-current-candidate.yml` | 33129 | `ec5db4b266b99c8d9c98f8bf256faa624bcce6f5dcd6bb9f5bb11e698c92ba72` |
+| `.github/workflows/aegis-current-candidate.yml` | 33191 | `4514ce65624bf4df16cdbd40555fdb02ea12bc7fead406cffff693f3b6691c83` |
 | `AEGIS_CURRENT_PRODUCT.json` | 416 | `6f7859bb840d837b4adaad27331f064ad5b0fd3b1980af1b523b2796977e603f` |
 | `AEGIS_PLAN_STATUS_v48_WIP_SOV_D.md` | 3357 | `1a37fed9c9b937c66dbbeb906e31e21ea81c7c8cd16aa45d460a532db3c5ec3e` |
 | `README.md` | 112609 | `801ddcc2db5dfd616ebaa851b1c45d761f3e83ce39e42129127699537a626101` |
@@ -36,6 +36,7 @@ The HTML archive contains one executable HTML. The report archive contains no HT
 | `docs/sovremenny/D/assets/manifest.json` | 657 | `76bed67ca572ec1155878d0684f638effd7eaaa507f2519ba6ea158783cf0357` |
 | `docs/sovremenny/D/assets/verify_9m38_assets.py` | 3368 | `6e57b60c2011a4cc65f892e5ed70ecb9f5a3fda9fa67bc13c60946cdfd55d89b` |
 | `docs/sovremenny/D/build.py` | 78117 | `89d01eefc0a4bbf0aa4beb19e25db2fb8ee64e04719b999b6b188d07348a2396` |
+| `docs/sovremenny/D/evidence/final-suite/ACTIONS_RUNS.md` | 856 | `eb6192c12caf5b2eff7d1de598dc0f966ce246be752fdbfd0f6e1c53705189d2` |
 | `docs/sovremenny/D/evidence/final-suite/NATURAL_M22_RUN.md` | 1493 | `4875244d7658ceeea95d5ffa78da526311185708a05796c22b33505fe61a2f2c` |
 | `docs/sovremenny/D/evidence/final-suite/SUMMARY.md` | 3195 | `898dea871979020ec4554b2a6cbe6c4b83cf2bfce144b170057adac02c02e0bf` |
 | `docs/sovremenny/D/evidence/final-suite/core/browser-lifecycle.json` | 33732 | `7f40c0ac191fff01a5bd8eeb5929213dcdb1c7606cc20862dff7f3bc8e41ef7d` |
@@ -87,4 +88,4 @@ The HTML archive contains one executable HTML. The report archive contains no HT
 | `docs/sovremenny/D/tests/verify_static.py` | 12034 | `a273a68883b2478ef09a6dca13c3ec772a124c7766a76dbee1a6fed2fb69f1c6` |
 | `docs/sovremenny/D/tests/verify_terminal_safety.py` | 12599 | `e4cc2e147d736089ca3aade745943c88bbc068ab30a74439a714b6dcc3616e21` |
 | `docs/sovremenny/D/verify_contract_scaffold.py` | 4783 | `a2caeedc4393468a44af85da63b8f479269fd1e163b0bf310fcb4867179f7500` |
-| `docs/sovremenny/D/CHECKSUMS.sha256` | 8710 | `a1622c63cb2bc989732794330e99b3fd628b11db5d1788d01ef6885e361f6593` |
+| `docs/sovremenny/D/CHECKSUMS.sha256` | 8831 | `bf349c3e52d08474dad48ba5c12509df9973cae6a162d2e88acddf3bd265e9ee` |
