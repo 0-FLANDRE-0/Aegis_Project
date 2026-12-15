@@ -208,3 +208,10 @@
 - 광역 paired raid의 여덟 raw assertion은 PASS로 다시 쓰거나 기대값을 갱신하지 않는다. 단발 진단 측정에서 legacy는 즉시 7발을 쓰지만 ACTIVE는 동결 서비스 지연 뒤 native `FCS_QUALITY`가 거부한 인과를 증명했고, 자연 센서 대조군은 DDG/CG 모두 READY 뒤 정상 격추했다. 따라서 원시 FAIL과 §9-4 `EXPECTED_ACTIVE_DIAGNOSTIC_DELTA`/effective PASS를 함께 보존한다.
 - 최종 광역은 frozen candidate에서 한 번만 실행했다. 788개 전부 수행, raw 780 PASS/8 FAIL, effective failure 0이며 기대값·허용오차·게임 상수 변경은 0이다. 완료 suite 재실행도 0이다.
 - 결과 제품은 22,226,343 bytes, SHA-256 `1d2b25cd22813c0187d8578e1cd1489f821222674ecb01cddd344f98da88d13d`다. PR #80 생성까지만 진행하고 병합·release·tag는 사용자 결정으로 남긴다.
+
+## 2026-12-15 (SOV_B 초기형 탐색레이더)
+
+- 사용자는 평판형 후기 레이더가 아닌 굽은 두 반사판이 앞뒤로 회전하는 구형 소브레멘니급을 선택했다. 모델의 `fregat_yaw`는 `MR-710 Fregat-MA / Top Steer`로 등록하고 `MR-760 / Top Plate`는 제외한다.
+- 방공·CIWS·대함무장보다 센서를 먼저 구현한다. SOV_B 범위는 자연 탐지, 독립 track picture, 물리 방사·ESM, EMCON, 손상·저장, read-only 3D 회전뿐이다. M-22/9M38, 3R90/MR-90, Moskit, AK-130/630, EW, Ka-27은 후속이다.
+- 공개 230km는 전투기급 표적 탐지 수치의 2차 자료다. 같은 값을 게임 계기 상한으로 쓰는 결정은 `SIM_TUNED_CAPPED_TO_SECONDARY_PUBLISHED_FIGHTER_RANGE`로 기록하고 실제 장비 계기거리라고 주장하지 않는다.
+- 기존 DDG/CG 공용 RF·EKF·EMCON·OODA·무장·피해 계약을 우선한다. SOV에만 독립 FREGAT state/RNG를 추가하고 기존 함정 state shape나 보호 함수는 바꾸지 않는다.

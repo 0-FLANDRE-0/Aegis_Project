@@ -50,6 +50,11 @@ STAGE_POLICY = {
         "pullRequest": 80,
         "baselineSha256": "655d2bdaa8e30e4788334373ea0f87d162ba4de84e1119b8c42f7ad855bd30b0",
     },
+    "SOV_B": {
+        "branch": "sovremenny-sensor-b",
+        "pullRequest": 81,
+        "baselineSha256": "1d2b25cd22813c0187d8578e1cd1489f821222674ecb01cddd344f98da88d13d",
+    },
 }
 
 
