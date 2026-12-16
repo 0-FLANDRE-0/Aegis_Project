@@ -1,0 +1,34 @@
+--- Aegis_SIM_v48_WIP_TRACK_DOMAIN_MEM_A.html::packed-main
++++ Aegis_SIM_v48_WIP_ENEMY_CAMERA_A.html::packed-main
+@@ -67899,16 +67899,29 @@
+     this.camera.position.set(tgt.x+Math.cos(o.yaw)*Math.cos(o.pitch)*o.distance,tgt.y+Math.sin(o.pitch)*o.distance,tgt.z+Math.sin(o.yaw)*Math.cos(o.pitch)*o.distance);this.camera.lookAt(tgt);
+   };
+   const reset=view.resetCamera;view.resetCamera=function(...args){this.navalFocusB=null;this.updateNavalFocusButtonG();return reset.apply(this,args);};
+-  view.focusPhysicalShipB=function(id=null){if(id&&!physicalShipsB().some(r=>r.entityId===id))return false;this.navalFocusB=id;this.follow.enabled=false;this.surfaceFocus.enabled=false;this.orbit.distance=280;this.orbit.targetY=10;this.updateNavalFocusButtonG();return true;};
++  view.focusPhysicalShipB=function(id=null){
++    if(id&&!physicalShipsB().some(r=>r.entityId===id))return false;
++    this.navalFocusB=id;this.follow.enabled=false;this.surfaceFocus.enabled=false;this.surfaceFocus.key=null;this.heloFocusA=null;this._c5Focus=null;
++    if(this.c14CameraPan)this.c14CameraPan={x:0,y:0};this.c14CancelGesture?.();this.orbit.distance=280;this.orbit.targetY=10;
++    this.refreshFollowButton?.();this.updateNavalFocusButtonG();if(typeof heloUpdateUiA==='function')heloUpdateUiA(true);return true;
++  };
+   view.physicalFleetAuditB=function(){return {schema:'AEGIS_PHYSICAL_FLEET_RENDER_B',ready:this.ready,roots:[...this.navalShipPresentersB.values()].map(v=>({entityId:v.ownerRuntime.entityId,profileId:v.shipRoot.userData.shipProfileId,
+     lidCount:v.vlsLids.size,spgCount:v.spgMounts.size,seaRamPresent:!!v.seaRamYawGroup,root:v.shipRoot.position.toArray(),matrix:v.shipRoot.matrix.toArray(),parent:v.shipRoot.parent.name,
+     damage:v.damageBuildStatsV3??null,scars:v.damageScarVisuals.size,holes:[...v.damageScarVisuals.values()].map(q=>({id:q.scar.id,role:q.scar.impactRole,actualHole:!!q.group.userData.actualHole,attached:!!q.group.parent})),unmatched:v.damageUnmatchedCountV2??0,interiorSpaces:v.interiorTopologyLayer?.userData?.spaceIds?.size??v.interiorTopologyLayer?.userData?.spaceIds?.length,
+     contract:v.contractAudit?.()??null})),physicsFeedback:false};};
+-  view.updateNavalFocusButtonG=function(){const b=document.getElementById('external3DNavalShipBtn');if(b){b.textContent=this.navalFocusB?'자함 보기':'아군함 보기';b.setAttribute('aria-pressed',String(!!this.navalFocusB));}};
++  view.updateNavalFocusButtonG=function(){
++    const focused=physicalShipsB().find(q=>q.entityId===this.navalFocusB)??null,ally=document.getElementById('external3DNavalShipBtn'),enemy=document.getElementById('external3DEnemyShipBtn'),allyActive=focused?.role==='ALLY',enemyActive=focused?.role==='ENEMY';
++    if(ally){ally.textContent=this.navalFocusB?'자함 보기':'아군함 보기';ally.classList.toggle('active',allyActive);ally.setAttribute('aria-pressed',String(allyActive));}
++    if(enemy){enemy.textContent=enemyActive?'내 함선 보기':'적함 보기';enemy.classList.toggle('active',enemyActive);enemy.setAttribute('aria-pressed',String(enemyActive));}
++  };
+   const root=view.root,toolbar=root?.querySelector('.external3d-toolbar');if(toolbar){const button=document.createElement('button');button.id='external3DNavalShipBtn';button.className='external3d-btn';button.textContent='아군함 보기';button.style.pointerEvents='auto';button.setAttribute('aria-pressed','false');for(const ev of ['pointerdown','touchstart','mousedown','wheel'])button.addEventListener(ev,e=>e.stopPropagation(),{passive:false});bindPress(button,()=>{
+     if(view.navalFocusB){view.focusPhysicalShipB(null);button.textContent='아군함 보기';}
+     else {const r=physicalShipsB().find(q=>q.role==='ALLY');if(!r){notify('배치한 아군함이 없습니다.');return;}view.focusPhysicalShipB(r.entityId);button.textContent='자함 보기';}
+   });toolbar.appendChild(button);}
++  const cameraGrid=document.querySelector('#c15CameraFlyout .c14-button-grid');if(cameraGrid){const enemy=document.createElement('button');enemy.id='external3DEnemyShipBtn';enemy.className='external3d-btn';enemy.textContent='적함 보기';enemy.title='배치된 적 함정을 따라가는 3D 관찰 시점';enemy.style.pointerEvents='auto';enemy.setAttribute('aria-pressed','false');for(const ev of ['pointerdown','touchstart','mousedown','wheel'])enemy.addEventListener(ev,e=>e.stopPropagation(),{passive:false});bindPress(enemy,()=>{
++    const focused=physicalShipsB().find(q=>q.entityId===view.navalFocusB);if(focused?.role==='ENEMY'){view.focusPhysicalShipB(null);return;}
++    const target=physicalShipsB().filter(q=>q.role==='ENEMY').sort((a,b)=>String(a.entityId).localeCompare(String(b.entityId)))[0];if(!target){notify('배치한 적함이 없습니다.');return;}view.focusPhysicalShipB(target.entityId);
++  });cameraGrid.appendChild(enemy);view.updateNavalFocusButtonG();}
+ }
+ installPhysicalFleetRendererB(WIP148_EXTERNAL_3D);
+ // Display-only SH-60 asset decoder; geometry/material arrays are shared within a lease.
