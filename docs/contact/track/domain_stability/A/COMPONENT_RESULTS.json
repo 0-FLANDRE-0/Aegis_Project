@@ -1,0 +1,472 @@
+{
+  "browser": {
+    "coreFailures": [],
+    "crossDomain": {
+      "airFirst": {
+        "classification": "SURFACE",
+        "domain": "SURFACE",
+        "surfaceBest": {
+          "cross": true,
+          "nis": 5.458335786236807e-10,
+          "trackId": 300000002
+        },
+        "trackCount": 1,
+        "trackId": 300000002
+      },
+      "checks": {
+        "airFirstMaturesSurface": true,
+        "airFirstNoDuplicate": true,
+        "airFirstSurfaceRecovery": true,
+        "airGlitchReusesSurfaceTrack": true,
+        "establishedSurfaceClassificationHeld": true,
+        "establishedSurfaceWinsBeforeAirRecovery": true,
+        "fastLowAsmNotMerged": true,
+        "surfaceFirstSingleTrack": true,
+        "truthBoundary": true
+      },
+      "contract": {
+        "airToSurfaceNisGate": 25,
+        "crossDomainSurfaceTrackMaxAltitudeM": 120,
+        "crossDomainSurfaceTrackMaxSpeedMps": 90,
+        "domainSwitchConfirmations": 3,
+        "inputs": [
+          "ANONYMOUS_MEASUREMENT",
+          "EKF_COVARIANCE",
+          "DOMAIN_EVIDENCE",
+          "TRACK_KINEMATICS"
+        ],
+        "policy": "ASSOCIATE_BEFORE_HARD_DOMAIN_PARTITION__PRESERVE_FAST_LOW_ALTITUDE_ASM_SEPARATION",
+        "prohibitedInputs": [
+          "truthRef",
+          "objectId",
+          "entityId",
+          "rfId",
+          "_truthObject",
+          "_physicsKind"
+        ],
+        "schema": "AEGIS_CROSS_DOMAIN_RADAR_ASSOCIATION_V48_WIP13B14",
+        "schemaVersion": 1,
+        "surfaceAssociationOrder": [
+          "ESTABLISHED_SURFACE",
+          "UNASSIGNED_EARLY_AIR_OR_UNKNOWN"
+        ],
+        "surfaceLikeMaxHeightM": 140,
+        "surfaceLikeMaxSignificantDopplerMps": 45,
+        "surfaceToAirNisGate": 25,
+        "truthUsedForAssociation": false
+      },
+      "fastLowAsm": {
+        "matched": null
+      },
+      "pass": true,
+      "schema": "AEGIS_CROSS_DOMAIN_RADAR_ASSOCIATION_FIXTURE_V48_WIP13B14",
+      "stats": {
+        "airPlotToSurfaceTrack": 0,
+        "lastNis": null,
+        "lastRoute": null,
+        "lastTrackId": null,
+        "rejectedFastOrAloft": 0,
+        "surfacePlotToAirTrack": 0
+      },
+      "surfaceFirst": {
+        "airMatch": {
+          "nis": 0.007844502513630199,
+          "trackId": 300000001
+        },
+        "classification": "SURFACE",
+        "domain": "SURFACE",
+        "trackCount": 1,
+        "trackId": 300000001
+      },
+      "surfacePreference": {
+        "competingAirId": 300000004,
+        "preferred": {
+          "cross": false,
+          "nis": 2.674929585730144,
+          "trackId": 300000003
+        },
+        "preferredSurfaceId": 300000003
+      }
+    },
+    "pageErrors": [],
+    "unified": {
+      "checks": {
+        "airAir": true,
+        "allSearchRadarsCovered": true,
+        "anonymousPlots": true,
+        "lowAsmAir": true,
+        "noCollectionSpecificProcessorLoops": true,
+        "runtimeUsesUnifiedScene": true,
+        "seaBackground": true,
+        "shipSurface": true,
+        "singleSceneContract": true,
+        "sourceNameCannotForceSurface": true,
+        "surfaceConstraintDoesNotDeclareDomain": true,
+        "terrainBackground": true
+      },
+      "contract": {
+        "appliesTo": [
+          "AN_SPY_1DV",
+          "AN_SPQ_9B",
+          "BRIDGEMASTER_E"
+        ],
+        "channelPolicy": "ONE_ECHO_SCENE__RADAR_SPECIFIC_AIR_AND_SURFACE_PROCESSORS",
+        "classificationPolicy": "ACCUMULATED_MEASUREMENT_DOMAIN_EVIDENCE",
+        "exactWaveformMultiplexing": "PUBLIC_UNKNOWN_SIM_TUNED",
+        "extractorOutputs": [
+          "RANGE",
+          "AZIMUTH",
+          "ELEVATION_IF_AVAILABLE",
+          "RADIAL_DOPPLER",
+          "DOPPLER_SPREAD",
+          "APPARENT_EXTENTS",
+          "SNR",
+          "SURFACE_RELATIVE_HEIGHT"
+        ],
+        "physicalStage": [
+          "BAND_RCS",
+          "BEAM_GAIN",
+          "LOS",
+          "WEATHER",
+          "SEA_TERRAIN_CLUTTER",
+          "MONOSTATIC_DOPPLER"
+        ],
+        "prohibitedProcessorInputs": [
+          "TRUTH_COLLECTION",
+          "TRUTH_DOMAIN",
+          "TRUTH_ENTITY_ID",
+          "PHYSICS_KIND",
+          "DEBUG_SOURCE_KIND",
+          "DEBUG_SOURCE_ID"
+        ],
+        "sceneReflectors": [
+          "SURFACE_TARGET",
+          "AIRCRAFT",
+          "ASM",
+          "ORDNANCE",
+          "CHAFF",
+          "TERRAIN",
+          "SEA_CLUTTER"
+        ],
+        "schema": "AEGIS_UNIFIED_SHIPBOARD_RADAR_RF_PIPELINE_V48_WIP13B13",
+        "schemaVersion": 1,
+        "truthUsedAfterSynthesis": false
+      },
+      "pass": true,
+      "samples": {
+        "air": {
+          "air": 1,
+          "background": 0,
+          "candidateDomain": "AIR",
+          "features": {
+            "aloft": 1,
+            "alongM": 6,
+            "broad": 0,
+            "compact": 1,
+            "crossM": 5,
+            "dopplerMps": 72,
+            "dopplerSigmaMps": 0.05,
+            "dopplerSpreadMps": 1.2,
+            "fast": 0.027683183798086722,
+            "flat": 1.8903211854069102e-29,
+            "flatExtended": 0,
+            "heightEvidenceM": 1200,
+            "heightM": 1200,
+            "heightSigmaM": 0,
+            "low": 2.1705220113036395e-29,
+            "motion": 1,
+            "significantDopplerMps": 71.9,
+            "verticalM": 3,
+            "verticalStructure": 0.12909375
+          },
+          "missile": 0.714395255575005,
+          "quality": 0.793670401387526,
+          "surface": 0.20599952691634438
+        },
+        "lowAsm": {
+          "air": 0.5,
+          "background": 0,
+          "candidateDomain": "AIR",
+          "features": {
+            "aloft": 0,
+            "alongM": 2.4,
+            "broad": 0,
+            "compact": 1,
+            "crossM": 0.5,
+            "dopplerMps": 235,
+            "dopplerSigmaMps": 0.05,
+            "dopplerSpreadMps": 0.7,
+            "fast": 1,
+            "flat": 1,
+            "flatExtended": 0,
+            "heightEvidenceM": 9,
+            "heightM": 9,
+            "heightSigmaM": 0,
+            "low": 1,
+            "motion": 1,
+            "significantDopplerMps": 234.9,
+            "verticalM": 0.35,
+            "verticalStructure": 0
+          },
+          "missile": 1,
+          "quality": 0.803983679663833,
+          "surface": 0.46
+        },
+        "sea": {
+          "air": 0,
+          "background": 1,
+          "candidateDomain": "BACKGROUND",
+          "features": {
+            "aloft": 0,
+            "alongM": 160,
+            "broad": 0.8215748748293126,
+            "compact": 0.07995304217364509,
+            "crossM": 260,
+            "dopplerMps": 0.8,
+            "dopplerSigmaMps": 0.05,
+            "dopplerSpreadMps": 9,
+            "fast": 0,
+            "flat": 1,
+            "flatExtended": 1,
+            "heightEvidenceM": 0.3,
+            "heightM": 0.3,
+            "heightSigmaM": 0,
+            "low": 1,
+            "motion": 0,
+            "significantDopplerMps": 0.7000000000000001,
+            "verticalM": 0.3,
+            "verticalStructure": 0
+          },
+          "missile": 0,
+          "quality": 0.4957683720408004,
+          "surface": 0.5078834774692762
+        },
+        "ship": {
+          "air": 0.17401262742469903,
+          "background": 0.049776662376000064,
+          "candidateDomain": "SURFACE",
+          "features": {
+            "aloft": 0,
+            "alongM": 58,
+            "broad": 0,
+            "compact": 0.6703200460356393,
+            "crossM": 15,
+            "dopplerMps": 4,
+            "dopplerSigmaMps": 0.05,
+            "dopplerSpreadMps": 0.8,
+            "fast": 0,
+            "flat": 0.06075000000000008,
+            "flatExtended": 0.06070324680000008,
+            "heightEvidenceM": 7,
+            "heightM": 7,
+            "heightSigmaM": 0,
+            "low": 1,
+            "motion": 0.0011839999999999995,
+            "significantDopplerMps": 3.9,
+            "verticalM": 8,
+            "verticalStructure": 0.9392499999999999
+          },
+          "missile": 0.5156244917207725,
+          "quality": 0.8153878484776944,
+          "surface": 0.8514825345347201
+        },
+        "terrain": {
+          "air": 0.2088926351200636,
+          "background": 0.68,
+          "candidateDomain": "BACKGROUND",
+          "features": {
+            "aloft": 0.6859354074074074,
+            "alongM": 420,
+            "broad": 1,
+            "compact": 0.005178924370597751,
+            "crossM": 520,
+            "dopplerMps": 0.1,
+            "dopplerSigmaMps": 0.05,
+            "dopplerSpreadMps": 0.4,
+            "fast": 0,
+            "flat": 0,
+            "flatExtended": 0,
+            "heightEvidenceM": 65,
+            "heightM": 65,
+            "heightSigmaM": 0,
+            "low": 0.05263129130194371,
+            "motion": 0,
+            "significantDopplerMps": 0,
+            "verticalM": 55,
+            "verticalStructure": 1
+          },
+          "missile": 0.00589304067271082,
+          "quality": 0.5873306952669244,
+          "surface": 0.4338103939988941
+        }
+      },
+      "schema": "AEGIS_UNIFIED_SHIPBOARD_RADAR_FIXTURE_V48_WIP13B13"
+    }
+  },
+  "candidate": "Aegis_SIM_v48_WIP_TRACK_DOMAIN_MEM_A.html",
+  "candidateSha256": "0ed4585bcae4b18f97031d2023db1d8238c1eeef4c239be807ec8696ca384365",
+  "checks": {
+    "airTransitionRequiresThree": true,
+    "classificationBeforeAirStamp": true,
+    "crossDomainFixture": true,
+    "fastLowAsmRemainsAir": true,
+    "noNewTruthAuthority": true,
+    "offlineReturnAfterAgingLoop": true,
+    "pageErrorsZero": true,
+    "surface100mNoiseNotAloft": true,
+    "surface50mNoiseNotAloft": true,
+    "surfaceEvidenceNeverSuppressed": true,
+    "surfaceEvidenceResetsAirStreak": true,
+    "surfacePathUses2dEkf": true,
+    "true1200mAirRemainsAir": true,
+    "unifiedFixture": true
+  },
+  "mainSha256": "a3b7b88743f20d37afc9fc8e86cad4578a05598cc0a2dc8276474d99cf74fd83",
+  "numerical": {
+    "air1200": {
+      "air": 1,
+      "background": 0,
+      "candidateDomain": "AIR",
+      "features": {
+        "aloft": 1,
+        "alongM": 6,
+        "broad": 0,
+        "compact": 1,
+        "crossM": 5,
+        "dopplerMps": 72,
+        "dopplerSigmaMps": 2,
+        "dopplerSpreadMps": 1.2,
+        "fast": 0.016648890698147775,
+        "flat": 2.1300005663547525e-24,
+        "flatExtended": 0,
+        "heightEvidenceM": 990.6185827814961,
+        "heightM": 1200,
+        "heightSigmaM": 104.69070860925194,
+        "low": 2.445728878802687e-24,
+        "motion": 1,
+        "significantDopplerMps": 68,
+        "verticalM": 3,
+        "verticalStructure": 0.12909375
+      },
+      "missile": 0.7086574231630369,
+      "quality": 0.793670401387526,
+      "surface": 0.2079856996743334
+    },
+    "fastLow": {
+      "air": 0.5,
+      "background": 0,
+      "candidateDomain": "AIR",
+      "features": {
+        "aloft": 0,
+        "alongM": 2.4,
+        "broad": 0,
+        "compact": 1,
+        "crossM": 0.5,
+        "dopplerMps": 235,
+        "dopplerSigmaMps": 3,
+        "dopplerSpreadMps": 0.7,
+        "fast": 1,
+        "flat": 1,
+        "flatExtended": 0,
+        "heightEvidenceM": 0,
+        "heightM": 9,
+        "heightSigmaM": 104.71975348507921,
+        "low": 1,
+        "motion": 1,
+        "significantDopplerMps": 229,
+        "verticalM": 0.35,
+        "verticalStructure": 0
+      },
+      "missile": 1,
+      "quality": 0.803983679663833,
+      "surface": 0.46
+    },
+    "height100": {
+      "air": 0.17374141288997902,
+      "background": 0.04981500000000006,
+      "candidateDomain": "SURFACE",
+      "features": {
+        "aloft": 0,
+        "alongM": 58,
+        "broad": 0,
+        "compact": 0.6703200460356393,
+        "crossM": 15,
+        "dopplerMps": 4,
+        "dopplerSigmaMps": 1.5,
+        "dopplerSpreadMps": 0.8,
+        "fast": 0,
+        "flat": 0.06075000000000008,
+        "flatExtended": 0.06075000000000008,
+        "heightEvidenceM": 0,
+        "heightM": 209,
+        "heightSigmaM": 209.43905698567485,
+        "low": 1,
+        "motion": 0,
+        "significantDopplerMps": 1,
+        "verticalM": 8,
+        "verticalStructure": 0.9392499999999999
+      },
+      "missile": 0.5156145239385325,
+      "quality": 0.815374829020584,
+      "surface": 0.8514718000000001
+    },
+    "height50": {
+      "air": 0.17374141288997902,
+      "background": 0.04981500000000006,
+      "candidateDomain": "SURFACE",
+      "features": {
+        "aloft": 0,
+        "alongM": 58,
+        "broad": 0,
+        "compact": 0.6703200460356393,
+        "crossM": 15,
+        "dopplerMps": 4,
+        "dopplerSigmaMps": 1.5,
+        "dopplerSpreadMps": 0.8,
+        "fast": 0,
+        "flat": 0.06075000000000008,
+        "flatExtended": 0.06075000000000008,
+        "heightEvidenceM": 0,
+        "heightM": 105,
+        "heightSigmaM": 104.71953263582412,
+        "low": 1,
+        "motion": 0,
+        "significantDopplerMps": 1,
+        "verticalM": 8,
+        "verticalStructure": 0.9392499999999999
+      },
+      "missile": 0.5156145239385325,
+      "quality": 0.815374829020584,
+      "surface": 0.8514718000000001
+    },
+    "reset": {
+      "airStreak": 0,
+      "classification": "SURFACE",
+      "domain": "SURFACE"
+    },
+    "transitions": [
+      {
+        "airStreak": 1,
+        "classification": "SURFACE",
+        "domain": "SURFACE",
+        "hit": 1
+      },
+      {
+        "airStreak": 2,
+        "classification": "SURFACE",
+        "domain": "SURFACE",
+        "hit": 2
+      },
+      {
+        "airStreak": 0,
+        "classification": "UNKNOWN",
+        "domain": "AIR",
+        "hit": 3
+      }
+    ]
+  },
+  "pass": true,
+  "schema": "AEGIS_TRACK_DOMAIN_MEM_A_COMPONENT_RESULTS_1",
+  "truthUsedForDecision": false,
+  "wallSeconds": 74.20988753500023
+}

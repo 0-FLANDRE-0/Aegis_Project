@@ -1,0 +1,214 @@
+{
+  "schema": "AEGIS_TRACK_DOMAIN_MEM_A_BUILD_1",
+  "baseline": "Aegis_SIM_v48_WIP_SOV_D.html",
+  "baselineHtmlSha256": "543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df",
+  "baselineMainSha256": "539df8c8b2d09b7334b34f9756015439d047f5a3e9a3afd36e4cd4b7a98d0058",
+  "manifest": "docs/contact/track/domain_stability/A/patches.json",
+  "manifestSha256": "e109f14699131fde96392609ddfdf50ff185e71c0a97deceea524789ba4e30c5",
+  "output": "Aegis_SIM_v48_WIP_TRACK_DOMAIN_MEM_A.html",
+  "htmlSha256": "0ed4585bcae4b18f97031d2023db1d8238c1eeef4c239be807ec8696ca384365",
+  "mainSha256": "a3b7b88743f20d37afc9fc8e86cad4578a05598cc0a2dc8276474d99cf74fd83",
+  "patches": [
+    {
+      "label": "uncertainty-aware-height-domain-evidence",
+      "op": "replace",
+      "scope": {
+        "function": "shipboardRadarDomainEvidenceWip13B13",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "0141a8eaff589b71a851fdc6d4a94af4274a14ed6f2e095b96333649e251ad9f",
+      "afterSha256": "f031e41aa3591114e5c1fa475f1976b9f4b5075b8456953783bc5b135f633df4",
+      "sourceLineBefore": 34294
+    },
+    {
+      "label": "report-raw-and-significant-height-domain-features",
+      "op": "replace",
+      "scope": {
+        "function": "shipboardRadarDomainEvidenceWip13B13",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "102cecded0cac977ab8c2d668594562482b205bb25b51d724db54d5f900713e0",
+      "afterSha256": "4b5d4153205c360edfca24c2ee257084fc0d9219819780be45916f69370c4600",
+      "sourceLineBefore": 34299
+    },
+    {
+      "label": "low-slow-classifier-consumes-significant-height",
+      "op": "replace",
+      "scope": {
+        "function": "shipboardRadarLowSlowSurfaceEchoWip13B14",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "1f99a23b654e004b21d83eb152f2890720e2304508348f35999134e363a00670",
+      "afterSha256": "41fc76e5dcef7276fe4cbb5cda08f2b741f3d2da73b5a7a81f75fc207aa2ce15",
+      "sourceLineBefore": 30716
+    },
+    {
+      "label": "explicit-surface-state-precedes-fresh-3d-stamp",
+      "op": "replace",
+      "scope": {
+        "function": "trackSurfaceBackedWip13B14",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "5f9356c0f6a72f668389be01a159127051dcf00ec8f221821df0a043703b265e",
+      "afterSha256": "9829978fad5e6dd09def775b3816a98bff22748db15527f22b8530e8f75381bf",
+      "sourceLineBefore": 30714
+    },
+    {
+      "label": "classification-uses-premeasurement-domain-state",
+      "op": "replace",
+      "scope": {
+        "function": "updateTrackClassification",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "a9f82d1c62b21aac0fd6a70ad7dd6672c287819ebc1d749c3a1c6f94bafebd69",
+      "afterSha256": "87e0ed9cb44d90a32e68993a0f3a7f4ed32074d4e4e1fda3f5cf6abd41329eb8",
+      "sourceLineBefore": 30545
+    },
+    {
+      "label": "classification-uses-contract-transition-count",
+      "op": "replace",
+      "scope": {
+        "function": "updateTrackClassification",
+        "occurrence": 0
+      },
+      "count": 2,
+      "beforeSha256": "36ab961817a927b53edca8e89cc88db14b27ad8c081857ccb79d8f55c36fbd1e",
+      "afterSha256": "07183f33367b84b580e8d9de07fad41502ec15764bc6c97f2bb59b5fa3e29b8a",
+      "sourceLineBefore": 30550
+    },
+    {
+      "label": "capture-domain-state-before-measurement-mutation",
+      "op": "replace",
+      "scope": {
+        "function": "updateSensorTrackMeasurement",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "883bddbbdb1b9b5050b8dd18a7a77114711bf9553150110ab68a8f7464d35420",
+      "afterSha256": "615bcc4127929fe300ae5d0b622957fd99b2c1c47cfb68de5cbaee0609f20363",
+      "sourceLineBefore": 30819
+    },
+    {
+      "label": "classify-before-writing-observation-capability-stamp",
+      "op": "replace",
+      "scope": {
+        "function": "updateSensorTrackMeasurement",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "41f18733f315bb64068a9d8010d85c45492bfba0e4a3542f517ff24878ad69d6",
+      "afterSha256": "411221fac83a779a2810bbfbe9116494752051d9836f3b818e3838e438fae1ee",
+      "sourceLineBefore": 30838
+    },
+    {
+      "label": "all-accepted-radar-evidence-reaches-classifier",
+      "op": "replace",
+      "scope": {
+        "function": "updateSensorTrackMeasurement",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "a6b8e4c9751cc119c49b0b69027efc044869519c529d61ef392527c8620b5cea",
+      "afterSha256": "24567b3265081d5dd9d188b896b42f2d3036d7a723cfd5f2174c18f8bc1371bd",
+      "sourceLineBefore": 30850
+    },
+    {
+      "label": "age-tracks-while-radar-equipment-offline",
+      "op": "replace",
+      "scope": {
+        "function": "updateRadar",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "a7126d00452dd742a79405d3491196a22e3cd9f97095005851109b16e95a0d53",
+      "afterSha256": "b3a7d229519cd71534ad066c84867c5d3207d2f857cef8e6bd39c86414ba7f7b",
+      "sourceLineBefore": 43328
+    },
+    {
+      "label": "stop-radar-work-after-offline-track-aging",
+      "op": "replace",
+      "scope": {
+        "function": "updateRadar",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "c4a73dc879ae695aec9b9f162bb8942cf96d3af9b670d2f472752aa7ef7eaaa1",
+      "afterSha256": "5c024d9c62cfb97d3bde5a4c98090d90e584f979059e35ec23744e3f4e2a03e3",
+      "sourceLineBefore": 43386
+    },
+    {
+      "label": "memory-track-neutral-presentation-state",
+      "op": "replace",
+      "scope": {
+        "function": "pipDrawRadarPixelsA",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "0324e1e6385b5ccee3b1997cc58e9ac3e267d4fd7a66f410ff98e0fbab4a5bd4",
+      "afterSha256": "0200b447e26f91a66f5d321f45a2f4e78a85c43ec103a7061b0971dbb4e0d369",
+      "sourceLineBefore": 54853
+    },
+    {
+      "label": "memory-track-hollow-dashed-symbol",
+      "op": "replace",
+      "scope": {
+        "function": "pipDrawRadarPixelsA",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "bb2a33e83ffbde83c23d48e26ae49715b37b6460394155af46e9265f04eaf683",
+      "afterSha256": "c96c2d146864dbce8c4788b0eba19082fece584342be2387f64e1b932349cb76",
+      "sourceLineBefore": 54877
+    },
+    {
+      "label": "memory-track-label-precedes-live-threat-label",
+      "op": "replace",
+      "scope": {
+        "function": "pipDrawRadarPixelsA",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "f1ed2e9737cddfad7377e2b821eba813c3d230f95ccd466811a4f177447bd893",
+      "afterSha256": "051dbf983432accd657162f93795cacf7aaa8e7ac6b797a07efde29e99a1f640",
+      "sourceLineBefore": 54976
+    },
+    {
+      "label": "memory-track-label-neutral-color",
+      "op": "replace",
+      "scope": {
+        "function": "pipDrawRadarPixelsA",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "f351a6120e63187400303678657c76b696ef62a0d8a1676bfe4a6860bc8abc43",
+      "afterSha256": "d83c5a646ed96f2f52a8ce22ac603be5c3d701f8be2a1c202542b674365d6487",
+      "sourceLineBefore": 54988
+    },
+    {
+      "label": "memory-quality-label-neutral-color",
+      "op": "replace",
+      "scope": {
+        "function": "pipDrawRadarPixelsA",
+        "occurrence": 0
+      },
+      "count": 1,
+      "beforeSha256": "0072b9637866f88e7a786af00f26e261cbc26dee80efbaa03d70c2c354edd3cc",
+      "afterSha256": "d6747561414ec673e380391f94c1f0c6ddedfc6d0254b39db926e27508dd5807",
+      "sourceLineBefore": 54956
+    }
+  ],
+  "modules": [],
+  "inverseByteExact": true,
+  "outerHtmlEnvelopeByteExact": true,
+  "rfPhysicsChanged": false,
+  "ekfEquationsOrCoefficientsChanged": false,
+  "weaponPerformanceChanged": false,
+  "testCandidate": true,
+  "approved": false,
+  "release": false
+}

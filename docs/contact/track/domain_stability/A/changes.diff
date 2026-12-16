@@ -1,0 +1,162 @@
+--- Aegis_SIM_v48_WIP_SOV_D.html::packed-main
++++ Aegis_SIM_v48_WIP_TRACK_DOMAIN_MEM_A.html::packed-main
+@@ -30542,12 +30542,12 @@
+       tr._classEvidenceAsm=tr.classification==='ASM'?1:0;tr._classEvidenceAir=tr.classification==='AIR'?1:0;return;
+     }
+     if(domainEvidence){
+-      const s=domainEvidence.surface,a=domainEvidence.air,m=domainEvidence.missile,b=domainEvidence.background,bestAir=Math.max(a,m),samples=tr._domainEvidenceSamplesWip13B13??0,wasSurface=trackSurfaceBackedWip13B14(tr),wasAir=tr.domain==='AIR'&&(tr.classification==='AIR'||tr.classification==='ASM'),lowSlowSurfaceEcho=shipboardRadarLowSlowSurfaceEchoWip13B14({domainEvidence:meta.domainEvidence});
++      const s=domainEvidence.surface,a=domainEvidence.air,m=domainEvidence.missile,b=domainEvidence.background,bestAir=Math.max(a,m),samples=tr._domainEvidenceSamplesWip13B13??0,priorDomainState=meta.priorDomainState??null,wasSurface=priorDomainState?.surfaceEstablished??trackSurfaceBackedWip13B14(tr),wasAir=priorDomainState?.airEstablished??(tr.domain==='AIR'&&(tr.classification==='AIR'||tr.classification==='ASM')),lowSlowSurfaceEcho=shipboardRadarLowSlowSurfaceEchoWip13B14({domainEvidence:meta.domainEvidence});
+       if(s>.50&&s>bestAir+.055&&b<s){
+         tr._domainSwitchAirStreakWip13B14=0;
+         if(wasAir&&tr.confirmed&&(tr.sensorHits??0)>=4){
+           tr._domainSwitchSurfaceStreakWip13B14=(tr._domainSwitchSurfaceStreakWip13B14??0)+1;
+-          if(tr._domainSwitchSurfaceStreakWip13B14<3){tr.classificationConfidence=clamp((tr.classificationConfidence??.55)*.94,.20,.95);return;}
++          if(tr._domainSwitchSurfaceStreakWip13B14<WIP13B14_CROSS_DOMAIN_ASSOCIATION_CONTRACT.domainSwitchConfirmations){tr.classificationConfidence=clamp((tr.classificationConfidence??.55)*.94,.20,.95);return;}
+         }
+         tr._domainSwitchSurfaceStreakWip13B14=0;
+         tr.domain='SURFACE';tr.classification='SURFACE';tr.classificationConfidence=clamp(.38+(s-bestAir)*.78+.055*Math.min(5,tr._domainEvidenceSamplesWip13B13??1),.44,.97);return;
+@@ -30560,7 +30560,7 @@
+           // measurement evidence; no truth label or reflector identity participates here.
+           if(lowSlowSurfaceEcho){tr._domainSwitchAirStreakWip13B14=0;tr.domain='SURFACE';tr.classification='SURFACE';tr.classificationConfidence=clamp((tr.classificationConfidence??.60)*.97,.38,.97);return;}
+           tr._domainSwitchAirStreakWip13B14=(tr._domainSwitchAirStreakWip13B14??0)+1;
+-          if(tr._domainSwitchAirStreakWip13B14<3){tr.domain='SURFACE';tr.classification='SURFACE';tr.classificationConfidence=clamp((tr.classificationConfidence??.60)*.90,.30,.94);return;}
++          if(tr._domainSwitchAirStreakWip13B14<WIP13B14_CROSS_DOMAIN_ASSOCIATION_CONTRACT.domainSwitchConfirmations){tr.domain='SURFACE';tr.classification='SURFACE';tr.classificationConfidence=clamp((tr.classificationConfidence??.60)*.90,.30,.94);return;}
+         }
+         tr._domainSwitchAirStreakWip13B14=0;
+         tr.domain='AIR';if(tr.classification==='SURFACE')tr.classification='UNKNOWN';
+@@ -30711,9 +30711,16 @@
+   });
+   const WIP13B14_CROSS_DOMAIN_ASSOC_STATS={airPlotToSurfaceTrack:0,surfacePlotToAirTrack:0,rejectedFastOrAloft:0,lastTrackId:null,lastRoute:null,lastNis:null};
+   function resetWip13b14CrossDomainAssociationStats(){Object.assign(WIP13B14_CROSS_DOMAIN_ASSOC_STATS,{airPlotToSurfaceTrack:0,surfacePlotToAirTrack:0,rejectedFastOrAloft:0,lastTrackId:null,lastRoute:null,lastNis:null});}
+-  function trackSurfaceBackedWip13B14(tr){return !trackHasAirObservationFC(tr)&&!!tr&&(tr.domain==='SURFACE'||tr.classification==='SURFACE'||tr._surfaceMotionPriorWip13B13||tr._surfaceSensorContributorsWip13B9||(tr.sensorSource??'').startsWith('BRIDGEMASTER_E'));}
++  function trackSurfaceBackedWip13B14(tr){
++    if(!tr)return false;
++    if(tr.domain==='SURFACE'||tr.classification==='SURFACE')return true;
++    // A fresh 3-D observation suppresses only weak 2-D priors. It must not erase an
++    // already-established SURFACE file before repeated decisive evidence is evaluated.
++    if(trackHasAirObservationFC(tr))return false;
++    return !!(tr._surfaceMotionPriorWip13B13||tr._surfaceSensorContributorsWip13B9||(tr.sensorSource??'').startsWith('BRIDGEMASTER_E'));
++  }
+   function shipboardRadarLowSlowSurfaceEchoWip13B14(plot={}){
+-    const evidence=plot.domainEvidence??plot,features=evidence?.features??{},height=Math.abs(Number(features.heightM??plot.estimatedSurfaceHeightM??plot.z??999)),significantDoppler=Math.abs(Number(features.significantDopplerMps??plot.surfaceRelativeDopplerMps??plot.radialMps??999)),along=Math.max(0,Number(features.alongM??plot.observedRangeHalfExtentM??0)),cross=Math.max(0,Number(features.crossM??plot.observedProjectedHalfWidthM??0)),verticalStructure=Math.max(0,Number(features.verticalStructure)||0),surfaceScore=clamp(Number(evidence?.surface)||0,0,1),missileScore=clamp(Number(evidence?.missile)||0,0,1),backgroundScore=clamp(Number(evidence?.background)||0,0,1),extended=Math.max(along,cross)>=10&&verticalStructure>.04;
++    const evidence=plot.domainEvidence??plot,features=evidence?.features??{},height=Math.abs(Number(features.heightEvidenceM??features.heightM??plot.estimatedSurfaceHeightM??plot.z??999)),significantDoppler=Math.abs(Number(features.significantDopplerMps??plot.surfaceRelativeDopplerMps??plot.radialMps??999)),along=Math.max(0,Number(features.alongM??plot.observedRangeHalfExtentM??0)),cross=Math.max(0,Number(features.crossM??plot.observedProjectedHalfWidthM??0)),verticalStructure=Math.max(0,Number(features.verticalStructure)||0),surfaceScore=clamp(Number(evidence?.surface)||0,0,1),missileScore=clamp(Number(evidence?.missile)||0,0,1),backgroundScore=clamp(Number(evidence?.background)||0,0,1),extended=Math.max(along,cross)>=10&&verticalStructure>.04;
+     return height<=WIP13B14_CROSS_DOMAIN_ASSOCIATION_CONTRACT.surfaceLikeMaxHeightM&&significantDoppler<=WIP13B14_CROSS_DOMAIN_ASSOCIATION_CONTRACT.surfaceLikeMaxSignificantDopplerMps&&backgroundScore<.68&&(surfaceScore>=.24||extended)&&!(missileScore>.78&&missileScore>surfaceScore+.24);
+   }
+   function trackMayAcceptSurfacePlotCrossDomainWip13B14(tr,plot={}){
+@@ -30817,6 +30824,12 @@
+     const isSpySurface=source.startsWith('SPY1DV_SURFACE');
+     const isSurfaceRadar=isBridgeMasterE||isSpq9bSurface||isSpySurface;
+     const isRadar=source.startsWith('SPY1DV') || source.startsWith('SPQ9B');
++    // Classification hysteresis consumes the state that existed before this accepted
++    // measurement. A just-written 3-D stamp must not erase an established surface file.
++    const domainStateBeforeMeasurement={
++      surfaceEstablished:trackSurfaceBackedWip13B14(tr),
++      airEstablished:tr.domain==='AIR'&&(tr.classification==='AIR'||tr.classification==='ASM')
++    };
+     if(isSurfaceRadar){
+       const gate=isSpySurface?SENSOR_MODEL.spy1dv.surfaceNisGate:(isSpq9bSurface?64:SENSOR_MODEL.bridgeMasterE.nisGate);
+       if(TRACK_A_DIAG.enabled)trackAAppliedGate=gate;
+@@ -30835,8 +30848,6 @@
+       if(!created||source!=='OFFBOARD_C')trackEkfUpdateCartesianPosition(tr,meas);
+     }
+ 
+-    if(isRadar&&!isSurfaceRadar)trackNoteAirObservationFC(tr);
+-    else if(created&&isSurfaceRadar)tr._surface2DOnlyFC=true;
+     if(truthRef)bindTrackTruthV27(tr,truthRef);
+     tr.truthEnded=false;tr.truthEndReason=null;tr.sensorHits=(tr.sensorHits??0)+1;
+     const needHits=isVisual?1:(isSpySurface?SENSOR_MODEL.spy1dv.surfaceConfirmHits:(isSpq9bSurface?2:(isSurfaceRadar?SENSOR_MODEL.bridgeMasterE.confirmHits:SENSOR_MODEL.spy1dv.confirmHits)));
+@@ -30847,7 +30858,9 @@
+     tr.bearingSigmaDeg=meas.azSigmaDeg??null;tr.elevationSigmaDeg=meas.elSigmaDeg??null;
+     tr._lastDetQuality=meas.quality??0.5;tr.ttl=TRACK_HARD_TTL;tr.lastUpdateSeen=true;tr._lastMeasurementStep=simStepCounter;tr.memActive=false;tr._belowHorizon=false;
+     if(meta.isASM)tr.isASM=true; // internal association only; classification remains measurement-derived
+-    if(!(isSurfaceRadar&&trackHasAirObservationFC(tr)))updateTrackClassification(tr,{...meta,domainEvidence:meta.domainEvidence??meas.domainEvidence});
++    updateTrackClassification(tr,{...meta,domainEvidence:meta.domainEvidence??meas.domainEvidence,priorDomainState:domainStateBeforeMeasurement});
++    if(isRadar&&!isSurfaceRadar)trackNoteAirObservationFC(tr);
++    else if(created&&isSurfaceRadar)tr._surface2DOnlyFC=true;
+     if(isSurfaceRadar){recordSurfaceSensorContributorWip13B9(tr,source,meas);tr._spyExpectedRevisitS=surfaceTrackExpectedRevisitSWip13B9(tr);}
+     trackRefreshDerivedQuality(tr);
+     // A3 consumes only the completed observation/classification state. It never reads truth metadata.
+@@ -34291,12 +34304,12 @@
+     return {schema:'AEGIS_ANONYMOUS_RF_DWELL_V48_WIP13B13',radarId,band,sceneCount:scene.length,candidateCount:candidates.length,discreteCandidateCount:discreteCandidates.length,distributedCandidateCount:distributedCandidates.length,backgroundExtractionCount:cfarBackground.length,echoes,clutterSignal,truthFieldsExposed:false};
+   }
+   function shipboardRadarDomainEvidenceWip13B13(echo={},opts={}){
+-    const elevationObservable=opts.elevationObservable!==false,height=Math.abs(Number(echo.estimatedSurfaceHeightM)||0),vertical=Math.max(.05,Number(echo.verticalExtentM)||.05),along=Math.max(.05,Number(echo.rangeExtentM)||.05),cross=Math.max(.05,Number(echo.crossExtentM)||.05),doppler=Math.abs(Number(echo.surfaceRelativeDopplerMps)||0),dopplerSigma=Math.max(.05,Number(echo.radialVelSigmaMps)||.05),significantDoppler=Math.max(0,doppler-2*dopplerSigma),spread=Math.max(.05,Number(echo.dopplerSpreadMps)||.05),snr=Math.max(0,Number(echo.snr)||0);
++    const elevationObservable=opts.elevationObservable!==false,measuredHeightM=Math.abs(Number(echo.estimatedSurfaceHeightM)||0),rangeM=Math.max(0,Number(echo.rangeM)||0),rangeSigmaM=Math.max(0,Number(echo.rangeSigmaM)||0),elRad=Number.isFinite(Number(echo.elRad))?Number(echo.elRad):0,elSigmaRad=deg(Math.max(0,Number(echo.elSigmaDeg)||0)),heightSigmaM=elevationObservable?Math.hypot(Math.sin(elRad)*rangeSigmaM,rangeM*Math.cos(elRad)*elSigmaRad):0,height=Math.max(0,measuredHeightM-2*heightSigmaM),vertical=Math.max(.05,Number(echo.verticalExtentM)||.05),along=Math.max(.05,Number(echo.rangeExtentM)||.05),cross=Math.max(.05,Number(echo.crossExtentM)||.05),doppler=Math.abs(Number(echo.surfaceRelativeDopplerMps)||0),dopplerSigma=Math.max(.05,Number(echo.radialVelSigmaMps)||.05),significantDoppler=Math.max(0,doppler-2*dopplerSigma),spread=Math.max(.05,Number(echo.dopplerSpreadMps)||.05),snr=Math.max(0,Number(echo.snr)||0);
+     const low=elevationObservable?Math.exp(-Math.max(0,height-12)/18):.78,aloft=elevationObservable?smoothstep(clamp((height-18)/75,0,1)):.08,verticalStructure=smoothstep(clamp((vertical-1.2)/8,0,1)),compact=Math.exp(-Math.max(0,Math.max(along,cross)-20)/95),broad=Math.max(smoothstep(clamp((along-80)/280,0,1)),smoothstep(clamp((cross-70)/260,0,1))),motion=smoothstep(clamp((significantDoppler-3)/45,0,1)),fast=smoothstep(clamp((significantDoppler-55)/170,0,1)),coherent=Math.exp(-Math.max(0,spread-4)/18),flat=(1-verticalStructure)*low,flatExtended=flat*smoothstep(clamp((Math.max(along,cross)-6)/24,0,1))*(1-.65*motion),background=clamp(.82*flatExtended+.68*broad*(1-motion)+.18*(1-coherent),0,1);
+     let surface=clamp(.46*low+.24*verticalStructure+.18*(1-fast)+.18*broad-.28*background,0,1),air=clamp(.58*aloft+.28*compact+.22*motion-.28*background,0,1),missile=clamp(.52*compact+.52*fast+.18*coherent-.26*background,0,1);
+     if(opts.surfaceBiased===true){surface=clamp(surface+.16,0,1);air*=.78;missile*=.88;}
+     const quality=clamp(.25+.16*Math.log10(1+snr)+.32*Math.max(surface,air,missile)-.25*background,.05,1),best=Math.max(surface,air,missile),candidateDomain=background>=.62&&background>best?'BACKGROUND':(missile>.58&&missile>=surface?'AIR':(air>surface+.08?'AIR':(surface>.52?'SURFACE':'AMBIGUOUS')));
+-    return {surface,air,missile,background,quality,candidateDomain,features:{heightM:height,verticalM:vertical,alongM:along,crossM:cross,dopplerMps:doppler,dopplerSigmaMps:dopplerSigma,significantDopplerMps:significantDoppler,dopplerSpreadMps:spread,low,aloft,verticalStructure,compact,broad,motion,fast,flat,flatExtended}};
++    return {surface,air,missile,background,quality,candidateDomain,features:{heightM:measuredHeightM,heightEvidenceM:height,heightSigmaM,verticalM:vertical,alongM:along,crossM:cross,dopplerMps:doppler,dopplerSigmaMps:dopplerSigma,significantDopplerMps:significantDoppler,dopplerSpreadMps:spread,low,aloft,verticalStructure,compact,broad,motion,fast,flat,flatExtended}};
+   }
+   function shipboardRadarSurfaceDiscreteEvidenceWip13B13(evidence={}){
+     const f=evidence.features??{};return evidence.candidateDomain==='SURFACE'&&Number(evidence.background??1)<.62&&((Number(f.verticalStructure)||0)>.12||(Number(f.motion)||0)>.20||(Number(f.compact)||0)>.92&&Math.max(Number(f.alongM)||0,Number(f.crossM)||0)<12);
+@@ -43326,8 +43339,8 @@
+   // ===== Radar update (MEM only when outside sector) =====
+   function updateRadar(dt){
+     if(emconActive&&radar.pdTracking){radar.pdTracking=false;radar.mode='TWS';}
+-    if(shipEquipmentOfflineV1())return;
+-    setRadarHalfAngle();
++    const equipmentOffline=shipEquipmentOfflineV1();
++    if(!equipmentOffline)setRadarHalfAngle();
+     // EMCON suppresses SPY transmissions, but existing track files must still coast/age.
+     // The scheduler itself will stop generating/executing radar dwells while silent.
+     const ax = aircraft.x(), ay = aircraft.y();
+@@ -43382,6 +43395,10 @@
+       }
+       tr.lastUpdateSeen=false;
+     }
++
++    // Equipment failure stops emission, scheduling and precision work, but never freezes
++    // already-existing anonymous files. Their TTL/covariance lifecycle above remains active.
++    if(equipmentOffline)return;
+ 
+     // ===== SPY precision-track state =====
+     // Manual TRACK is now a high-priority scheduled dwell, not an aircraft-radar tunnel mode.
+@@ -54853,7 +54870,8 @@
+       const isASM = tr.classification==='ASM';
+       const isAIR = tr.classification==='AIR';
+       const isSURFACE = tr.classification==='SURFACE';
+-      const col = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,190,70,0.94)':'rgba(165,175,180,0.80)'):(isLock ? 'rgba(255,220,120,0.98)' : (isFriend ? 'rgba(90,220,245,0.94)' : ownRadar ? 'rgba(255,210,80,0.86)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,60,60,0.92)':'rgba(255,210,80,0.86)') : (isAIR ? 'rgba(0,255,120,0.86)' : (isSURFACE ? 'rgba(100,230,255,0.90)' : 'rgba(255,210,80,0.86)'))));
++      const isMemory = !!tr.memActive;
++      const col = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,190,70,0.94)':'rgba(165,175,180,0.80)'):(ownRadar?'rgba(255,210,80,0.86)':(isMemory?'rgba(165,175,180,0.80)':(isLock ? 'rgba(255,220,120,0.98)' : (isFriend ? 'rgba(90,220,245,0.94)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,60,60,0.92)':'rgba(255,210,80,0.86)') : (isAIR ? 'rgba(0,255,120,0.86)' : (isSURFACE ? 'rgba(100,230,255,0.90)' : 'rgba(255,210,80,0.86)'))))));
+       ctx.fillStyle = col;
+       ctx.strokeStyle = col;
+ 
+@@ -54875,6 +54893,7 @@
+ 
+       // Basic plot. BDA/confirmed-kill uses a crossed mark, never the live red ASM dot.
+       if(isBdaTrack){const r=(bdaPresentation.kind==='BDA'?5.2:4.5)*sym;ctx.lineWidth=tacticalLineWidthWorld(1.5,0.62);ctx.beginPath();ctx.moveTo(drawX-r,drawY-r);ctx.lineTo(drawX+r,drawY+r);ctx.moveTo(drawX+r,drawY-r);ctx.lineTo(drawX-r,drawY+r);ctx.stroke();ctx.beginPath();ctx.arc(drawX,drawY,r*1.35,0,TAU);ctx.stroke();}
++      else if(isMemory){ctx.save();ctx.lineWidth=tacticalLineWidthWorld(1.2,0.52);ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(drawX,drawY,(tr.confirmed?3.8:2.6)*sym,0,TAU);ctx.stroke();ctx.restore();}
+       else {ctx.beginPath();ctx.arc(drawX, drawY, (tr.confirmed?3.2:2.0)*sym, 0, TAU);ctx.fill();}
+       if(isSURFACE&&tr.confirmed){ctx.lineWidth=1.0*sym;ctx.strokeRect(drawX-5.5*sym,drawY-5.5*sym,11*sym,11*sym);}
+       if(!tr.confirmed){ ctx.font=`${tacticalFontWorldSize(6,4)}px system-ui`; ctx.fillText('TENT',drawX+5*sym,drawY-5*sym); }
+@@ -54953,9 +54972,7 @@
+         const memLabel = (tr._memReason === 'HORIZON') ? 'MEM-H' :
+                          (tr._memReason === 'MISS') ? 'MEM-?' :
+                          'MEM';
+-        ctx.fillStyle = tq > 0.5 ? 'rgba(255,255,255,' + labelAlpha.toFixed(2) + ')' :
+-                        tq > 0.2 ? 'rgba(255,200,100,' + labelAlpha.toFixed(2) + ')' :
+-                                   'rgba(255,100,100,' + labelAlpha.toFixed(2) + ')';
++        ctx.fillStyle = 'rgba(165,175,180,' + labelAlpha.toFixed(2) + ')';
+         ctx.fillText(memLabel, drawX + s/2 + 3, drawY + 4);
+ 
+         ctx.strokeStyle = col;
+@@ -54973,6 +54990,8 @@
+           tag=bdaPresentation.kind;
+         } else if(ownRadar){
+           tag = (ownRadar.launchId==null?'OWN?':'H'+ownRadar.launchId)+' '+(ownRadar.confirmed?(tr.sensorAge<=.35&&!tr.memActive?'RADAR':'EST'):'OWN?');
++        } else if(isMemory){
++          tag = (isASM||tr.isASM)?'MSL? MEM':'MEM';
+         } else if(isASM){
+           tag = alt2 < 30 ? 'SK' : (alt2 < 200 ? 'LO' : 'ASM');
+         } else if(isSURFACE){
+@@ -54985,7 +55004,7 @@
+ 
+         if(tag&&!isLock){
+           ctx.font = `${tacticalFontWorldSize(7,4)}px system-ui`;
+-          ctx.fillStyle = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,195,75,0.92)':'rgba(175,185,190,0.82)'):(isFriend ? 'rgba(90,220,245,.94)' : ownRadar ? 'rgba(255,210,80,.86)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,80,80,0.8)':'rgba(255,210,80,.86)') : (isSURFACE ? 'rgba(100,230,255,0.82)' : 'rgba(255,200,60,0.8)'));
++          ctx.fillStyle = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,195,75,0.92)':'rgba(175,185,190,0.82)'):(isMemory?'rgba(165,175,180,0.82)':(isFriend ? 'rgba(90,220,245,.94)' : ownRadar ? 'rgba(255,210,80,.86)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,80,80,0.8)':'rgba(255,210,80,.86)') : (isSURFACE ? 'rgba(100,230,255,0.82)' : 'rgba(255,200,60,0.8)')));
+           ctx.textAlign = 'left';
+           ctx.fillText(tag, drawX + 8*sym, drawY - 6*sym);
+         }

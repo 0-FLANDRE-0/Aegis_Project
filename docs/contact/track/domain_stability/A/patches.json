@@ -1,0 +1,148 @@
+{
+  "schema": "AEGIS_TRACK_DOMAIN_MEM_A_PATCH_MANIFEST_1",
+  "baselineHtmlSha256": "543370ce5dd1999e9cb0c454232be4a7033479278d65e3b574a4a442a94101df",
+  "baselineMainSha256": "539df8c8b2d09b7334b34f9756015439d047f5a3e9a3afd36e4cd4b7a98d0058",
+  "patches": [
+    {
+      "label": "uncertainty-aware-height-domain-evidence",
+      "op": "replace",
+      "scope": {"function": "shipboardRadarDomainEvidenceWip13B13", "occurrence": 0},
+      "count": 1,
+      "before": "    const elevationObservable=opts.elevationObservable!==false,height=Math.abs(Number(echo.estimatedSurfaceHeightM)||0),vertical=Math.max(.05,Number(echo.verticalExtentM)||.05),along=Math.max(.05,Number(echo.rangeExtentM)||.05),cross=Math.max(.05,Number(echo.crossExtentM)||.05),doppler=Math.abs(Number(echo.surfaceRelativeDopplerMps)||0),dopplerSigma=Math.max(.05,Number(echo.radialVelSigmaMps)||.05),significantDoppler=Math.max(0,doppler-2*dopplerSigma),spread=Math.max(.05,Number(echo.dopplerSpreadMps)||.05),snr=Math.max(0,Number(echo.snr)||0);",
+      "after": "    const elevationObservable=opts.elevationObservable!==false,measuredHeightM=Math.abs(Number(echo.estimatedSurfaceHeightM)||0),rangeM=Math.max(0,Number(echo.rangeM)||0),rangeSigmaM=Math.max(0,Number(echo.rangeSigmaM)||0),elRad=Number.isFinite(Number(echo.elRad))?Number(echo.elRad):0,elSigmaRad=deg(Math.max(0,Number(echo.elSigmaDeg)||0)),heightSigmaM=elevationObservable?Math.hypot(Math.sin(elRad)*rangeSigmaM,rangeM*Math.cos(elRad)*elSigmaRad):0,height=Math.max(0,measuredHeightM-2*heightSigmaM),vertical=Math.max(.05,Number(echo.verticalExtentM)||.05),along=Math.max(.05,Number(echo.rangeExtentM)||.05),cross=Math.max(.05,Number(echo.crossExtentM)||.05),doppler=Math.abs(Number(echo.surfaceRelativeDopplerMps)||0),dopplerSigma=Math.max(.05,Number(echo.radialVelSigmaMps)||.05),significantDoppler=Math.max(0,doppler-2*dopplerSigma),spread=Math.max(.05,Number(echo.dopplerSpreadMps)||.05),snr=Math.max(0,Number(echo.snr)||0);"
+    },
+    {
+      "label": "report-raw-and-significant-height-domain-features",
+      "op": "replace",
+      "scope": {"function": "shipboardRadarDomainEvidenceWip13B13", "occurrence": 0},
+      "count": 1,
+      "before": "features:{heightM:height,verticalM:vertical",
+      "after": "features:{heightM:measuredHeightM,heightEvidenceM:height,heightSigmaM,verticalM:vertical"
+    },
+    {
+      "label": "low-slow-classifier-consumes-significant-height",
+      "op": "replace",
+      "scope": {"function": "shipboardRadarLowSlowSurfaceEchoWip13B14", "occurrence": 0},
+      "count": 1,
+      "before": "features.heightM??plot.estimatedSurfaceHeightM",
+      "after": "features.heightEvidenceM??features.heightM??plot.estimatedSurfaceHeightM"
+    },
+    {
+      "label": "explicit-surface-state-precedes-fresh-3d-stamp",
+      "op": "replace",
+      "scope": {"function": "trackSurfaceBackedWip13B14", "occurrence": 0},
+      "count": 1,
+      "before": "function trackSurfaceBackedWip13B14(tr){return !trackHasAirObservationFC(tr)&&!!tr&&(tr.domain==='SURFACE'||tr.classification==='SURFACE'||tr._surfaceMotionPriorWip13B13||tr._surfaceSensorContributorsWip13B9||(tr.sensorSource??'').startsWith('BRIDGEMASTER_E'));}",
+      "after": "function trackSurfaceBackedWip13B14(tr){\n    if(!tr)return false;\n    if(tr.domain==='SURFACE'||tr.classification==='SURFACE')return true;\n    // A fresh 3-D observation suppresses only weak 2-D priors. It must not erase an\n    // already-established SURFACE file before repeated decisive evidence is evaluated.\n    if(trackHasAirObservationFC(tr))return false;\n    return !!(tr._surfaceMotionPriorWip13B13||tr._surfaceSensorContributorsWip13B9||(tr.sensorSource??'').startsWith('BRIDGEMASTER_E'));\n  }"
+    },
+    {
+      "label": "classification-uses-premeasurement-domain-state",
+      "op": "replace",
+      "scope": {"function": "updateTrackClassification", "occurrence": 0},
+      "count": 1,
+      "before": "const s=domainEvidence.surface,a=domainEvidence.air,m=domainEvidence.missile,b=domainEvidence.background,bestAir=Math.max(a,m),samples=tr._domainEvidenceSamplesWip13B13??0,wasSurface=trackSurfaceBackedWip13B14(tr),wasAir=tr.domain==='AIR'&&(tr.classification==='AIR'||tr.classification==='ASM'),lowSlowSurfaceEcho=shipboardRadarLowSlowSurfaceEchoWip13B14({domainEvidence:meta.domainEvidence});",
+      "after": "const s=domainEvidence.surface,a=domainEvidence.air,m=domainEvidence.missile,b=domainEvidence.background,bestAir=Math.max(a,m),samples=tr._domainEvidenceSamplesWip13B13??0,priorDomainState=meta.priorDomainState??null,wasSurface=priorDomainState?.surfaceEstablished??trackSurfaceBackedWip13B14(tr),wasAir=priorDomainState?.airEstablished??(tr.domain==='AIR'&&(tr.classification==='AIR'||tr.classification==='ASM')),lowSlowSurfaceEcho=shipboardRadarLowSlowSurfaceEchoWip13B14({domainEvidence:meta.domainEvidence});"
+    },
+    {
+      "label": "classification-uses-contract-transition-count",
+      "op": "replace",
+      "scope": {"function": "updateTrackClassification", "occurrence": 0},
+      "count": 2,
+      "before": "Wip13B14<3",
+      "after": "Wip13B14<WIP13B14_CROSS_DOMAIN_ASSOCIATION_CONTRACT.domainSwitchConfirmations"
+    },
+    {
+      "label": "capture-domain-state-before-measurement-mutation",
+      "op": "replace",
+      "scope": {"function": "updateSensorTrackMeasurement", "occurrence": 0},
+      "count": 1,
+      "before": "    const isRadar=source.startsWith('SPY1DV') || source.startsWith('SPQ9B');\n    if(isSurfaceRadar){",
+      "after": "    const isRadar=source.startsWith('SPY1DV') || source.startsWith('SPQ9B');\n    // Classification hysteresis consumes the state that existed before this accepted\n    // measurement. A just-written 3-D stamp must not erase an established surface file.\n    const domainStateBeforeMeasurement={\n      surfaceEstablished:trackSurfaceBackedWip13B14(tr),\n      airEstablished:tr.domain==='AIR'&&(tr.classification==='AIR'||tr.classification==='ASM')\n    };\n    if(isSurfaceRadar){"
+    },
+    {
+      "label": "classify-before-writing-observation-capability-stamp",
+      "op": "replace",
+      "scope": {"function": "updateSensorTrackMeasurement", "occurrence": 0},
+      "count": 1,
+      "before": "    if(isRadar&&!isSurfaceRadar)trackNoteAirObservationFC(tr);\n    else if(created&&isSurfaceRadar)tr._surface2DOnlyFC=true;\n    if(truthRef)bindTrackTruthV27(tr,truthRef);",
+      "after": "    if(truthRef)bindTrackTruthV27(tr,truthRef);"
+    },
+    {
+      "label": "all-accepted-radar-evidence-reaches-classifier",
+      "op": "replace",
+      "scope": {"function": "updateSensorTrackMeasurement", "occurrence": 0},
+      "count": 1,
+      "before": "    if(!(isSurfaceRadar&&trackHasAirObservationFC(tr)))updateTrackClassification(tr,{...meta,domainEvidence:meta.domainEvidence??meas.domainEvidence});\n    if(isSurfaceRadar){recordSurfaceSensorContributorWip13B9(tr,source,meas);tr._spyExpectedRevisitS=surfaceTrackExpectedRevisitSWip13B9(tr);}",
+      "after": "    updateTrackClassification(tr,{...meta,domainEvidence:meta.domainEvidence??meas.domainEvidence,priorDomainState:domainStateBeforeMeasurement});\n    if(isRadar&&!isSurfaceRadar)trackNoteAirObservationFC(tr);\n    else if(created&&isSurfaceRadar)tr._surface2DOnlyFC=true;\n    if(isSurfaceRadar){recordSurfaceSensorContributorWip13B9(tr,source,meas);tr._spyExpectedRevisitS=surfaceTrackExpectedRevisitSWip13B9(tr);}"
+    },
+    {
+      "label": "age-tracks-while-radar-equipment-offline",
+      "op": "replace",
+      "scope": {"function": "updateRadar", "occurrence": 0},
+      "count": 1,
+      "before": "    if(emconActive&&radar.pdTracking){radar.pdTracking=false;radar.mode='TWS';}\n    if(shipEquipmentOfflineV1())return;\n    setRadarHalfAngle();",
+      "after": "    if(emconActive&&radar.pdTracking){radar.pdTracking=false;radar.mode='TWS';}\n    const equipmentOffline=shipEquipmentOfflineV1();\n    if(!equipmentOffline)setRadarHalfAngle();"
+    },
+    {
+      "label": "stop-radar-work-after-offline-track-aging",
+      "op": "replace",
+      "scope": {"function": "updateRadar", "occurrence": 0},
+      "count": 1,
+      "before": "    // ===== SPY precision-track state =====",
+      "after": "    // Equipment failure stops emission, scheduling and precision work, but never freezes\n    // already-existing anonymous files. Their TTL/covariance lifecycle above remains active.\n    if(equipmentOffline)return;\n\n    // ===== SPY precision-track state ====="
+    },
+    {
+      "label": "memory-track-neutral-presentation-state",
+      "op": "replace",
+      "scope": {"function": "pipDrawRadarPixelsA", "occurrence": 0},
+      "count": 1,
+      "before": "      const isASM = tr.classification==='ASM';\n      const isAIR = tr.classification==='AIR';\n      const isSURFACE = tr.classification==='SURFACE';\n      const col = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,190,70,0.94)':'rgba(165,175,180,0.80)'):(isLock ? 'rgba(255,220,120,0.98)' : (isFriend ? 'rgba(90,220,245,0.94)' : ownRadar ? 'rgba(255,210,80,0.86)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,60,60,0.92)':'rgba(255,210,80,0.86)') : (isAIR ? 'rgba(0,255,120,0.86)' : (isSURFACE ? 'rgba(100,230,255,0.90)' : 'rgba(255,210,80,0.86)'))));",
+      "after": "      const isASM = tr.classification==='ASM';\n      const isAIR = tr.classification==='AIR';\n      const isSURFACE = tr.classification==='SURFACE';\n      const isMemory = !!tr.memActive;\n      const col = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,190,70,0.94)':'rgba(165,175,180,0.80)'):(ownRadar?'rgba(255,210,80,0.86)':(isMemory?'rgba(165,175,180,0.80)':(isLock ? 'rgba(255,220,120,0.98)' : (isFriend ? 'rgba(90,220,245,0.94)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,60,60,0.92)':'rgba(255,210,80,0.86)') : (isAIR ? 'rgba(0,255,120,0.86)' : (isSURFACE ? 'rgba(100,230,255,0.90)' : 'rgba(255,210,80,0.86)'))))));"
+    },
+    {
+      "label": "memory-track-hollow-dashed-symbol",
+      "op": "replace",
+      "scope": {"function": "pipDrawRadarPixelsA", "occurrence": 0},
+      "count": 1,
+      "before": "      if(isBdaTrack){const r=(bdaPresentation.kind==='BDA'?5.2:4.5)*sym;ctx.lineWidth=tacticalLineWidthWorld(1.5,0.62);ctx.beginPath();ctx.moveTo(drawX-r,drawY-r);ctx.lineTo(drawX+r,drawY+r);ctx.moveTo(drawX+r,drawY-r);ctx.lineTo(drawX-r,drawY+r);ctx.stroke();ctx.beginPath();ctx.arc(drawX,drawY,r*1.35,0,TAU);ctx.stroke();}\n      else {ctx.beginPath();ctx.arc(drawX, drawY, (tr.confirmed?3.2:2.0)*sym, 0, TAU);ctx.fill();}",
+      "after": "      if(isBdaTrack){const r=(bdaPresentation.kind==='BDA'?5.2:4.5)*sym;ctx.lineWidth=tacticalLineWidthWorld(1.5,0.62);ctx.beginPath();ctx.moveTo(drawX-r,drawY-r);ctx.lineTo(drawX+r,drawY+r);ctx.moveTo(drawX+r,drawY-r);ctx.lineTo(drawX-r,drawY+r);ctx.stroke();ctx.beginPath();ctx.arc(drawX,drawY,r*1.35,0,TAU);ctx.stroke();}\n      else if(isMemory){ctx.save();ctx.lineWidth=tacticalLineWidthWorld(1.2,0.52);ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(drawX,drawY,(tr.confirmed?3.8:2.6)*sym,0,TAU);ctx.stroke();ctx.restore();}\n      else {ctx.beginPath();ctx.arc(drawX, drawY, (tr.confirmed?3.2:2.0)*sym, 0, TAU);ctx.fill();}"
+    },
+    {
+      "label": "memory-track-label-precedes-live-threat-label",
+      "op": "replace",
+      "scope": {"function": "pipDrawRadarPixelsA", "occurrence": 0},
+      "count": 1,
+      "before": "        } else if(isASM){\n          tag = alt2 < 30 ? 'SK' : (alt2 < 200 ? 'LO' : 'ASM');",
+      "after": "        } else if(isMemory){\n          tag = (isASM||tr.isASM)?'MSL? MEM':'MEM';\n        } else if(isASM){\n          tag = alt2 < 30 ? 'SK' : (alt2 < 200 ? 'LO' : 'ASM');"
+    },
+    {
+      "label": "memory-track-label-neutral-color",
+      "op": "replace",
+      "scope": {"function": "pipDrawRadarPixelsA", "occurrence": 0},
+      "count": 1,
+      "before": "ctx.fillStyle = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,195,75,0.92)':'rgba(175,185,190,0.82)'):(isFriend ? 'rgba(90,220,245,.94)' : ownRadar ? 'rgba(255,210,80,.86)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,80,80,0.8)':'rgba(255,210,80,.86)') : (isSURFACE ? 'rgba(100,230,255,0.82)' : 'rgba(255,200,60,0.8)'));",
+      "after": "ctx.fillStyle = isBdaTrack?(bdaPresentation.kind==='BDA'?'rgba(255,195,75,0.92)':'rgba(175,185,190,0.82)'):(isMemory?'rgba(165,175,180,0.82)':(isFriend ? 'rgba(90,220,245,.94)' : ownRadar ? 'rgba(255,210,80,.86)' : isASM ? (['HOSTILE','ASSUMED_HOSTILE'].includes(tr.identity)?'rgba(255,80,80,0.8)':'rgba(255,210,80,.86)') : (isSURFACE ? 'rgba(100,230,255,0.82)' : 'rgba(255,200,60,0.8)')));"
+    },
+    {
+      "label": "memory-quality-label-neutral-color",
+      "op": "replace",
+      "scope": {"function": "pipDrawRadarPixelsA", "occurrence": 0},
+      "count": 1,
+      "before": "        ctx.fillStyle = tq > 0.5 ? 'rgba(255,255,255,' + labelAlpha.toFixed(2) + ')' :\n                        tq > 0.2 ? 'rgba(255,200,100,' + labelAlpha.toFixed(2) + ')' :\n                                   'rgba(255,100,100,' + labelAlpha.toFixed(2) + ')';",
+      "after": "        ctx.fillStyle = 'rgba(165,175,180,' + labelAlpha.toFixed(2) + ')';"
+    }
+  ],
+  "allowedChangedSymbols": [
+    "shipboardRadarDomainEvidenceWip13B13",
+    "shipboardRadarLowSlowSurfaceEchoWip13B14",
+    "trackSurfaceBackedWip13B14",
+    "updateTrackClassification",
+    "updateSensorTrackMeasurement",
+    "updateRadar",
+    "pipDrawRadarPixelsA"
+  ],
+  "allowedAddedSymbols": [],
+  "status": "IMPLEMENTED_AND_TESTED",
+  "approved": false,
+  "release": false
+}
